@@ -348,6 +348,59 @@ form.cat-inline .btn{padding:9px 16px;font-size:13.5px}
 form.cat-inline p{margin:0;flex-basis:100%;font-size:var(--t-small);color:var(--fg-2)}
 @media (max-width:560px){.cat-row{grid-template-columns:minmax(0,1fr)}.cat-acts{justify-content:flex-start}}
 
+/* ---- accounts ---- */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1180px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pool .chip-ico{background:var(--accent-soft);color:var(--accent)}
+.stat.pool.neg .value{color:var(--bad)}
+.stat .sub .link{font-size:13px}
+.assign{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-color:var(--accent-line)}
+.assign-main{min-width:0;flex:1 1 280px}
+.assign-main .hint{margin:4px 0 0;max-width:60ch}
+.assign-value{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,40px);letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.assign.neg .assign-value{color:var(--bad)}
+.assign-acts{display:flex;gap:8px;flex-wrap:wrap}
+.acct-list{display:flex;flex-direction:column}
+.acct-row{display:grid;grid-template-columns:minmax(0,1.2fr) 130px 130px minmax(0,1.4fr);gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.acct-row:first-child{border-top:0}
+.acct-link{font-weight:600;color:var(--fg);text-decoration:none}
+.acct-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.acct-name{min-width:0;overflow-wrap:anywhere}
+.acct-name small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.pos,td.amt.pos{color:var(--good)}
+.acct-bal{font-family:var(--display);font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acct-bal.neg,td.bal.neg,.neg-text{color:var(--bad)}
+.m-only{display:none}
+.fund-list{display:flex;flex-direction:column}
+.fund-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.fund-row:first-child{border-top:0;padding-top:0}
+.fund-row small{display:block;color:var(--muted);font-size:12.5px}
+.fund-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fund-row.total{font-weight:600;border-top:2px solid var(--line)}
+form.move,form.acct-settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+form.acct-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+form.move .wide,form.acct-settings .wide{grid-column:1/-1}
+form.move .form-msg:empty,form.acct-settings .form-msg:empty{display:none}
+.form-actions.start{justify-content:flex-start}
+.form-actions.start .btn{flex:0 0 auto}
+table.stmt th.bal,table.stmt td.bal{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.open-row td{color:var(--muted)}
+.goal-top .link{white-space:nowrap}
+@media (max-width:980px){
+  .acct-row{grid-template-columns:minmax(0,1fr) auto 130px}
+  .acct-row .b-prog{grid-column:1/-1}
+  form.move{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .acct-row{grid-template-columns:minmax(0,1fr) 116px;grid-template-areas:"name name" "bal lim" "prog prog";gap:8px 14px}
+  .acct-name{grid-area:name}.acct-bal{grid-area:bal;text-align:left;font-size:16px}.acct-row .b-limit{grid-area:lim}.acct-row .b-prog{grid-area:prog}
+  .m-only{display:inline;font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted)}
+  form.move,form.acct-settings{grid-template-columns:minmax(0,1fr)}
+  .assign-acts{width:100%}.assign-acts .btn{flex:1}
+  .stmt tbody td.amt{grid-area:amt}
+  .stmt tbody td.bal{grid-area:cat;text-align:left}
+}
+
 /* ---- install offer ---- */
 .install-wrap{margin-bottom:20px}
 .install-banner .install-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -385,7 +438,7 @@ form.cat-inline p{margin:0;flex-basis:100%;font-size:var(--t-small);color:var(--
   .nav a svg{width:16px;height:16px}
   .nav .full{display:none}.nav .short{display:inline}
   .main{padding-block:24px 48px}
-  .stats{grid-template-columns:minmax(0,1fr);gap:12px}
+  .stats{grid-template-columns:minmax(0,1fr)!important;gap:12px}
   .stat{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:16px 18px}
   .stat .label{flex:1 1 auto}
   .stat .value{font-size:24px}
@@ -456,7 +509,7 @@ form.cat-inline p{margin:0;flex-basis:100%;font-size:var(--t-small);color:var(--
       <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="6" height="8" rx="1.5"/><rect x="11" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="13" width="6" height="4" rx="1.5"/><rect x="11" y="10" width="6" height="7" rx="1.5"/></svg>Dashboard</a>
       <a href="#income" data-view="income"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></svg>Income</a>
       <a href="#expenses" data-view="expenses"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M5 11l5 5 5-5"/></svg>Expenses</a>
-      <a href="#budget" data-view="budget"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M10 3v7h7"/></svg>Budget</a>
+      <a href="#accounts" data-view="accounts"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 6l10-3v3"/><circle cx="13.5" cy="11" r=".8" fill="currentColor"/></svg>Accounts</a>
       <a href="#goals" data-view="goals"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".6" fill="currentColor"/></svg><span class="full">Savings goals</span><span class="short">Goals</span></a>
     </nav>
     <div class="rail-foot">
@@ -500,8 +553,8 @@ const DEFAULT_CATS={
 };
 const LOCAL_KEY="monthly-ledger-v1";
 
-const BACKUP_FORMAT=2; // 2: categories have ids; entries, repeating items and budgets refer to them
-const state={mode:"loading",entries:[],goals:[],contribs:[],recurring:[],categories:[],catEdit:null,meta:{},editing:null,editGoal:null,editContrib:null,editRule:null,confirmRule:null,restore:null,confirmGoal:null,budgets:{},currency:"USD",month:monthKey(new Date()),view:"dashboard"};
+const BACKUP_FORMAT=3; // 2: categories have ids. 3: money moves between accounts; savings goals are accounts
+const state={mode:"loading",entries:[],transfers:[],fundOpen:false,moveOpen:null,accountId:null,recurring:[],categories:[],catEdit:null,meta:{},editing:null,editGoal:null,editContrib:null,editRule:null,confirmRule:null,restore:null,confirmGoal:null,budgets:{},currency:"USD",month:monthKey(new Date()),view:"dashboard"};
 
 /* ---------- helpers ---------- */
 function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
@@ -531,6 +584,7 @@ function exampleEntries(){
 }
 const EXAMPLE_BUDGETS={Housing:1400,Groceries:400,Transport:120,Utilities:150,"Dining out":150,Health:60,Entertainment:50,Shopping:100};
 function exampleBudgets(){const b={};for(const [n,v] of Object.entries(EXAMPLE_BUDGETS))b[ensureCat("expense",n).id]=v;return b}
+function exampleFunding(budgets){const d=state.month+"-01",now=new Date().toISOString();return Object.entries(budgets).map(([to,amount])=>({id:gid("t"),from:null,to,amount,date:d,kind:"fund",example:true,createdAt:now}))}
 
 /* ---------- categories ---------- */
 function catById(id){return state.categories.find(c=>c.id===id)}
@@ -541,20 +595,26 @@ function findCat(list,type,name){const n=name.trim().toLowerCase();return list.f
 function ensureCat(type,name){let c=findCat(state.categories,type,name);if(!c){c={id:gid("k"),type,name,createdAt:new Date().toISOString()};state.categories.push(c)}return c}
 function catOptions(type,selId,withNew){
   const list=catsOf(type);const sel=selId&&catById(selId);if(sel&&sel.hidden)list.push(sel);
-  return list.map(c=>`<option value="${esc(c.id)}"${c.id===selId?" selected":""}>${esc(c.name)}${c.hidden?" (hidden)":""}</option>`).join("")
-    +(withNew?`<option value="__new">+ New category…</option>`:"");
+  const upTo=type==="expense"?nowEnd():null; // accounts show what's in them
+  return list.map(c=>`<option value="${esc(c.id)}"${c.id===selId?" selected":""}>${esc(c.name)}${c.hidden?" (hidden)":""}${upTo?" · "+fmt(balance(c.id,upTo)):""}</option>`).join("")
+    +(withNew?`<option value="__new">${type==="income"?"+ New income source…":"+ New account…"}</option>`:"");
 }
 function catUsage(id){
-  return {entries:state.entries.filter(e=>e.categoryId===id).length,rules:state.recurring.filter(r=>r.categoryId===id).length,budget:!!state.budgets[id]};
+  return {entries:state.entries.filter(e=>e.categoryId===id||e.accountId===id).length,
+    rules:state.recurring.filter(r=>r.categoryId===id||r.accountId===id).length,
+    budget:!!state.budgets[id],
+    moves:state.transfers.filter(t=>t.from===id||t.to===id).length};
 }
+function isUsed(u){return !!(u.entries||u.rules||u.budget||u.moves)}
 function usageText(u){
-  const parts=[];if(u.entries)parts.push(plural(u.entries,"entry","entries"));if(u.rules)parts.push(plural(u.rules,"repeating item"));if(u.budget)parts.push("budget limit");
+  const parts=[];if(u.entries)parts.push(plural(u.entries,"entry","entries"));if(u.moves)parts.push(plural(u.moves,"money move"));
+  if(u.rules)parts.push(plural(u.rules,"repeating item"));if(u.budget)parts.push("monthly budget");
   return parts.length?parts.join(" · "):"Not used yet";
 }
 function checkCatName(type,name,exceptId){
-  if(!name)return "Enter a name for the category.";
+  if(!name)return "Enter a name.";
   if(name.length>40)return "Keep the name to 40 characters or fewer.";
-  const dup=findCat(state.categories,type,name);if(dup&&dup.id!==exceptId)return `There's already ${type==="income"?"an income":"an expense"} category called ${dup.name}.`;
+  const dup=findCat(state.categories,type,name);if(dup&&dup.id!==exceptId)return `There's already ${type==="income"?"an income source":"an account"} called ${dup.name}.`;
   return "";
 }
 // Data saved before 1.4.0 stored category names. Give every category an id and point entries,
@@ -571,7 +631,71 @@ function migrateData(d){
   d.budgets=b;d.categories=cats;return d;
 }
 
+/* ---------- accounts (envelopes) ----------
+   Income lands in To assign (account id null) unless it was put straight into an account.
+   Money moves (state.transfers) carry money between To assign and accounts; expenses are paid from an account.
+   Balances are always worked out from these records, never stored. */
+function round2(n){return Math.round(n*100)/100}
+function monthEnd(m){const [y,mo]=m.split("-").map(Number);return m+"-"+String(new Date(y,mo,0).getDate()).padStart(2,"0")}
+function nowEnd(){return monthEnd(monthKey(new Date()))}
+function flows(acc,keep){
+  let inn=0,out=0;
+  for(const t of state.transfers){if(!keep(t))continue;if(t.to===acc)inn+=Number(t.amount);if(t.from===acc)out+=Number(t.amount)}
+  for(const e of state.entries){
+    if(!keep(e))continue;
+    if(e.type==="income"){if((e.accountId||null)===acc)inn+=Number(e.amount)}
+    else if(acc!==null&&e.categoryId===acc)out+=Number(e.amount);
+  }
+  return {in:round2(inn),out:round2(out)};
+}
+function balance(acc,upTo){const f=flows(acc,x=>x.date<=upTo);return round2(f.in-f.out)}
+function balanceBefore(acc,day){const f=flows(acc,x=>x.date<day);return round2(f.in-f.out)}
+function monthFlows(acc,m){return flows(acc,x=>x.date&&x.date.slice(0,7)===m)}
+function acctOptions(selId,withPool){
+  const list=catsOf("expense");const sel=selId&&catById(selId);if(sel&&sel.hidden)list.push(sel);
+  return (withPool?`<option value=""${!selId?" selected":""}>To assign</option>`:"")
+    +list.map(c=>`<option value="${esc(c.id)}"${c.id===selId?" selected":""}>${esc(c.name)}${c.hidden?" (hidden)":""}</option>`).join("");
+}
+function transferDesc(t,forAcc){
+  if(t.kind==="opening")return t.note||"Opening balance";
+  if(t.kind==="fund")return "Monthly budget top-up";
+  const other=forAcc===t.to?t.from:t.to,where=other===null?"To assign":catName(other);
+  const base=(forAcc===t.to?"From ":"To ")+where;
+  return t.note?t.note+" · "+base.toLowerCase():base;
+}
+function uniqueAcctName(list,name){
+  name=(String(name||"").trim()||"Savings goal").slice(0,40);
+  if(!findCat(list,"expense",name))return name;
+  for(let i=2;;i++){const n=(name.slice(0,34)+" ("+i+")");if(!findCat(list,"expense",n))return n}
+}
+// Data saved before 1.5.0 has no money moves. Convert it so the totals still add up:
+// - spending in each account is covered from income, one record per account per month, so every account starts at zero;
+// - savings goals become accounts with a target, and their contributions become money moved in from To assign.
+function migrateAccounts(d,alreadyV3){
+  d.transfers=Array.isArray(d.transfers)?d.transfers:[];
+  d.meta=d.meta||{};
+  if(alreadyV3||d.meta.schema>=3){delete d.goals;delete d.contribs;d.meta.schema=3;return d}
+  const now=new Date().toISOString();
+  const cover={};
+  for(const e of d.entries)if(e.type==="expense"){const k=e.categoryId+"|"+e.date.slice(0,7)+"|"+(e.example?1:0);cover[k]=(cover[k]||0)+Number(e.amount)}
+  for(const [k,v] of Object.entries(cover)){
+    const [acc,m,ex]=k.split("|");
+    const t={id:gid("t"),from:null,to:acc,amount:round2(v),date:m+"-01",kind:"opening",note:"Covered from income (before accounts)",createdAt:now};
+    if(ex==="1")t.example=true;d.transfers.push(t);
+  }
+  for(const g of d.goals||[]){
+    const acc={id:gid("k"),type:"expense",name:uniqueAcctName(d.categories,g.name),target:Number(g.target),createdAt:g.createdAt||now};
+    if(g.targetDate)acc.targetDate=g.targetDate;
+    d.categories.push(acc);
+    for(const c of (d.contribs||[]).filter(c=>c.goalId===g.id))
+      d.transfers.push({id:gid("t"),from:null,to:acc.id,amount:round2(Number(c.amount)),date:c.date,kind:"save",note:"Savings contribution",createdAt:c.createdAt||now});
+  }
+  delete d.goals;delete d.contribs;d.meta.schema=3;d.meta.accountsSince=now;
+  return d;
+}
+
 /* ---------- storage ---------- */
+const PRE15_KEY="monthly-ledger-v1-before-1.5";
 const store={
   async add(entry){state.entries.push(entry);saveLocal();render()},
   async remove(id){state.entries=state.entries.filter(e=>e.id!==id);saveLocal();render()},
@@ -581,15 +705,22 @@ const store={
   async updateEntry(entry){state.entries=state.entries.map(e=>e.id===entry.id?entry:e);saveLocal();render()}
 };
 function saveLocal(silent){
-  try{localStorage.setItem(LOCAL_KEY,JSON.stringify({entries:state.entries,budgets:state.budgets,currency:state.currency,goals:state.goals,contribs:state.contribs,recurring:state.recurring,categories:state.categories,meta:state.meta}));return true}
+  try{localStorage.setItem(LOCAL_KEY,JSON.stringify({entries:state.entries,budgets:state.budgets,currency:state.currency,recurring:state.recurring,categories:state.categories,transfers:state.transfers,meta:state.meta}));return true}
   catch(e){if(!silent)toast("Couldn't save on this device. Its storage may be full.");return false}
 }
 function startLocal(reason){
   state.mode="local";
-  let saved=null;try{saved=JSON.parse(localStorage.getItem(LOCAL_KEY)||"null")}catch(e){}
-  if(saved){state.entries=saved.entries||[];state.goals=saved.goals||[];state.contribs=saved.contribs||[];state.recurring=saved.recurring||[];state.categories=saved.categories||[];state.meta=saved.meta||{};state.budgets=saved.budgets||{};state.currency=saved.currency||"USD"}
-  else{state.entries=[];state.budgets={};state.goals=[];state.contribs=[];state.recurring=[];state.categories=[];state.meta={}} // new device: start with a clean slate
-  migrateData(state);
+  let raw=null,saved=null;try{raw=localStorage.getItem(LOCAL_KEY);saved=JSON.parse(raw||"null")}catch(e){}
+  if(saved){state.entries=saved.entries||[];state.recurring=saved.recurring||[];state.categories=saved.categories||[];state.transfers=saved.transfers||[];
+    state.goals=saved.goals||[];state.contribs=saved.contribs||[];state.meta=saved.meta||{};state.budgets=saved.budgets||{};state.currency=saved.currency||"USD"}
+  else{state.entries=[];state.budgets={};state.recurring=[];state.categories=[];state.transfers=[];state.meta={}} // new device: start with a clean slate
+  const upgrading=!(state.meta.schema>=3);
+  if(upgrading&&saved&&((saved.entries||[]).length||(saved.goals||[]).length)){
+    // Keep the data exactly as it was before accounts, in case it's ever needed.
+    try{if(!localStorage.getItem(PRE15_KEY))localStorage.setItem(PRE15_KEY,raw)}catch(e){}
+    state.meta.upgradeNotice=true;
+  }
+  migrateData(state);migrateAccounts(state);
   if(!state.meta.firstUseAt)state.meta.firstUseAt=new Date().toISOString();
   saveLocal(true);
   setSync(true,reason||"Saved on this device");
@@ -619,6 +750,7 @@ const ICON={
   target:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".8" fill="currentColor"/></svg>',
   edit:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.8l2.7 2.7-7.6 7.6-3.3.6.6-3.3z"/></svg>',
   upload:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V4M6 7.5 10 3.5 14 7.5"/><path d="M4 15.5h12"/></svg>',
+  wallet:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M2.5 4.5 10 2.5v2"/><circle cx="10.8" cy="8.5" r=".6" fill="currentColor"/></svg>',
   trash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>'
 };
 
@@ -634,7 +766,7 @@ function dueRules(type){
   return state.recurring.filter(r=>(!type||r.type===type)&&r.start<=state.month&&!(r.skipped||[]).includes(state.month)
     &&!state.entries.some(e=>e.recurringId===r.id&&e.date&&e.date.slice(0,7)===state.month)).sort((a,b)=>a.day-b.day);
 }
-function entryFromRule(r,month){return {id:uid(),type:r.type,desc:r.desc,amount:Number(r.amount),categoryId:r.categoryId,date:dueDate(r,month),recurringId:r.id,createdAt:new Date().toISOString()}}
+function entryFromRule(r,month){return {id:uid(),type:r.type,desc:r.desc,amount:Number(r.amount),categoryId:r.categoryId,...(r.accountId?{accountId:r.accountId}:{}),date:dueDate(r,month),recurringId:r.id,createdAt:new Date().toISOString()}}
 function dueHTML(type){
   const due=dueRules(type);if(!due.length)return "";
   const name=monthLabel(state.month).split(" ")[0];
@@ -655,7 +787,7 @@ function repeatRulesHTML(type){
       <div class="field"><label for="re-desc-${id}">Description</label><input id="re-desc-${id}" name="desc" maxlength="80" value="${esc(r.desc)}" autocomplete="off"></div>
       <div class="field"><label for="re-amt-${id}">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="re-amt-${id}" name="amount" type="number" inputmode="decimal" min="0" step="0.01" value="${Number(r.amount)}"></div></div>
       <div class="field"><label for="re-day-${id}">Day of month</label><input id="re-day-${id}" name="day" type="number" inputmode="numeric" min="1" max="31" step="1" value="${r.day}"></div>
-      <div class="field" style="grid-column:1/-1"><label for="re-cat-${id}">Category</label><select id="re-cat-${id}" name="category">${catOptions(type,r.categoryId)}</select></div>
+      <div class="field" style="grid-column:1/-1"><label for="re-cat-${id}">${type==="income"?"Source":"Account"}</label><select id="re-cat-${id}" name="category">${catOptions(type,r.categoryId)}</select></div>
       <p class="hint">Changes apply to months you haven't added yet. Entries already added stay as they are.</p>
       <div class="form-actions"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="cancel-rule">Cancel</button></div>
       <p class="form-msg" aria-live="polite"></p>
@@ -670,19 +802,20 @@ function repeatRulesHTML(type){
 
 /* backup & restore */
 function backupPayload(){return {app:"monthly-ledger",format:BACKUP_FORMAT,exportedAt:new Date().toISOString(),
-  data:{categories:state.categories,entries:state.entries,budgets:state.budgets,currency:state.currency,goals:state.goals,contribs:state.contribs,recurring:state.recurring}}}
-async function downloadBackup(){
-  const name="monthly-ledger-backup-"+todayISO()+".json";
-  const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:"application/json"});
+  data:{categories:state.categories,entries:state.entries,transfers:state.transfers,budgets:state.budgets,currency:state.currency,recurring:state.recurring}}}
+// Offers a JSON file to the person. Resolves true when it was handed over, false if they cancelled.
+async function saveFile(obj,name){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
   if(isIOS()&&navigator.canShare){ // iPhone/iPad: the share sheet ("Save to Files") is more reliable than a download
     try{const file=new File([blob],name,{type:"application/json"});
-      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Monthly Ledger backup"});return backedUp(name)}}
-    catch(e){if(e&&e.name==="AbortError"){toast("Backup cancelled");return}}
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Monthly Ledger backup"});return true}}
+    catch(e){if(e&&e.name==="AbortError"){toast("Cancelled");return false}}
   }
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-  backedUp(name);
+  return true;
 }
+async function downloadBackup(){const name="monthly-ledger-backup-"+todayISO()+".json";if(await saveFile(backupPayload(),name))backedUp(name)}
 function backedUp(name){state.meta.lastBackupAt=new Date().toISOString();delete state.meta.snoozeUntil;saveLocal();render();toast("Backup saved as "+name)}
 function parseBackup(text){
   const bad={error:"This file isn't a Monthly Ledger backup. Choose the .json file the app saved when you backed up."};
@@ -693,43 +826,54 @@ function parseBackup(text){
   const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v), isMonth=v=>typeof v==="string"&&/^\d{4}-\d{2}$/.test(v);
   const amt=v=>typeof v==="number"&&isFinite(v)&&v>0, str=(v,max)=>typeof v==="string"&&v.trim()!==""&&v.length<=max;
   const keep=(arr,ok)=>{if(!Array.isArray(arr))return [];const out=arr.filter(x=>x&&typeof x==="object"&&ok(x));skipped+=arr.length-out.length;return out};
-  // Format 1 backups name categories; format 2 backups refer to category ids.
-  const v2=Number(j.format)>=2;
-  const categories=v2?keep(d.categories,c=>str(c.id,100)&&str(c.name,40)&&(c.type==="income"||c.type==="expense")).map(c=>({id:c.id,type:c.type,name:c.name.trim(),hidden:!!c.hidden,createdAt:c.createdAt})):null;
+  // Format 1 names categories; 2 refers to category ids; 3 adds money moves and folds savings goals into accounts.
+  const v2=Number(j.format)>=2, v3=Number(j.format)>=3;
+  const categories=v2?keep(d.categories,c=>str(c.id,100)&&str(c.name,40)&&(c.type==="income"||c.type==="expense")&&(c.target==null||amt(c.target))&&(c.targetDate==null||isDate(c.targetDate)))
+    .map(c=>{const o={id:c.id,type:c.type,name:c.name.trim(),hidden:!!c.hidden,createdAt:c.createdAt};if(c.target){o.target=c.target;if(c.targetDate)o.targetDate=c.targetDate}return o}):null;
   if(v2&&!categories.length)return bad;
   const catOk=(id,type)=>categories.some(c=>c.id===id&&c.type===type);
+  const acctOk=id=>id==null||(v3&&catOk(id,"expense"));
   const catField=x=>v2?catOk(x.categoryId,x.type):str(x.category,60);
-  const entries=keep(d.entries,e=>str(e.id,100)&&(e.type==="income"||e.type==="expense")&&str(e.desc,200)&&amt(e.amount)&&catField(e)&&isDate(e.date));
-  const goals=keep(d.goals,g=>str(g.id,100)&&str(g.name,120)&&amt(g.target)&&(g.targetDate==null||isDate(g.targetDate)));
+  const entries=keep(d.entries,e=>str(e.id,100)&&(e.type==="income"||e.type==="expense")&&str(e.desc,200)&&amt(e.amount)&&catField(e)&&isDate(e.date)&&(e.type==="income"?acctOk(e.accountId):e.accountId==null));
+  const goals=v3?[]:keep(d.goals,g=>str(g.id,100)&&str(g.name,120)&&amt(g.target)&&(g.targetDate==null||isDate(g.targetDate)));
   const goalIds=new Set(goals.map(g=>g.id));
-  const contribs=keep(d.contribs,c=>str(c.id,100)&&goalIds.has(c.goalId)&&amt(c.amount)&&isDate(c.date));
-  const recurring=keep(d.recurring,r=>str(r.id,100)&&(r.type==="income"||r.type==="expense")&&str(r.desc,200)&&amt(r.amount)&&catField(r)&&Number.isInteger(r.day)&&r.day>=1&&r.day<=31&&isMonth(r.start))
+  const contribs=v3?[]:keep(d.contribs,c=>str(c.id,100)&&goalIds.has(c.goalId)&&amt(c.amount)&&isDate(c.date));
+  const transfers=v3?keep(d.transfers,t=>str(t.id,100)&&acctOk(t.from)&&acctOk(t.to)&&(t.from??null)!==(t.to??null)&&amt(t.amount)&&isDate(t.date)&&(t.note==null||typeof t.note==="string"&&t.note.length<=200))
+    .map(t=>({...t,from:t.from??null,to:t.to??null})):[];
+  const recurring=keep(d.recurring,r=>str(r.id,100)&&(r.type==="income"||r.type==="expense")&&str(r.desc,200)&&amt(r.amount)&&catField(r)&&Number.isInteger(r.day)&&r.day>=1&&r.day<=31&&isMonth(r.start)&&(r.type==="income"?acctOk(r.accountId):true))
     .map(r=>({...r,skipped:Array.isArray(r.skipped)?r.skipped.filter(isMonth):[]}));
   const budgets={};
   if(d.budgets&&typeof d.budgets==="object")for(const [k,v] of Object.entries(d.budgets)){if((v2?catOk(k,"expense"):k.length<=60)&&amt(v))budgets[k]=v;else skipped++}
   const known=[...document.getElementById("currency").options].map(o=>o.value);
   const currency=known.includes(d.currency)?d.currency:state.currency;
-  const data=migrateData({categories,entries,goals,contribs,recurring,budgets,currency});
+  const data=migrateAccounts(migrateData({categories,entries,goals,contribs,transfers,recurring,budgets,currency}),v3);
+  delete data.meta;
   return {data,exportedAt:typeof j.exportedAt==="string"?j.exportedAt:null,skipped};
 }
 function dataSummary(d){
-  const parts=[plural(d.entries.length,"entry","entries"),plural(d.goals.length,"savings goal"),plural(d.contribs.length,"contribution"),plural(d.recurring.length,"repeating item")];
+  const accts=d.categories.filter(c=>c.type==="expense").length,goals=d.categories.filter(c=>c.type==="expense"&&c.target).length;
+  const parts=[plural(d.entries.length,"entry","entries"),plural(accts,"account")+(goals?` (${plural(goals,"savings goal")})`:""),plural(d.transfers.length,"money move"),plural(d.recurring.length,"repeating item")];
   const b=Object.keys(d.budgets).length;
-  return parts.join(", ")+(b?" and budget limits for "+plural(b,"category","categories"):"");
+  return parts.join(", ")+(b?" and monthly budgets for "+plural(b,"account"):"");
 }
 function backupReminder(){
   const m=state.meta||{};
-  if(!(state.entries.some(e=>!e.example)||state.goals.length))return "";
+  if(!(state.entries.some(e=>!e.example)||state.transfers.some(t=>!t.example&&t.kind!=="opening")))return "";
   if(m.snoozeUntil&&Date.now()<m.snoozeUntil)return "";
   const since=m.lastBackupAt||m.firstUseAt;if(!since)return "";
   const days=Math.floor((Date.now()-Date.parse(since))/864e5);if(!(days>=30))return "";
   return `<div class="banner"><p><b>${m.lastBackupAt?`It's been ${days} days since your last backup.`:"You haven't backed up your ledger yet."}</b> Your data only lives on this device. A backup file lets you get it back if the browser's data is cleared or the device is lost.</p>
     <div class="banner-actions"><button class="btn ghost" data-act="snooze-backup">Remind me later</button><button class="btn" data-act="download-backup">Back up now</button></div></div>`;
 }
+function upgradeNotice(){
+  if(!state.meta.upgradeNotice)return "";
+  return `<div class="banner"><p><b>Your categories are now accounts.</b> Spending from before this update was covered from your income, so each account starts at zero and the rest of your money is in To assign. Savings goals are accounts too. A copy of your data from before the update is kept on this device.</p>
+    <div class="banner-actions"><button class="btn ghost" data-act="dl-pre15">Download that copy</button><button class="btn" data-act="dismiss-upgrade">Got it</button></div></div>`;
+}
 function viewBackup(){
   const m=state.meta||{};const r=state.restore;
-  const cur={entries:state.entries,goals:state.goals,contribs:state.contribs,recurring:state.recurring,budgets:state.budgets};
-  const hasData=state.entries.length||state.goals.length||state.recurring.length;
+  const cur={entries:state.entries,categories:state.categories,transfers:state.transfers,recurring:state.recurring,budgets:state.budgets};
+  const hasData=state.entries.length||state.transfers.length||state.recurring.length;
   let restoreBody;
   if(r&&r.data){
     const when=r.exportedAt&&!isNaN(Date.parse(r.exportedAt))?new Date(r.exportedAt).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"an unknown date";
@@ -746,17 +890,17 @@ function viewBackup(){
   <section class="panel"><div class="totals">
     <div>Last backup<b>${m.lastBackupAt?relDays(m.lastBackupAt).replace(/^./,c=>c.toUpperCase()):"Never"}</b></div>
     <div>Entries<b>${state.entries.length}</b></div>
-    <div>Savings goals<b>${state.goals.length}</b></div>
+    <div>Accounts<b>${state.categories.filter(c=>c.type==="expense").length}</b></div>
     <div>Repeating items<b>${state.recurring.length}</b></div>
   </div></section>
   <section class="grid2">
     <div class="panel"><h2>Back up this device</h2>
-      <p class="body-text">Saves everything (entries, budgets, savings goals, repeating items and your currency) into one file. Keep it somewhere safe, such as cloud storage or an email to yourself.</p>
+      <p class="body-text">Saves everything (entries, accounts and their money moves, budgets, savings goals, repeating items and your currency) into one file. Keep it somewhere safe, such as cloud storage or an email to yourself.</p>
       <p class="body-text">Your ledger only lives on this device, so a backup is the only way to get it back if the browser's data is cleared or the device is lost.</p>
       <button class="btn" data-act="download-backup">Download backup</button>
     </div>
     <div class="panel"><h2>Restore from a backup</h2>
-      <p class="body-text">Recover your data, or move it to a new device, from a backup file this app saved.</p>
+      <p class="body-text">Recover your data, or move it to a new device, from a backup file this app saved. Backups from earlier versions are converted automatically.</p>
       ${restoreBody}
     </div>
   </section>`;
@@ -780,7 +924,7 @@ function budgetStatus(spent,limit){
   if(!limit)return null;
   const pct=spent/limit;
   if(spent>limit)return {cls:"over",label:"Over by "+fmt(spent-limit),pct};
-  if(pct>=.8)return {cls:"warn",label:"Near limit · "+fmt(limit-spent)+" left",pct};
+  if(pct>=.8)return {cls:"warn",label:"Near budget · "+fmt(limit-spent)+" left",pct};
   return {cls:"ok",label:fmt(limit-spent)+" left",pct};
 }
 function spentBy(){const m={};state.entries.filter(e=>e.type==="expense"&&inMonth(e)).forEach(e=>m[e.categoryId]=(m[e.categoryId]||0)+Number(e.amount));return m}
@@ -795,20 +939,22 @@ function viewDashboard(){
   const max=cats.length?cats[0][1]:0;
   const budgeted=Object.entries(state.budgets).filter(([,v])=>v>0);
   const recent=[...month].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
-  return header("Overview","Dashboard")+banner()+backupReminder()+dueHTML(null)+`
+  const pool=balance(null,monthEnd(state.month));
+  return header("Overview","Dashboard")+upgradeNotice()+banner()+backupReminder()+dueHTML(null)+`
   <section class="stats">
     <div class="stat inc"><div class="label"><span class="chip-ico">${ICON.up}</span>Total income</div><div class="value">${fmt(inc)}</div><div class="sub">${month.filter(e=>e.type==="income").length} entries this month</div></div>
     <div class="stat exp"><div class="label"><span class="chip-ico">${ICON.down}</span>Total expenses</div><div class="value">${fmt(exp)}</div><div class="sub">${month.filter(e=>e.type==="expense").length} entries this month</div></div>
     <div class="stat net ${net<0?"neg":net>0?"pos":""}"><div class="label"><span class="chip-ico">${ICON.eq}</span>Net balance</div><div class="value">${net>0?"+":""}${fmt(net)}</div><div class="sub">${rate===null?"No income recorded":net>=0?"You kept "+rate+"% of income":"Spending exceeds income"}</div></div>
+    <div class="stat pool${pool<-0.004?" neg":""}"><div class="label"><span class="chip-ico">${ICON.wallet}</span>To assign</div><div class="value">${fmt(pool)}</div><div class="sub">${pool>0.004?`<button class="link" data-go="accounts">Put it into accounts →</button>`:pool<-0.004?`<button class="link" data-go="accounts">More assigned than received →</button>`:"All income is in accounts"}</div></div>
   </section>
   ${insightsHTML(month,inc,exp,net,by)}
   <section class="grid2">
-    <div class="panel"><div class="panel-head"><h2>Spending by category</h2><span class="hint">${cats.length} categories</span></div>
+    <div class="panel"><div class="panel-head"><h2>Spending by account</h2><span class="hint">${plural(cats.length,"account")}</span></div>
       ${cats.length?`<div class="bars">${cats.map(([c,v])=>{const lim=state.budgets[c];const st=budgetStatus(v,lim);
-        return `<div class="bar-row"><span>${esc(catName(c))}${st&&st.cls!=="ok"?`<span class="pill ${st.cls}">${st.cls==="over"?"Over budget":"Near limit"}</span>`:""}</span><span class="amt"><b>${fmt(v)}</b>${lim?" / "+fmt(lim):""}</span>
+        return `<div class="bar-row"><span>${esc(catName(c))}${st&&st.cls!=="ok"?`<span class="pill ${st.cls}">${st.cls==="over"?"Over budget":"Near budget"}</span>`:""}</span><span class="amt"><b>${fmt(v)}</b>${lim?" / "+fmt(lim):""}</span>
         <div class="track"><div class="fill ${st?st.cls==="ok"?"":st.cls:""}" style="width:${Math.max(2,(lim?Math.min(v/lim,1):v/max)*100)}%"></div></div></div>`}).join("")}</div>`
-      :emptyState("chart","No spending yet",`Expenses you record for ${monthLabel(state.month)} will be grouped by category here.`,["expenses","Add an expense"])}
-      ${budgeted.length?"":`<button class="link" data-go="budget">Set monthly limits →</button>`}
+      :emptyState("chart","No spending yet",`Expenses you record for ${monthLabel(state.month)} will be grouped by account here.`,["expenses","Add an expense"])}
+      ${budgeted.length?"":`<button class="link" data-go="accounts">Set monthly budgets →</button>`}
     </div>
     <div class="panel"><div class="panel-head"><h2>Recent activity</h2><a class="link" href="#expenses">View all</a></div>
       ${recent.length?`<div class="list">${recent.map(rowHTML).join("")}</div>`:emptyState("list","No activity this month","Income and expenses you record will show up here, newest first.",["income","Add income"])}
@@ -827,18 +973,24 @@ function insightsHTML(month,inc,exp,net,by){
   else if(net<0)lede=inc>0?`Your balance for ${name} is <b style="color:var(--bad)">negative</b>${so}: you've spent ${fmt(exp)} against ${fmt(inc)} of income, a shortfall of <b>${fmt(-net)}</b>.`:`Your balance for ${name} is <b style="color:var(--bad)">negative</b>${so}: you've spent ${fmt(exp)} and haven't recorded any income yet.`;
   else lede=`Your income and expenses for ${name} are exactly even${so} at ${fmt(inc)}.`;
   const pts=[];
+  const list=a=>a.length===1?a[0]:a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   if(cats.length){
     const [top,val]=cats[0];
-    pts.push(["info",`<b>${esc(catName(top))}</b> is your highest spending category at ${fmt(val)}, ${Math.round(val/exp*100)}% of all spending this month.`+(cats[1]?` Next is ${esc(catName(cats[1][0]))} at ${fmt(cats[1][1])}.`:"")]);
+    pts.push(["info",`<b>${esc(catName(top))}</b> is the account you spent most from, ${fmt(val)} or ${Math.round(val/exp*100)}% of all spending this month.`+(cats[1]?` Next is ${esc(catName(cats[1][0]))} at ${fmt(cats[1][1])}.`:"")]);
     const big=month.filter(e=>e.type==="expense").sort((a,b)=>b.amount-a.amount)[0];
     if(big&&cats.length>1)pts.push(["info",`Your largest single expense was ${esc(big.desc)} (${fmt(Number(big.amount))}) on ${shortDate(big.date)}.`]);
   }else pts.push(["info",`No expenses recorded for ${name} yet.`]);
+  const end=monthEnd(state.month);
+  const neg=catsOf("expense",true).map(c=>[c,balance(c.id,end)]).filter(([,b])=>b<-0.004);
+  if(neg.length)pts.push(["over",`${list(neg.map(([c,b])=>`<b>${esc(c.name)}</b> (${fmt(b)})`))} ${neg.length===1?"is":"are"} overspent. Move money in to cover ${neg.length===1?"it":"them"}.`]);
   const over=budgetIds().filter(c=>(by[c]||0)>state.budgets[c]);
   const near=budgetIds().filter(c=>(by[c]||0)<=state.budgets[c]&&(by[c]||0)>=state.budgets[c]*.8);
-  const list=a=>a.length===1?a[0]:a.slice(0,-1).join(", ")+" and "+a[a.length-1];
-  if(over.length)pts.push(["over",`Over budget in ${list(over.map(c=>`<b>${esc(catName(c))}</b> (by ${fmt(by[c]-state.budgets[c])})`))}.`]);
-  if(near.length)pts.push(["warn",`${list(near.map(c=>`<b>${esc(catName(c))}</b>`))} ${near.length===1?"has":"have"} used 80% or more of ${near.length===1?"its":"their"} limit.`]);
-  if(!over.length&&!near.length&&budgetIds().length)pts.push(["ok",`Every budgeted category is under 80% of its limit.`]);
+  if(over.length)pts.push(["over",`Spending is over the monthly budget in ${list(over.map(c=>`<b>${esc(catName(c))}</b> (by ${fmt(by[c]-state.budgets[c])})`))}.`]);
+  if(near.length)pts.push(["warn",`${list(near.map(c=>`<b>${esc(catName(c))}</b>`))} ${near.length===1?"has":"have"} used 80% or more of ${near.length===1?"its":"their"} monthly budget.`]);
+  if(!over.length&&!near.length&&budgetIds().length)pts.push(["ok",`Every account with a monthly budget is under 80% of it.`]);
+  const pool=balance(null,end);
+  if(pool>0.004)pts.push(["info",`<b>${fmt(pool)}</b> is waiting in To assign. Put it into your accounts.`]);
+  else if(pool<-0.004)pts.push(["over",`You've put ${fmt(-pool)} more into accounts than you've received. Move money back to To assign, or add income.`]);
   const prev=state.entries.filter(e=>e.type==="expense"&&e.date&&e.date.slice(0,7)===shiftMonth(state.month,-1));
   if(prev.length&&exp>0){const p=sum(prev);const d=Math.round((exp-p)/p*100);
     pts.push(["info",d===0?`Spending is level with ${monthLabel(shiftMonth(state.month,-1)).split(" ")[0]}.`:`Spending is ${Math.abs(d)}% ${d>0?"higher":"lower"} than ${monthLabel(shiftMonth(state.month,-1)).split(" ")[0]} (${fmt(p)}).`])}
@@ -848,7 +1000,7 @@ function insightsHTML(month,inc,exp,net,by){
 function rowHTML(e){
   const isIn=e.type==="income";
   return `<div class="row"><div class="badge ${isIn?"in":"out"}">${esc(initials(catName(e.categoryId)))}</div>
-    <div class="what"><div class="desc">${esc(e.desc)}</div><div class="meta">${esc(catName(e.categoryId))} · ${shortDate(e.date)}${e.example?'<span class="pill ex">Example</span>':""}</div></div>
+    <div class="what"><div class="desc">${esc(e.desc)}</div><div class="meta">${esc(catName(e.categoryId))}${isIn&&e.accountId?" → "+esc(catName(e.accountId)):""} · ${shortDate(e.date)}${e.example?'<span class="pill ex">Example</span>':""}</div></div>
     <div class="money ${isIn?"in":""}">${isIn?"+":"−"}${fmt(Number(e.amount))}</div></div>`;
 }
 
@@ -858,6 +1010,7 @@ function viewEntries(type){
   const total=sum(list);
   const ed=state.editing?state.entries.find(e=>e.id===state.editing&&e.type===type):null;
   const def=ed?ed.date:(state.month===monthKey(new Date())?todayISO():state.month+"-01");
+  const catLabel=isIn?"Source":"Pay from", newWord=isIn?"income source":"account";
   return header(isIn?"Money in":"Money out",isIn?"Income":"Expenses")+banner()+dueHTML(type)+`
   <section class="split">
     <div class="panel${ed?" editing-panel":""}" id="${type}-form-panel"><h2>${ed?"Edit "+word:"Add "+(isIn?"income":"an expense")}</h2>
@@ -867,8 +1020,9 @@ function viewEntries(type){
           <div class="field"><label for="${type}-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="${type}-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${ed?Number(ed.amount):""}"></div></div>
           <div class="field"><label for="${type}-date">Date</label><input id="${type}-date" name="date" type="date" value="${def}"></div>
         </div>
-        <div class="field"><div class="label-row"><label for="${type}-cat">Category</label><a class="link" href="#categories">Manage</a></div><select id="${type}-cat" name="category">${catOptions(type,ed?ed.categoryId:"",true)}</select>
-          <div class="newcat" id="${type}-newcat-row" hidden><input id="${type}-newcat-name" maxlength="40" placeholder="New ${word} category" autocomplete="off" aria-label="New ${word} category name"><button class="btn ghost" type="button" data-act="quick-cat" data-type="${type}">Add category</button></div></div>
+        <div class="field"><div class="label-row"><label for="${type}-cat">${catLabel}</label><a class="link" href="#categories">Manage</a></div><select id="${type}-cat" name="category">${catOptions(type,ed?ed.categoryId:"",true)}</select>
+          <div class="newcat" id="${type}-newcat-row" hidden><input id="${type}-newcat-name" maxlength="40" placeholder="New ${newWord}" autocomplete="off" aria-label="New ${newWord} name"><button class="btn ghost" type="button" data-act="quick-cat" data-type="${type}">Add ${isIn?"source":"account"}</button></div></div>
+        ${isIn?`<div class="field"><label for="income-account">Put into</label><select id="income-account" name="account">${acctOptions(ed?ed.accountId||"":"",true).replace('>To assign<','>To assign (recommended)<')}</select></div>`:""}
         ${ed?(ed.recurringId?`<p class="hint">This entry comes from a monthly repeat. Changes here apply to this entry only.</p>`:"")
           :`<label class="check" for="${type}-repeat"><input type="checkbox" id="${type}-repeat" name="repeat"><span>Repeat every month<small>It will be ready to add with one tap each month.</small></span></label>`}
         <div class="form-actions">${ed?`<button class="btn" type="submit">Save changes</button><button class="btn ghost" type="button" data-act="cancel-edit">Cancel</button>`:`<button class="btn" type="submit">Add ${word}</button>`}</div>
@@ -876,8 +1030,8 @@ function viewEntries(type){
       </form>
     </div>
     <div class="panel"><div class="panel-head"><h2>${monthLabel(state.month)}</h2><span class="hint">${plural(list.length,"entry","entries")}</span></div>
-      ${list.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="amt">Amount</th><th><span hidden>Actions</span></th></tr></thead><tbody>
-      ${list.map(e=>`<tr${ed&&ed.id===e.id?' class="editing"':""}><td class="date">${shortDate(e.date)}</td><td class="desc">${esc(e.desc)}${e.recurringId?'<span class="pill rep">Monthly</span>':""}${e.example?'<span class="pill ex">Example</span>':""}</td><td><span class="cat">${esc(catName(e.categoryId))}</span></td><td class="amt">${fmt(Number(e.amount))}</td>
+      ${list.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>${isIn?"Source":"Account"}</th><th class="amt">Amount</th><th><span hidden>Actions</span></th></tr></thead><tbody>
+      ${list.map(e=>`<tr${ed&&ed.id===e.id?' class="editing"':""}><td class="date">${shortDate(e.date)}</td><td class="desc">${esc(e.desc)}${e.recurringId?'<span class="pill rep">Monthly</span>':""}${isIn&&e.accountId?`<span class="pill rep">→ ${esc(catName(e.accountId))}</span>`:""}${e.example?'<span class="pill ex">Example</span>':""}</td><td><span class="cat">${esc(catName(e.categoryId))}</span></td><td class="amt">${fmt(Number(e.amount))}</td>
         <td class="acts"><div class="acts-in"><button class="icon-act" data-edit="${esc(e.id)}" aria-label="Edit ${esc(e.desc)}">${ICON.edit}</button><button class="del" data-del="${esc(e.id)}" aria-label="Delete ${esc(e.desc)}">${ICON.trash}</button></div></td></tr>`).join("")}
       </tbody><tfoot><tr><td colspan="3">Total</td><td class="amt">${fmt(total)}</td><td></td></tr></tfoot></table></div>`
       :emptyState(isIn?"inbox":"outbox",`No ${isIn?"income":"expenses"} in ${monthLabel(state.month)}`,`Use the form to record your first ${word} for this month. It will be listed here with a running total.`)}
@@ -885,50 +1039,139 @@ function viewEntries(type){
   </section>`+repeatRulesHTML(type);
 }
 
-function viewBudget(){
-  const by=spentBy();
-  // Visible expense categories, plus hidden ones that still have a limit or spending this month.
-  const cats=state.categories.filter(c=>c.type==="expense"&&(!c.hidden||state.budgets[c.id]||by[c.id])).sort(catSort);
-  const totalLimit=cats.reduce((a,c)=>a+(Number(state.budgets[c.id])||0),0);
-  const totalSpent=Object.values(by).reduce((a,v)=>a+v,0);
-  const over=budgetIds().filter(c=>(by[c]||0)>state.budgets[c]).length;
-  return header("Plan","Budget")+banner()+`
-  <section class="panel">
-    <div class="totals">
-      <div>Total monthly limit<b>${fmt(totalLimit)}</b></div>
-      <div>Spent in ${monthLabel(state.month).split(" ")[0]}<b>${fmt(totalSpent)}</b></div>
-      <div>Categories over limit<b style="color:${over?"var(--bad)":"var(--fg)"}">${over}</b></div>
-    </div>
-  </section>
-  <section class="panel"><div class="panel-head"><h2>Monthly spending limits</h2><span class="hint">Limits repeat every month. Leave blank for no limit. <a class="link" href="#categories">Manage categories</a></span></div>
-    ${Object.values(state.budgets).some(v=>v>0)?"":emptyState("gauge","No limits set yet","Type a monthly amount next to any category below. A progress bar appears as soon as a limit is set.",null,true)}
-    <div class="legend"><span><i class="sw ok"></i>Under 80%</span><span><i class="sw warn"></i>80% or more</span><span><i class="sw over"></i>Over limit</span></div>
-    <div class="budget-list">${cats.map((k,i)=>{const c=k.id,nm=esc(k.name);const lim=Number(state.budgets[c])||0;const sp=by[c]||0;const st=budgetStatus(sp,lim);
-      return `<div class="b-row"><div class="b-name"><i class="sw ${st?st.cls:"none"}" aria-hidden="true"></i>${nm}${k.hidden?'<span class="pill ex">Hidden</span>':""}<small>${sp?fmt(sp)+" spent":"Nothing spent"}</small></div>
-      <div class="b-limit"><span>${esc(symbol())}</span><input id="limit-${i}" data-cat="${esc(c)}" type="number" inputmode="decimal" min="0" step="1" placeholder="No limit" value="${lim||""}" aria-label="${nm} monthly limit"></div>
-      <div class="b-prog">${lim?`<div class="line"><span><b>${Math.round(st.pct*100)}%</b> · ${fmt(sp)} of ${fmt(lim)}</span><span class="pill ${st.cls}">${st.cls==="over"?"● ":st.cls==="warn"?"▲ ":""}${st.label}</span></div><div class="track" role="progressbar" aria-label="${nm} spending" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(st.pct,1)*100)}"><div class="fill ${st.cls==="ok"?"ok":st.cls}" style="width:${Math.max(sp?2:0,Math.min(st.pct,1)*100)}%"></div></div>`:`<div class="line"><span>No limit set</span></div><div class="track"></div>`}</div></div>`}).join("")}
-    </div>
+/* ---------- accounts page, account page, moving and funding money ---------- */
+function fundDate(){return state.month===monthKey(new Date())?todayISO():state.month+"-01"}
+function fundPlan(){
+  const m=state.month;
+  return catsOf("expense").map(c=>{
+    const lim=Number(state.budgets[c.id])||0;
+    const done=round2(state.transfers.filter(t=>t.kind==="fund"&&t.to===c.id&&t.date.slice(0,7)===m).reduce((a,t)=>a+Number(t.amount),0));
+    return {c,lim,done,need:round2(Math.max(0,lim-done))};
+  }).filter(x=>x.lim>0);
+}
+function fundHTML(){
+  const plan=fundPlan(),todo=plan.filter(x=>x.need>0),total=round2(todo.reduce((a,x)=>a+x.need,0));
+  const pool=balance(null,monthEnd(state.month)),name=monthLabel(state.month).split(" ")[0];
+  let body;
+  if(!plan.length)body=`<p class="body-text">Give an account a monthly budget in the list below. Fund accounts then tops each one up to its budget, once a month.</p><div class="form-actions start"><button class="btn ghost" data-act="fund-cancel">Close</button></div>`;
+  else if(!todo.length)body=`<p class="body-text">Every account with a monthly budget is already funded for ${name}.</p><div class="form-actions start"><button class="btn ghost" data-act="fund-cancel">Close</button></div>`;
+  else body=`<div class="fund-list">${todo.map(x=>`<div class="fund-row"><span>${esc(x.c.name)}${x.done?`<small>${fmt(x.done)} of ${fmt(x.lim)} already added this month</small>`:""}</span><b>${fmt(x.need)}</b></div>`).join("")}
+      <div class="fund-row total"><span>Total from To assign</span><b>${fmt(total)}</b></div></div>
+    ${total>pool+0.004?`<p class="warn-text">That's ${fmt(round2(total-pool))} more than To assign holds (${fmt(pool)}). The accounts will still be funded, and To assign will show a negative amount until more income arrives.</p>`:""}
+    <div class="form-actions start"><button class="btn" data-act="fund-confirm">Fund ${plural(todo.length,"account")}</button><button class="btn ghost" data-act="fund-cancel">Cancel</button></div>`;
+  return `<section class="panel" id="fund-panel"><div class="panel-head"><h2>Fund accounts for ${name}</h2><span class="hint">Tops each account up to its monthly budget</span></div>${body}</section>`;
+}
+function moveFormHTML(pre){
+  pre=pre||{};
+  const first=catsOf("expense")[0];
+  const from=pre.from!==undefined?pre.from:"", to=pre.to!==undefined?pre.to:(from?"":(first?first.id:""));
+  return `<section class="panel" id="move-panel"><div class="panel-head"><h2>Move money</h2><span class="hint">Between To assign and your accounts</span></div>
+  <form class="move" data-kind="move" novalidate>
+    <div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${acctOptions(from,true)}</select></div>
+    <div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${acctOptions(to,true)}</select></div>
+    <div class="field"><label for="mv-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="mv-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div></div>
+    <div class="field"><label for="mv-date">Date</label><input id="mv-date" name="date" type="date" value="${fundDate()}"></div>
+    <div class="field wide"><label for="mv-note">Note <span class="opt">(optional)</span></label><input id="mv-note" name="note" maxlength="80" placeholder="e.g. Cover the electricity bill" autocomplete="off"></div>
+    <div class="form-actions start wide"><button class="btn" type="submit">Move money</button><button class="btn ghost" type="button" data-act="move-cancel">Cancel</button></div>
+    <p class="form-msg wide" aria-live="polite"></p>
+  </form></section>`;
+}
+function viewAccounts(){
+  const m=state.month,end=monthEnd(m),name=monthLabel(m).split(" ")[0],by=spentBy();
+  const pool=balance(null,end);
+  const rows=state.categories.filter(c=>c.type==="expense")
+    .map(c=>({c,bal:balance(c.id,end),f:monthFlows(c.id,m),sp:by[c.id]||0,lim:Number(state.budgets[c.id])||0}))
+    .filter(a=>!a.c.hidden||Math.abs(a.bal)>0.004||a.lim||a.sp).sort((a,b)=>catSort(a.c,b.c));
+  const inAccts=round2(rows.reduce((a,r)=>a+r.bal,0)),spent=round2(Object.values(by).reduce((a,v)=>a+v,0)),neg=rows.filter(r=>r.bal<-0.004).length;
+  return header("Your money","Accounts")+upgradeNotice()+banner()+`
+  <section class="panel assign${pool<-0.004?" neg":""}"><div class="assign-main"><div class="eyebrow">To assign</div><div class="assign-value">${fmt(pool)}</div>
+      <p class="hint">${pool<-0.004?"You've put more into accounts than you've received. Move money back to To assign, or add income.":pool>0.004?"Income that isn't in an account yet. Fund your accounts, or move it where you need it.":"All of your income is in accounts."}</p></div>
+    <div class="assign-acts"><button class="btn" data-act="fund-open">Fund accounts</button><button class="btn ghost" data-act="move-open">Move money</button></div></section>
+  ${state.fundOpen?fundHTML():""}${state.moveOpen?moveFormHTML(state.moveOpen):""}
+  <section class="panel"><div class="totals"><div>In accounts<b>${fmt(inAccts)}</b></div><div>Spent in ${name}<b>${fmt(spent)}</b></div><div>Overspent accounts<b style="color:${neg?"var(--bad)":"var(--fg)"}">${neg}</b></div></div></section>
+  <section class="panel"><div class="panel-head"><h2>Accounts</h2><span class="hint">Balances at the end of ${name}. <a class="link" href="#categories">Add or manage accounts</a></span></div>
+    <div class="legend"><span><i class="sw ok"></i>Under 80% of monthly budget</span><span><i class="sw warn"></i>80% or more</span><span><i class="sw over"></i>Over budget</span></div>
+    ${rows.length?`<div class="acct-list">${rows.map((r,i)=>acctRowHTML(r,i)).join("")}</div>`:emptyState("gauge","No accounts yet","Add an account, such as Groceries or Rent, then fund it from To assign.",["categories","Add an account"])}
   </section>`;
+}
+function acctRowHTML(r,i){
+  const c=r.c,id=esc(c.id),nm=esc(c.name),st=budgetStatus(r.sp,r.lim);
+  return `<div class="acct-row">
+    <div class="acct-name"><a class="acct-link" href="#account-${id}">${nm}</a>${c.target?'<span class="pill rep">Goal</span>':""}${c.hidden?'<span class="pill ex">Hidden</span>':""}${r.bal<-0.004?'<span class="pill over">Overspent</span>':""}
+      <small>${r.f.in||r.f.out?`This month <span class="pos">+${fmt(r.f.in)}</span> · −${fmt(r.f.out)}`:"No money in or out this month"}</small></div>
+    <div class="acct-bal${r.bal<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(r.bal)}</div>
+    <div class="b-limit"><span>${esc(symbol())}</span><input id="limit-${i}" data-cat="${id}" type="number" inputmode="decimal" min="0" step="1" placeholder="Budget" value="${r.lim||""}" aria-label="${nm} monthly budget"></div>
+    <div class="b-prog">${r.lim?`<div class="line"><span><b>${Math.round(st.pct*100)}%</b> · ${fmt(r.sp)} of ${fmt(r.lim)} spent</span><span class="pill ${st.cls}">${st.cls==="over"?"● ":st.cls==="warn"?"▲ ":""}${st.label}</span></div><div class="track" role="progressbar" aria-label="${nm} spending" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(st.pct,1)*100)}"><div class="fill ${st.cls==="ok"?"ok":st.cls}" style="width:${Math.max(r.sp?2:0,Math.min(st.pct,1)*100)}%"></div></div>`
+      :`<div class="line"><span>${r.sp?fmt(r.sp)+" spent · ":""}No monthly budget</span></div><div class="track"></div>`}</div>
+  </div>`;
+}
+function viewAccount(id){
+  const c=catById(id);
+  if(!c||c.type!=="expense")return `<div class="head"><div><div class="eyebrow"><a class="link" href="#accounts">Accounts</a></div><h1>Account not found</h1></div></div>
+    ${emptyState("gauge","This account doesn't exist","It may have been merged into another account or deleted.",["accounts","Back to Accounts"])}`;
+  const m=state.month,start=m+"-01",end=monthEnd(m),name=monthLabel(m).split(" ")[0],sid=esc(id);
+  const opening=balanceBefore(id,start),f=monthFlows(id,m),closing=round2(opening+f.in-f.out);
+  const recs=[];
+  for(const t of state.transfers)if((t.to===id||t.from===id)&&t.date>=start&&t.date<=end)
+    recs.push({date:t.date,at:t.createdAt||"",desc:transferDesc(t,id),amt:t.to===id?Number(t.amount):-Number(t.amount),tid:t.id,ex:t.example});
+  for(const e of state.entries){
+    if(e.date<start||e.date>end)continue;
+    if(e.type==="expense"&&e.categoryId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc,amt:-Number(e.amount),ex:e.example});
+    else if(e.type==="income"&&e.accountId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc+" (income)",amt:Number(e.amount),ex:e.example});
+  }
+  recs.sort((a,b)=>(a.date+a.at).localeCompare(b.date+b.at));
+  let run=opening;
+  const rows=recs.map(r=>{run=round2(run+r.amt);return `<tr><td class="date">${shortDate(r.date)}</td><td class="desc">${esc(r.desc)}${r.ex?'<span class="pill ex">Example</span>':""}</td>
+    <td class="amt${r.amt>=0?" pos":""}">${r.amt>=0?"+":"−"}${fmt(Math.abs(r.amt))}</td><td class="bal${run<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(run)}</td>
+    <td class="acts">${r.tid?`<div class="acts-in"><button class="del" data-deltr="${esc(r.tid)}" aria-label="Remove this money move">${ICON.trash}</button></div>`:""}</td></tr>`}).join("");
+  const lim=Number(state.budgets[id])||0,target=Number(c.target)||0;
+  const saved=balance(id,nowEnd()),pct=target?Math.max(0,saved)/target:0;
+  return header(`<a class="link" href="#accounts">Accounts</a>`,esc(c.name))+`
+  <section class="panel"><div class="totals">
+    <div>Balance, end of ${name}<b class="${closing<-0.004?"neg-text":""}">${fmt(closing)}</b></div>
+    <div>Start of ${name}<b>${fmt(opening)}</b></div><div>Added<b>+${fmt(f.in)}</b></div><div>Taken out<b>−${fmt(f.out)}</b></div>
+  </div>
+  <div class="form-actions start"><button class="btn" data-act="move-open" data-to="${sid}">Add money</button><button class="btn ghost" data-act="move-open" data-from="${sid}">Move money out</button></div></section>
+  ${state.moveOpen?moveFormHTML(state.moveOpen):""}
+  ${target?`<section class="panel"><div class="panel-head"><h2>Savings goal</h2><span class="hint">Target ${fmt(target)}${c.targetDate?" by "+longDate(c.targetDate):""}</span></div>
+    <div class="goal-fig"><span><span class="big">${Math.round(pct*100)}%</span> saved</span><span><b>${fmt(saved)}</b> saved · <b>${fmt(Math.max(0,target-saved))}</b> to go</span></div>
+    <div class="track"><div class="fill${saved>=target?" ok":""}" style="width:${saved>0?Math.max(2,Math.min(pct,1)*100):0}%"></div></div></section>`:""}
+  <section class="panel"><div class="panel-head"><h2>Statement for ${monthLabel(m)}</h2><span class="hint">${plural(recs.length,"record")}${lim?" · monthly budget "+fmt(lim):""}</span></div>
+    ${recs.length||opening?`<div class="table-wrap"><table class="stmt"><thead><tr><th>Date</th><th>Description</th><th class="amt">Amount</th><th class="bal">Balance</th><th><span hidden>Actions</span></th></tr></thead><tbody>
+      <tr class="open-row"><td class="date">${shortDate(start)}</td><td class="desc">Balance at the start of ${name}</td><td class="amt"></td><td class="bal${opening<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(opening)}</td><td class="acts"></td></tr>
+      ${rows}</tbody></table></div>`
+      :emptyState("list","Nothing in or out this month",`Add money to ${esc(c.name)} from To assign, or pay an expense from it, and it will be listed here with a running balance.`,null,true)}
+  </section>
+  <section class="panel"><h2>Account settings</h2>
+    <form class="acct-settings" data-kind="acct-settings" data-id="${sid}" novalidate>
+      <div class="field"><label for="as-name">Name</label><input id="as-name" name="name" maxlength="40" value="${esc(c.name)}" autocomplete="off"></div>
+      <div class="field"><label for="as-budget">Monthly budget <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-budget" name="budget" type="number" inputmode="decimal" min="0" step="1" value="${lim||""}" placeholder="No budget"></div></div>
+      <div class="field"><label for="as-target">Savings target <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-target" name="target" type="number" inputmode="decimal" min="0" step="0.01" value="${target||""}" placeholder="No target"></div></div>
+      <div class="field"><label for="as-date">Target date <span class="opt">(optional)</span></label><input id="as-date" name="targetDate" type="date" value="${c.targetDate||""}"></div>
+      <div class="form-actions start wide"><button class="btn" type="submit">Save changes</button>${c.hidden?`<button class="btn ghost" type="button" data-catshow="${sid}">Show account</button>`:catsOf("expense").length>1?`<button class="btn ghost" type="button" data-cathide="${sid}">Hide account</button>`:""}</div>
+      <p class="form-msg wide" aria-live="polite"></p>
+      <p class="hint wide">A savings target makes this account appear on the Savings goals page. To merge or delete the account, use the <a class="link" href="#categories">Categories page</a>.</p>
+    </form></section>`;
 }
 
 function viewCategories(){
   const panel=type=>{
     const word=type==="income"?"income":"expense";
     const list=catsOf(type,true);
-    return `<div class="panel"><div class="panel-head"><h2>${type==="income"?"Income":"Expense"} categories</h2><span class="hint">${plural(list.filter(c=>!c.hidden).length,"in use","in use")}${list.some(c=>c.hidden)?" · "+list.filter(c=>c.hidden).length+" hidden":""}</span></div>
+    return `<div class="panel"><div class="panel-head"><h2>${type==="income"?"Income sources":"Accounts"}</h2><span class="hint">${plural(list.filter(c=>!c.hidden).length,"in use","in use")}${list.some(c=>c.hidden)?" · "+list.filter(c=>c.hidden).length+" hidden":""}</span></div>
       <form class="cat-add" data-kind="cat-add" data-type="${type}" novalidate>
-        <div class="field"><label for="newcat-${type}">New ${word} category</label><input id="newcat-${type}" name="name" maxlength="40" placeholder="${type==="income"?"e.g. Side business":"e.g. Pets"}" autocomplete="off"></div>
+        <div class="field"><label for="newcat-${type}">New ${type==="income"?"income source":"account"}</label><input id="newcat-${type}" name="name" maxlength="40" placeholder="${type==="income"?"e.g. Side business":"e.g. Pets"}" autocomplete="off"></div>
         <button class="btn" type="submit" style="margin-top:26px">Add</button>
         <p class="form-msg" aria-live="polite"></p>
       </form>
       <div class="cat-list">${list.map(c=>catRow(c,type)).join("")}</div></div>`;
   };
   return `<div class="head"><div><div class="eyebrow">Organise</div><h1>Categories</h1></div></div>
-  <p class="cat-intro">Add your own categories, rename them, hide the ones you don't use, or merge two into one. Changes apply everywhere, including past entries, repeating items and budget limits.</p>
+  <p class="cat-intro"><b>Accounts</b> hold your money: you move money into them from To assign, and expenses are paid out of them. <b>Income sources</b> label where income comes from. Rename, hide or merge them at any time; changes apply everywhere, including past entries.</p>
   <section class="grid2">${panel("expense")}${panel("income")}</section>`;
 }
 function catRow(c,type){
-  const u=catUsage(c.id),used=u.entries||u.rules||u.budget,id=esc(c.id),ed=state.catEdit&&state.catEdit.id===c.id?state.catEdit.mode:null;
+  const u=catUsage(c.id),used=isUsed(u),id=esc(c.id),ed=state.catEdit&&state.catEdit.id===c.id?state.catEdit.mode:null;
   const visible=catsOf(type).length;
   let inline="";
   if(ed==="rename")inline=`<form class="cat-inline" data-kind="cat-rename" data-id="${id}" novalidate>
@@ -938,10 +1181,10 @@ function catRow(c,type){
   else if(ed==="merge"){
     const targets=catsOf(type,true).filter(x=>x.id!==c.id);
     inline=targets.length?`<form class="cat-inline" data-kind="cat-merge" data-id="${id}" novalidate>
-      <p>Move everything in <b>${esc(c.name)}</b> (${usageText(u).toLowerCase()}) into another category, then remove ${esc(c.name)}. Budget limits are added together.</p>
+      <p>Move everything in <b>${esc(c.name)}</b> (${usageText(u).toLowerCase()}) into another ${type==="income"?"income source":"account"}, then remove ${esc(c.name)}.${type==="income"?"":" Its money moves across too, and monthly budgets are added together."}</p>
       <div class="field"><select id="cm-${id}" name="target" aria-label="Merge ${esc(c.name)} into">${targets.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}${t.hidden?" (hidden)":""}</option>`).join("")}</select></div>
       <button class="btn" type="submit">Merge</button><button class="btn ghost" type="button" data-act="cat-cancel">Cancel</button>
-      <p class="form-msg" aria-live="polite"></p></form>`:`<form class="cat-inline"><p>There's no other ${type} category to merge into.</p><button class="btn ghost" type="button" data-act="cat-cancel">OK</button></form>`;
+      <p class="form-msg" aria-live="polite"></p></form>`:`<form class="cat-inline"><p>There's nothing else to merge into yet.</p><button class="btn ghost" type="button" data-act="cat-cancel">OK</button></form>`;
   }
   else if(ed==="delete")inline=`<form class="cat-inline"><p>Delete <b>${esc(c.name)}</b>? It isn't used anywhere.</p><button class="btn danger" type="button" data-catdel="${id}">Delete</button><button class="btn ghost" type="button" data-act="cat-cancel">Cancel</button></form>`;
   const lastVisible=!c.hidden&&visible<=1;
@@ -954,16 +1197,18 @@ function catRow(c,type){
 }
 
 function longDate(iso){const [y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
-function goalSaved(id){return sum(state.contribs.filter(c=>c.goalId===id))}
+// A savings goal is an account with a target. Its progress is the account's balance.
+function goalAccounts(){return catsOf("expense").filter(c=>Number(c.target)>0).sort((a,b)=>(a.createdAt||"").localeCompare(b.createdAt||""))}
 function viewGoals(){
-  const goals=[...state.goals].sort((a,b)=>(a.createdAt||"").localeCompare(b.createdAt||""));
-  const totalSaved=goals.reduce((a,g)=>a+goalSaved(g.id),0);
+  const goals=goalAccounts(),upTo=nowEnd(),pool=balance(null,upTo);
+  const savedOf=g=>Math.max(0,balance(g.id,upTo));
+  const totalSaved=goals.reduce((a,g)=>a+savedOf(g),0);
   const totalTarget=goals.reduce((a,g)=>a+(Number(g.target)||0),0);
-  const reached=goals.filter(g=>goalSaved(g.id)>=g.target).length;
+  const reached=goals.filter(g=>savedOf(g)>=g.target).length;
   const today=todayISO();
   const card=g=>{
-    const saved=goalSaved(g.id), target=Number(g.target)||0, pct=target?saved/target:0, remaining=Math.max(0,target-saved), done=saved>=target;
-    let note="", pill="";
+    const id=esc(g.id),saved=savedOf(g),target=Number(g.target)||0,pct=target?saved/target:0,remaining=Math.max(0,target-saved),done=saved>=target;
+    let note="",pill="";
     if(done){pill=`<span class="pill ok">Reached</span>`;note=saved>target?`You've saved ${fmt(saved-target)} more than your target.`:"You've hit your target.";}
     else if(g.targetDate){
       if(g.targetDate<today){pill=`<span class="pill over">Past target date</span>`;note=`${fmt(remaining)} still to go. The target date was ${longDate(g.targetDate)}.`}
@@ -971,33 +1216,35 @@ function viewGoals(){
         const months=Math.max(1,Math.ceil(days/30.44));
         note=`Save about <b style="color:var(--fg)">${fmt(remaining/months)}</b> a month to reach it by ${longDate(g.targetDate)} (${months} ${months===1?"month":"months"} left).`}
     }else note="No target date set.";
-    const cs=state.contribs.filter(c=>c.goalId===g.id).sort((a,b)=>(b.date+(b.createdAt||"")).localeCompare(a.date+(a.createdAt||"")));
+    const cs=state.transfers.filter(t=>t.to===g.id&&t.kind!=="opening").sort((a,b)=>(b.date+(b.createdAt||"")).localeCompare(a.date+(a.createdAt||"")));
     const shown=cs.slice(0,4);
     const confirming=state.confirmGoal===g.id;
     return `<article class="panel goal">
-      ${state.editGoal===g.id?`<form class="goal-edit" data-kind="goal-edit" data-id="${esc(g.id)}" novalidate>
-        <div class="field"><label for="ge-name-${esc(g.id)}">Goal name</label><input id="ge-name-${esc(g.id)}" name="name" maxlength="60" value="${esc(g.name)}" autocomplete="off"></div>
-        <div class="field"><label for="ge-target-${esc(g.id)}">Target amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="ge-target-${esc(g.id)}" name="target" type="number" inputmode="decimal" min="0" step="0.01" value="${target}"></div></div>
-        <div class="field"><label for="ge-date-${esc(g.id)}">Target date <span class="opt">(optional)</span></label><input id="ge-date-${esc(g.id)}" name="targetDate" type="date" value="${g.targetDate||""}"></div>
+      ${state.editGoal===g.id?`<form class="goal-edit" data-kind="goal-edit" data-id="${id}" novalidate>
+        <div class="field"><label for="ge-name-${id}">Goal name</label><input id="ge-name-${id}" name="name" maxlength="40" value="${esc(g.name)}" autocomplete="off"></div>
+        <div class="field"><label for="ge-target-${id}">Target amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="ge-target-${id}" name="target" type="number" inputmode="decimal" min="0" step="0.01" value="${target}"></div></div>
+        <div class="field"><label for="ge-date-${id}">Target date <span class="opt">(optional)</span></label><input id="ge-date-${id}" name="targetDate" type="date" value="${g.targetDate||""}"></div>
         <div class="form-actions"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="cancel-goal-edit">Cancel</button></div>
         <p class="form-msg" aria-live="polite"></p>
-      </form>`:`<div class="goal-top"><div><h2>${esc(g.name)}${pill}</h2><div class="meta">Target ${fmt(target)}${g.targetDate?" by "+longDate(g.targetDate):""}</div></div></div>`}
+      </form>`:`<div class="goal-top"><div><h2>${esc(g.name)}${pill}</h2><div class="meta">Target ${fmt(target)}${g.targetDate?" by "+longDate(g.targetDate):""}</div></div><a class="link" href="#account-${id}">Open account</a></div>`}
       <div class="goal-fig"><span><span class="big">${Math.round(pct*100)}%</span> saved</span><span><b>${fmt(saved)}</b> saved · <b>${fmt(remaining)}</b> remaining</span></div>
       <div class="track" role="progressbar" aria-label="${esc(g.name)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(pct,1)*100)}"><div class="fill ${done?"ok":""}" style="width:${saved>0?Math.max(2,Math.min(pct,1)*100):0}%"></div></div>
       <p class="goal-note">${note}</p>
-      <form class="contrib" data-kind="contrib" data-goal="${esc(g.id)}" novalidate>
-        <div class="field money-in"><span>${esc(symbol())}</span><input id="camt-${esc(g.id)}" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount" aria-label="Contribution amount for ${esc(g.name)}"></div>
-        <div class="field"><input id="cdate-${esc(g.id)}" name="date" type="date" value="${today}" aria-label="Contribution date"></div>
-        <button class="btn" type="submit">Log contribution</button>
+      <form class="contrib" data-kind="contrib" data-goal="${id}" novalidate>
+        <div class="field money-in"><span>${esc(symbol())}</span><input id="camt-${id}" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount" aria-label="Amount to add to ${esc(g.name)}"></div>
+        <div class="field"><input id="cdate-${id}" name="date" type="date" value="${today}" aria-label="Date"></div>
+        <button class="btn" type="submit">Add to goal</button>
       </form>
-      <p class="form-msg" id="cmsg-${esc(g.id)}" aria-live="polite"></p>
+      <p class="hint">Moves money from To assign (${fmt(pool)} available) into this goal's account.</p>
+      <p class="form-msg" id="cmsg-${id}" aria-live="polite"></p>
       ${cs.length?`<div class="contrib-list">${shown.map(c=>state.editContrib===c.id?`<form class="c-edit" data-kind="contrib-edit" data-id="${esc(c.id)}" novalidate>
-        <div class="field money-in"><span>${esc(symbol())}</span><input id="ce-amt-${esc(c.id)}" name="amount" type="number" inputmode="decimal" min="0" step="0.01" value="${Number(c.amount)}" aria-label="Contribution amount"></div>
-        <div class="field"><input id="ce-date-${esc(c.id)}" name="date" type="date" value="${c.date}" aria-label="Contribution date"></div>
+        <div class="field money-in"><span>${esc(symbol())}</span><input id="ce-amt-${esc(c.id)}" name="amount" type="number" inputmode="decimal" min="0" step="0.01" value="${Number(c.amount)}" aria-label="Amount"></div>
+        <div class="field"><input id="ce-date-${esc(c.id)}" name="date" type="date" value="${c.date}" aria-label="Date"></div>
         <button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="cancel-c-edit">Cancel</button>
         <p class="form-msg" aria-live="polite"></p></form>`
-      :`<div class="c-row"><span class="when">${longDate(c.date)}</span><span class="amt">+${fmt(Number(c.amount))}</span><button class="icon-act" data-editc="${esc(c.id)}" aria-label="Edit contribution of ${fmt(Number(c.amount))}">${ICON.edit}</button><button class="del" data-delc="${esc(c.id)}" aria-label="Delete contribution of ${fmt(Number(c.amount))}">${ICON.trash}</button></div>`).join("")}</div>${cs.length>4?`<p class="goal-note">${cs.length-4} earlier ${cs.length-4===1?"contribution":"contributions"} not shown.</p>`:""}`:`<p class="goal-note">No contributions yet. Log the first one above.</p>`}
-      <div class="goal-actions">${confirming?`<span>Delete this goal and its ${cs.length} ${cs.length===1?"contribution":"contributions"}?</span><button class="link danger" data-delg="${esc(g.id)}">Delete</button><button class="link" data-act="cancel-g">Cancel</button>`:`<button class="link" data-editg="${esc(g.id)}">Edit goal</button><button class="link danger" data-askg="${esc(g.id)}">Delete goal</button>`}</div>
+      :`<div class="c-row"><span class="when">${longDate(c.date)}${c.from!==null?` · from ${esc(catName(c.from))}`:c.kind==="fund"?" · monthly budget":""}</span><span class="amt">+${fmt(Number(c.amount))}</span><button class="icon-act" data-editc="${esc(c.id)}" aria-label="Edit this amount">${ICON.edit}</button><button class="del" data-deltr="${esc(c.id)}" aria-label="Remove this amount">${ICON.trash}</button></div>`).join("")}</div>${cs.length>4?`<p class="goal-note">${cs.length-4} earlier ${cs.length-4===1?"amount":"amounts"} not shown. <a class="link" href="#account-${id}">See the full statement</a></p>`:""}`:`<p class="goal-note">Nothing added yet. Add the first amount above.</p>`}
+      <div class="goal-actions">${confirming?`<span>Stop tracking ${esc(g.name)} as a goal? The account and its ${fmt(balance(g.id,upTo))} stay on the Accounts page.</span><button class="link danger" data-delg="${id}">Remove goal</button><button class="link" data-act="cancel-g">Cancel</button>`
+        :`<button class="link" data-editg="${id}">Edit goal</button><button class="link danger" data-askg="${id}">Remove goal</button>`}</div>
     </article>`;
   };
   return `<div class="head"><div><div class="eyebrow">Plan ahead</div><h1>Savings goals</h1></div></div>
@@ -1010,14 +1257,15 @@ function viewGoals(){
   <section class="split">
     <div class="panel"><h2>Create a goal</h2>
       <form class="entry" data-kind="goal" novalidate>
-        <div class="field"><label for="goal-name">Goal name</label><input id="goal-name" name="name" maxlength="60" placeholder="e.g. Emergency fund" autocomplete="off"></div>
+        <div class="field"><label for="goal-name">Goal name</label><input id="goal-name" name="name" maxlength="40" placeholder="e.g. Emergency fund" autocomplete="off"></div>
         <div class="field"><label for="goal-target">Target amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="goal-target" name="target" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div></div>
         <div class="field"><label for="goal-date">Target date <span class="opt">(optional)</span></label><input id="goal-date" name="targetDate" type="date"></div>
         <button class="btn" type="submit">Create goal</button>
+        <p class="hint">Each goal is an account. Money you add moves out of To assign and into it.</p>
         <p class="form-msg" aria-live="polite"></p>
       </form>
     </div>
-    <div class="goal-list">${goals.length?goals.map(card).join(""):`<div class="panel">${emptyState("target","No savings goals yet","Create a goal with a name and target amount, such as an emergency fund or a holiday. Then log contributions and watch the progress bar fill.")}</div>`}</div>
+    <div class="goal-list">${goals.length?goals.map(card).join(""):`<div class="panel">${emptyState("target","No savings goals yet","Create a goal with a name and target amount, such as an emergency fund or a holiday. Then add money to it and watch the progress bar fill.")}</div>`}</div>
   </section>`;
 }
 
@@ -1028,15 +1276,19 @@ function render(fresh){
   v.classList.remove("enter"); // the fade-in plays only when switching sections (route adds it back after this)
   const focusId=document.activeElement&&document.activeElement.id;
   const keep={};
-  if(!fresh)v.querySelectorAll("form.entry input:not([type=checkbox]),form.entry select,form.contrib input,form.cat-add input,form.cat-inline input,form.goal-edit input,form.c-edit input,form.rule-edit input,form.rule-edit select").forEach(el=>{if(el.id)keep[el.id]=el.value});
-  v.innerHTML=state.view==="income"?viewEntries("income"):state.view==="expenses"?viewEntries("expense"):state.view==="budget"?viewBudget():state.view==="goals"?viewGoals():state.view==="backup"?viewBackup():state.view==="categories"?viewCategories():viewDashboard();
+  if(!fresh)v.querySelectorAll("form.entry input:not([type=checkbox]),form.entry select,form.contrib input,form.cat-add input,form.cat-inline input,form.goal-edit input,form.c-edit input,form.rule-edit input,form.rule-edit select,form.move input,form.move select,form.acct-settings input").forEach(el=>{if(el.id)keep[el.id]=el.value});
+  v.innerHTML=state.view==="income"?viewEntries("income"):state.view==="expenses"?viewEntries("expense"):state.view==="accounts"?viewAccounts():state.view==="account"?viewAccount(state.accountId):state.view==="goals"?viewGoals():state.view==="backup"?viewBackup():state.view==="categories"?viewCategories():viewDashboard();
   Object.entries(keep).forEach(([id,val])=>{const el=document.getElementById(id);if(el&&el.name!=="date"||el&&val)el.value=val});
   v.querySelectorAll("form.entry select[name=category]").forEach(sel=>{const row=document.getElementById(sel.form.dataset.type+"-newcat-row");if(row)row.hidden=sel.value!=="__new"});
   if(focusId){const el=document.getElementById(focusId);if(el&&el.tagName!=="BUTTON")el.focus()}
-  document.querySelectorAll(".nav a,.rail-link").forEach(a=>{if(a.dataset.view===state.view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const navView=state.view==="account"?"accounts":state.view;
+  document.querySelectorAll(".nav a,.rail-link").forEach(a=>{if(a.dataset.view===navView)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.getElementById("currency").value=state.currency;
 }
-function route(){const h=location.hash.replace("#","");state.view=["dashboard","income","expenses","budget","goals","backup","categories"].includes(h)?h:"dashboard";
+function route(){let h=location.hash.replace("#","");if(h==="budget")h="accounts"; // old links to the Budget page
+  if(h.startsWith("account-")){state.view="account";state.accountId=h.slice(8)}
+  else state.view=["dashboard","income","expenses","accounts","goals","backup","categories"].includes(h)?h:"dashboard";
+  state.fundOpen=false;state.moveOpen=null;
   state.editing=state.editGoal=state.editContrib=state.editRule=state.confirmRule=state.restore=state.catEdit=null;render(true);window.scrollTo(0,0);const w=document.getElementById("view");w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(route._t);route._t=setTimeout(()=>w.classList.remove("enter"),600)}
 window.addEventListener("hashchange",route);
 
@@ -1094,8 +1346,34 @@ view.addEventListener("click",async ev=>{
   }
   else if(b.dataset.catdel){
     const c=catById(b.dataset.catdel),u=c&&catUsage(c.id);if(!c)return;
-    if(u.entries||u.rules||u.budget){toast("That category is in use. Merge or hide it instead.");return}
+    if(isUsed(u)){toast("That's in use. Merge or hide it instead.");return}
     state.categories=state.categories.filter(x=>x.id!==c.id);state.catEdit=null;saveLocal();render();toast("Deleted "+c.name);
+  }
+  // funding and moving money
+  else if(b.dataset.act==="fund-open"){state.fundOpen=!state.fundOpen;state.moveOpen=null;render();document.getElementById("fund-panel")?.scrollIntoView({block:"nearest"})}
+  else if(b.dataset.act==="fund-cancel"){state.fundOpen=false;render()}
+  else if(b.dataset.act==="fund-confirm"){
+    const todo=fundPlan().filter(x=>x.need>0),date=fundDate(),now=new Date().toISOString();
+    state.transfers=state.transfers.concat(todo.map(x=>({id:gid("t"),from:null,to:x.c.id,amount:x.need,date,kind:"fund",createdAt:now})));
+    state.fundOpen=false;saveLocal();render();toast("Funded "+plural(todo.length,"account")+" with "+fmt(round2(todo.reduce((a,x)=>a+x.need,0))));
+  }
+  else if(b.dataset.act==="move-open"){
+    const pre={};if(b.dataset.from!==undefined)pre.from=b.dataset.from;if(b.dataset.to!==undefined)pre.to=b.dataset.to;
+    state.moveOpen=pre;state.fundOpen=false;render(true);
+    const panel=document.getElementById("move-panel");if(panel)panel.scrollIntoView({block:"nearest"});
+    document.getElementById("mv-amount")?.focus({preventScroll:true});
+  }
+  else if(b.dataset.act==="move-cancel"){state.moveOpen=null;render(true)}
+  else if(b.dataset.deltr){
+    if(state.editContrib===b.dataset.deltr)state.editContrib=null;
+    state.transfers=state.transfers.filter(t=>t.id!==b.dataset.deltr);saveLocal();render();toast("Money move removed");
+  }
+  else if(b.dataset.act==="dismiss-upgrade"){delete state.meta.upgradeNotice;saveLocal();render()}
+  else if(b.dataset.act==="dl-pre15"){
+    let raw=null;try{raw=localStorage.getItem(PRE15_KEY)}catch(e){}
+    let data=null;try{data=JSON.parse(raw||"null")}catch(e){}
+    if(!data){toast("The copy from before the update isn't on this device any more.");return}
+    await saveFile({app:"monthly-ledger",format:Array.isArray(data.categories)&&data.categories.length?2:1,exportedAt:new Date().toISOString(),data},"monthly-ledger-before-1.5-"+todayISO()+".json");
   }
   // backup and restore
   else if(b.dataset.act==="download-backup"){downloadBackup()}
@@ -1103,7 +1381,7 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.act==="restore-cancel"){state.restore=null;render()}
   else if(b.dataset.act==="restore-confirm"){
     const r=state.restore;if(!r||!r.data)return;
-    const before={entries:state.entries,goals:state.goals,contribs:state.contribs,recurring:state.recurring,budgets:state.budgets,currency:state.currency,categories:state.categories};
+    const before={entries:state.entries,transfers:state.transfers,recurring:state.recurring,budgets:state.budgets,currency:state.currency,categories:state.categories};
     Object.assign(state,r.data);
     if(!saveLocal(true)){Object.assign(state,before);state.restore={...r};render();toast("Couldn't restore: this device's storage is full.");return}
     state.restore=null;toast("Backup restored: "+plural(state.entries.length,"entry","entries"));location.hash="dashboard";render(true);
@@ -1111,25 +1389,23 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.askg){state.confirmGoal=b.dataset.askg;render()}
   else if(b.dataset.act==="cancel-g"){state.confirmGoal=null;render()}
   else if(b.dataset.delg){
-    const id=b.dataset.delg;state.confirmGoal=null;
-    try{for(const c of state.contribs.filter(c=>c.goalId===id))await store.dropDoc("contribs",c.id);await store.dropDoc("goals",id);render();toast("Goal deleted")}catch(e){toast("Couldn't delete that goal. Try again.")}
-  }
-  else if(b.dataset.delc){
-    if(state.editContrib===b.dataset.delc)state.editContrib=null;
-    try{await store.dropDoc("contribs",b.dataset.delc);toast("Contribution deleted")}catch(e){toast("Couldn't delete that contribution. Try again.")}
+    const c=catById(b.dataset.delg);state.confirmGoal=null;if(!c)return;
+    delete c.target;delete c.targetDate;
+    // An account made only for this goal and never used goes away with it.
+    if(!isUsed(catUsage(c.id))&&catsOf("expense").length>1){state.categories=state.categories.filter(x=>x.id!==c.id);saveLocal();render();toast("Goal removed")}
+    else{saveLocal();render();toast(c.name+" is no longer a goal. The account stays on the Accounts page.")}
   }
   else if(b.dataset.del){
     const id=b.dataset.del;if(state.editing===id)state.editing=null;
     try{await store.remove(id);toast("Entry deleted")}catch(e){toast("Couldn't delete that entry. Try again.")}
   }
   else if(b.dataset.act==="clear-ex"){
-    const ex=state.entries.filter(e=>e.example);
-    try{for(const e of ex)await store.remove(e.id);toast("Examples cleared")}catch(e){toast("Couldn't clear all examples. Try again.")}
+    state.entries=state.entries.filter(e=>!e.example);state.transfers=state.transfers.filter(t=>!t.example);saveLocal();render();toast("Examples cleared");
   }
   else if(b.dataset.act==="load-ex"){
-    try{for(const e of exampleEntries())await store.add(e);
-      if(!Object.keys(state.budgets).length){state.budgets=exampleBudgets();await store.saveSettings()}
-      toast("Sample month loaded")}catch(e){toast("Couldn't load the sample. Try again.")}
+    state.entries=state.entries.concat(exampleEntries());
+    if(!Object.keys(state.budgets).length){state.budgets=exampleBudgets();state.transfers=state.transfers.concat(exampleFunding(state.budgets))}
+    saveLocal();render();toast("Sample month loaded");
   }
 });
 view.addEventListener("submit",async ev=>{
@@ -1137,6 +1413,8 @@ view.addEventListener("submit",async ev=>{
   const kind=ev.target.dataset.kind;
   if(kind==="goal-edit"||kind==="contrib-edit"||kind==="rule-edit"){submitEditForm(ev.target);return}
   if(kind==="cat-add"||kind==="cat-rename"||kind==="cat-merge"){submitCatForm(ev.target);return}
+  if(kind==="move"){submitMove(ev.target);return}
+  if(kind==="acct-settings"){submitAcctSettings(ev.target);return}
   if(kind){submitGoalForm(ev.target);return}
   const f=ev.target, msg=f.querySelector(".form-msg");
   const desc=f.desc.value.trim(), amount=Math.round(parseFloat(f.amount.value)*100)/100, date=f.date.value, categoryId=f.category.value;
@@ -1145,22 +1423,25 @@ view.addEventListener("submit",async ev=>{
   else if(!(amount>0))err="Enter an amount greater than zero.";
   else if(!/^\d{4}-\d{2}-\d{2}$/.test(date))err="Pick a date.";
   else if(categoryId==="__new")err="Add the new category first, or pick one from the list.";
-  else if(!catById(categoryId))err="Pick a category.";
+  else if(!catById(categoryId))err=f.dataset.type==="income"?"Pick a source.":"Pick an account to pay from.";
+  const accountId=f.dataset.type==="income"&&f.elements.namedItem("account")?(f.elements.namedItem("account").value||null):null;
+  if(!err&&accountId&&!catById(accountId))err="Pick where to put this income.";
   if(err){msg.textContent=err;msg.className="form-msg err";return}
   if(f.dataset.edit){
     const old=state.entries.find(e=>e.id===f.dataset.edit);
     if(!old){state.editing=null;render(true);return}
     const upd={...old,desc,amount,categoryId,date,updatedAt:new Date().toISOString()};delete upd.example;delete upd.category;
+    if(accountId)upd.accountId=accountId;else delete upd.accountId;
     state.editing=null;
     if(date.slice(0,7)!==state.month)state.month=date.slice(0,7);
     await store.updateEntry(upd);render(true);
     const m=document.querySelector("form.entry .form-msg");if(m){m.textContent="Changes saved: "+desc+", "+fmt(amount)+".";m.className="form-msg ok"}
     return;
   }
-  const entry={id:uid(),type:f.dataset.type,desc,amount,categoryId,date,createdAt:new Date().toISOString()};
+  const entry={id:uid(),type:f.dataset.type,desc,amount,categoryId,date,createdAt:new Date().toISOString()};if(accountId)entry.accountId=accountId;
   const repeat=f.repeat&&f.repeat.checked;
   if(repeat){
-    const rule={id:gid("r"),type:entry.type,desc,amount,categoryId,day:Number(date.slice(8,10)),start:date.slice(0,7),skipped:[],createdAt:entry.createdAt};
+    const rule={id:gid("r"),type:entry.type,desc,amount,categoryId,day:Number(date.slice(8,10)),start:date.slice(0,7),skipped:[],createdAt:entry.createdAt};if(accountId)rule.accountId=accountId;
     state.recurring=state.recurring.concat([rule]);entry.recurringId=rule.id;
   }
   try{
@@ -1179,18 +1460,18 @@ async function submitEditForm(f){
   const money=v=>Math.round(parseFloat(v)*100)/100, now=new Date().toISOString();
   const el=n=>f.elements.namedItem(n);
   if(kind==="goal-edit"){
-    const g=state.goals.find(x=>x.id===id);if(!g)return;
+    const g=catById(id);if(!g)return;
     const name=el("name").value.trim(),target=money(el("target").value),targetDate=el("targetDate").value;
-    if(!name)return fail("Enter a name for the goal.");
+    const nameErr=checkCatName("expense",name,g.id);if(nameErr)return fail(nameErr);
     if(!(target>0))return fail("Enter a target amount greater than zero.");
-    const upd={...g,name,target,updatedAt:now};if(targetDate)upd.targetDate=targetDate;else delete upd.targetDate;
-    state.editGoal=null;await store.putDoc("goals",upd);toast("Goal updated");
+    g.name=name;g.target=target;if(targetDate)g.targetDate=targetDate;else delete g.targetDate;
+    state.editGoal=null;saveLocal();render();toast("Goal updated");
   }else if(kind==="contrib-edit"){
-    const c=state.contribs.find(x=>x.id===id);if(!c)return;
+    const t=state.transfers.find(x=>x.id===id);if(!t)return;
     const amount=money(el("amount").value),date=el("date").value;
     if(!(amount>0))return fail("Enter an amount greater than zero.");
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return fail("Pick a date.");
-    state.editContrib=null;await store.putDoc("contribs",{...c,amount,date,updatedAt:now});toast("Contribution updated");
+    state.editContrib=null;await store.putDoc("transfers",{...t,amount,date,updatedAt:now});toast("Amount updated");
   }else if(kind==="rule-edit"){
     const r=state.recurring.find(x=>x.id===id);if(!r)return;
     const desc=el("desc").value.trim(),amount=money(el("amount").value),day=Number(el("day").value),categoryId=el("category").value;
@@ -1217,13 +1498,40 @@ function submitCatForm(f){
   }else if(kind==="cat-merge"){
     const src=catById(f.dataset.id),dst=catById(f.elements.namedItem("target").value);
     if(!src||!dst||src.id===dst.id||src.type!==dst.type)return fail("Pick a category to merge into.");
-    state.entries=state.entries.map(e=>e.categoryId===src.id?{...e,categoryId:dst.id}:e);
-    state.recurring=state.recurring.map(r=>r.categoryId===src.id?{...r,categoryId:dst.id}:r);
+    const swap=x=>{let o=x;if(x.categoryId===src.id)o={...o,categoryId:dst.id};if(x.accountId===src.id)o={...o,accountId:dst.id};return o};
+    state.entries=state.entries.map(swap);state.recurring=state.recurring.map(swap);
+    state.transfers=state.transfers.map(t=>({...t,from:t.from===src.id?dst.id:t.from,to:t.to===src.id?dst.id:t.to})).filter(t=>t.from!==t.to);
+    if(!dst.target&&src.target){dst.target=src.target;if(src.targetDate)dst.targetDate=src.targetDate}
     if(state.budgets[src.id]){state.budgets[dst.id]=(Number(state.budgets[dst.id])||0)+Number(state.budgets[src.id]);delete state.budgets[src.id]}
     state.categories=state.categories.filter(c=>c.id!==src.id);
     if(dst.hidden&&!catsOf(dst.type).length)dst.hidden=false;
     state.catEdit=null;saveLocal();render();toast("Merged "+src.name+" into "+dst.name);
   }
+}
+function submitMove(f){
+  const msg=f.querySelector(".form-msg"),fail=t=>{msg.textContent=t;msg.className="form-msg err"};
+  const el=n=>f.elements.namedItem(n);
+  const from=el("from").value||null,to=el("to").value||null,amount=round2(parseFloat(el("amount").value)),date=el("date").value,note=el("note").value.trim();
+  if(from===to)return fail("Choose two different places to move money between.");
+  if((from&&!catById(from))||(to&&!catById(to)))return fail("Pick accounts to move money between.");
+  if(!(amount>0))return fail("Enter an amount greater than zero.");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return fail("Pick a date.");
+  const t={id:gid("t"),from,to,amount,date,kind:"move",createdAt:new Date().toISOString()};if(note)t.note=note;
+  state.transfers.push(t);state.moveOpen=null;saveLocal();render(true);
+  toast("Moved "+fmt(amount)+" from "+(from?catName(from):"To assign")+" to "+(to?catName(to):"To assign"));
+}
+function submitAcctSettings(f){
+  const c=catById(f.dataset.id);if(!c)return;
+  const msg=f.querySelector(".form-msg"),fail=t=>{msg.textContent=t;msg.className="form-msg err"};
+  const el=n=>f.elements.namedItem(n);
+  const name=el("name").value.trim(),budget=Math.round(parseFloat(el("budget").value)||0),target=round2(parseFloat(el("target").value)||0),targetDate=el("targetDate").value;
+  const nameErr=checkCatName("expense",name,c.id);if(nameErr)return fail(nameErr);
+  if(budget<0||target<0)return fail("Amounts can't be negative.");
+  if(targetDate&&!target)return fail("Add a savings target to go with the target date, or clear the date.");
+  c.name=name;
+  if(budget)state.budgets[c.id]=budget;else delete state.budgets[c.id];
+  if(target){c.target=target;if(targetDate)c.targetDate=targetDate;else delete c.targetDate}else{delete c.target;delete c.targetDate}
+  saveLocal();render(true);toast("Saved "+name);
 }
 async function submitGoalForm(f){
   const kind=f.dataset.kind;
@@ -1233,9 +1541,12 @@ async function submitGoalForm(f){
     if(kind==="goal"){
       const name=f.name.value.trim(), target=Math.round(parseFloat(f.target.value)*100)/100, targetDate=f.targetDate.value;
       if(!name)return show("Enter a name for the goal.");
+      const dup=findCat(state.categories,"expense",name);
+      if(dup)return show(`There's already an account called ${dup.name}. Give it a savings target on its account page instead, or choose another name.`);
+      if(name.length>40)return show("Keep the name to 40 characters or fewer.");
       if(!(target>0))return show("Enter a target amount greater than zero.");
-      const g={id:gid("g"),name,target,createdAt:new Date().toISOString()};if(targetDate)g.targetDate=targetDate;
-      await store.putDoc("goals",g);
+      const g={id:gid("k"),type:"expense",name,target,createdAt:new Date().toISOString()};if(targetDate)g.targetDate=targetDate;
+      await store.putDoc("categories",g);
       f.name.value="";f.target.value="";f.targetDate.value="";
       const n=document.getElementById("goal-name");if(n){n.value="";document.getElementById("goal-target").value="";document.getElementById("goal-date").value="";n.focus()}
       show("Goal created: "+name+".",true);
@@ -1243,9 +1554,9 @@ async function submitGoalForm(f){
       const amount=Math.round(parseFloat(f.amount.value)*100)/100, date=f.date.value;
       if(!(amount>0))return show("Enter an amount greater than zero.");
       if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return show("Pick a date.");
-      await store.putDoc("contribs",{id:gid("c"),goalId:f.dataset.goal,amount,date,createdAt:new Date().toISOString()});
+      await store.putDoc("transfers",{id:gid("t"),from:null,to:f.dataset.goal,amount,date,kind:"save",note:"Savings contribution",createdAt:new Date().toISOString()});
       const a=document.getElementById("camt-"+f.dataset.goal);if(a)a.value="";
-      show(fmt(amount)+" logged.",true);
+      show(fmt(amount)+" moved into "+catName(f.dataset.goal)+".",true);
     }
   }catch(e){show(e&&e.code==="quota_exceeded"?"Storage is full. Delete some old entries first.":"Couldn't save. Check your connection and try again.")}
 }
@@ -1267,7 +1578,7 @@ view.addEventListener("change",async ev=>{
   const v=Math.max(0,Math.round(parseFloat(inp.value)||0));
   if(v)state.budgets[inp.dataset.cat]=v;else delete state.budgets[inp.dataset.cat];
   clearTimeout(budgetTimer);
-  budgetTimer=setTimeout(async()=>{try{await store.saveSettings();toast("Budget saved")}catch(e){toast("Couldn't save the budget. Try again.")}},300);
+  budgetTimer=setTimeout(async()=>{try{await store.saveSettings();toast("Monthly budget saved")}catch(e){toast("Couldn't save the budget. Try again.")}},300);
   render();
 });
 view.addEventListener("keydown",ev=>{

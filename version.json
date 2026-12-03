@@ -1,4 +1,4 @@
 {
-  "version": "1.4.0",
-  "notes": "New: add your own categories, and rename, hide or merge them. Changes apply to past entries too."
+  "version": "1.5.0",
+  "notes": "Categories are now accounts: income lands in To assign, you fund your accounts, and balances roll over month to month."
 }
