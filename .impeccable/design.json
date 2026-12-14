@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T09:35:04+00:00",
+  "generatedAt": "2026-12-14T09:58:40+00:00",
   "title": "Design System: Monthly Ledger",
   "extensions": {
     "colorMeta": {
@@ -433,6 +433,22 @@
       "label": {
         "displayName": "Label",
         "purpose": "Uppercase field labels, table headers, stat labels and eyebrows."
+      },
+      "figure-hero": {
+        "displayName": "Figure Hero",
+        "purpose": "The balance sentence on the New account page."
+      },
+      "figure-assign": {
+        "displayName": "Figure Assign",
+        "purpose": "The To assign amount."
+      },
+      "figure-goal": {
+        "displayName": "Figure Goal",
+        "purpose": "Savings goal percentages."
+      },
+      "figure-total": {
+        "displayName": "Figure Total",
+        "purpose": "Totals rows and Classic account figures (21px on phones)."
       }
     },
     "themes": {
@@ -463,6 +479,11 @@
       }
     ],
     "motion": [
+      {
+        "name": "toast-undo",
+        "value": "10s, paused on hover or focus",
+        "purpose": "How long Undo stays available."
+      },
       {
         "name": "ease-standard",
         "value": "cubic-bezier(.2,.7,.2,1)",
@@ -616,6 +637,7 @@
       "**Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.",
       "**Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill; set small state text in the Ink variants (#a5291f, #7f4f00).",
       "**Do** offer Undo for anything that removes a person's records, and keep keyboard focus where the person was working.",
+      "**Do** use one minus sign (−, U+2212) for every negative amount, and keep \"left\" for balances only.",
       "**Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.",
       "**Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.",
       "**Do** define any new colour as a token for both light and dark themes.",

@@ -408,7 +408,8 @@ tr.open-row td{color:var(--muted)}
 /* ---- 1.6: account page, settings, walkthrough, toasts ---- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .totals b.neg-text{color:var(--bad)}
-.toast{display:flex;align-items:center;gap:14px}
+.toast{display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px)}
+#toastText{min-width:0;flex:1 1 auto}
 .toast-act{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:5px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
 .toast-act:hover{background:rgba(127,127,127,.18)}
 .toast-act:focus-visible{outline:2px solid var(--accent-soft);outline-offset:2px}
@@ -486,6 +487,29 @@ fieldset.style-opts legend{padding:0;margin-bottom:10px}
   .head-side .month{flex:1}
 }
 @media (prefers-reduced-motion:reduce){.tour{animation:none}}
+
+/* ---- 1.6.1 ---- */
+.skip-link{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:-120px;z-index:80;background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-sm);padding:12px 18px;font-weight:600;font-size:14.5px;cursor:pointer}
+.skip-link:focus{top:calc(12px + env(safe-area-inset-top,0px));outline:2px solid var(--fg);outline-offset:2px}
+.rail-link:focus-visible{outline-color:var(--rail-hi)}
+.title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.title-row .pill{margin-left:0;vertical-align:0}
+.fill.neutral{background:var(--muted)}
+.stmt .acts-in{gap:8px}
+tr.editing td{background:var(--accent-soft)}
+form.move{align-items:start}
+form.move .field .move-help{margin-top:2px}
+form.move .field .warn-text{margin-top:4px;font-size:13px}
+.btn[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent-line)}
+.acct-classic .totals>div:first-child b{font-size:clamp(28px,3.2vw,34px)}
+.acct-classic .quiet-actions{padding-top:2px}
+@media (max-width:560px){
+  .toast-act{min-height:44px;padding:10px 16px}
+  .stmt .acts-in{gap:14px}
+  .this-month,.quiet-actions .link,.acct-settings .hint .link,.hero-sub .link{min-height:44px;display:inline-flex;align-items:center}
+  .acct-classic .totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+  .acct-classic .totals>div:first-child{grid-column:1/-1}
+}
 
 /* ---- install offer ---- */
 .install-wrap{margin-bottom:20px}
@@ -588,6 +612,7 @@ fieldset.style-opts legend{padding:0;margin-bottom:10px}
 </style>
 </head>
 <body>
+<button class="skip-link" id="skipLink" type="button">Skip to content</button>
 <div class="app">
   <aside class="rail">
     <div class="brand"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 12V7M8 12V4M13 12V9"/></svg></div><span>Monthly Ledger</span></div>
@@ -644,7 +669,7 @@ function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(
 function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function shiftMonth(key,n){const [y,m]=key.split("-").map(Number);return monthKey(new Date(y,m-1+n,1))}
 function monthLabel(key){const [y,m]=key.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(undefined,{month:"long",year:"numeric"})}
-function fmt(n){try{return new Intl.NumberFormat(undefined,{style:"currency",currency:state.currency,maximumFractionDigits:state.currency==="JPY"?0:2}).format(n)}catch(e){return n.toFixed(2)}}
+function fmt(n){let out;try{out=new Intl.NumberFormat(undefined,{style:"currency",currency:state.currency,maximumFractionDigits:state.currency==="JPY"?0:2}).format(n)}catch(e){out=n.toFixed(2)}return out.replace(/-/g,"−")}
 function symbol(){try{return new Intl.NumberFormat(undefined,{style:"currency",currency:state.currency}).formatToParts(0).find(p=>p.type==="currency").value}catch(e){return "$"}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function shortDate(iso){const [y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:"short",day:"numeric"})}
@@ -658,8 +683,9 @@ function toast(msg,opts){
   txt.textContent=msg;announce(msg);
   if(opts&&opts.undo){act.hidden=false;act.textContent=opts.label||"Undo";act.onclick=()=>{t.hidden=true;clearTimeout(toast._t);opts.undo()}}
   else{act.hidden=true;act.onclick=null}
-  t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true},opts&&opts.undo?8000:2600);
+  t._ms=opts&&opts.undo?10000:2600;t.hidden=false;startToastTimer();
 }
+function startToastTimer(){const t=document.getElementById("toast");clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true},t._ms||2600)}
 // Screen readers hear this; the region is always in the page so announcements are reliable.
 function announce(msg){const r=document.getElementById("srLive");if(!r)return;r.textContent="";setTimeout(()=>{r.textContent=msg},30)}
 const CURRENCIES=[["USD","USD $"],["EUR","EUR €"],["GBP","GBP £"],["KES","KES KSh"],["NGN","NGN ₦"],["ZAR","ZAR R"],["INR","INR ₹"],["CAD","CAD $"],["AUD","AUD $"],["JPY","JPY ¥"]];
@@ -751,7 +777,7 @@ function acctOptions(selId,withPool){
 }
 function transferDesc(t,forAcc){
   if(t.kind==="opening")return t.note||"Opening balance";
-  if(t.kind==="fund")return "Monthly budget top-up";
+  if(t.kind==="fund")return "Funded from To assign (monthly budget)";
   const into=forAcc===t.to,other=into?t.from:t.to;
   const phrase=other===null?(into?"added from To assign":"moved back to To assign"):(into?"moved from ":"moved to ")+catName(other);
   return t.note?t.note+" · "+phrase:phrase.charAt(0).toUpperCase()+phrase.slice(1);
@@ -1028,9 +1054,9 @@ function banner(){
 function budgetStatus(spent,limit){
   if(!limit)return null;
   const pct=spent/limit;
-  if(spent>limit)return {cls:"over",label:"Over by "+fmt(spent-limit),pct};
-  if(pct>=.8)return {cls:"warn",label:"Near budget · "+fmt(limit-spent)+" left",pct};
-  return {cls:"ok",label:fmt(limit-spent)+" left",pct};
+  if(spent>limit)return {cls:"over",label:fmt(spent-limit)+" over budget",pct};
+  if(pct>=.8)return {cls:"warn",label:"Near budget · "+fmt(limit-spent)+" under",pct};
+  return {cls:"ok",label:fmt(limit-spent)+" under budget",pct};
 }
 function spentBy(){const m={};state.entries.filter(e=>e.type==="expense"&&inMonth(e)).forEach(e=>m[e.categoryId]=(m[e.categoryId]||0)+Number(e.amount));return m}
 function budgetIds(){return Object.keys(state.budgets).filter(id=>catById(id))}
@@ -1118,7 +1144,7 @@ function viewEntries(type){
   const catLabel=isIn?"Source":"Pay from", newWord=isIn?"income source":"account";
   return header(isIn?"Money in":"Money out",isIn?"Income":"Expenses")+banner()+dueHTML(type)+`
   <section class="split">
-    <div class="panel${ed?" editing-panel":""}" id="${type}-form-panel"><h2>${ed?"Edit "+word:"Add "+(isIn?"income":"an expense")}</h2>
+    <div class="panel${ed?" editing-panel":""}" id="${type}-form-panel">${ed&&state.returnTo?`<button class="back-link link" type="button" data-act="return-account">${ICON.prev}Back to ${esc(state.returnTo.name)}</button>`:""}<h2>${ed?"Edit "+word:"Add "+(isIn?"income":"an expense")}</h2>
       <form class="entry" data-type="${type}"${ed?` data-edit="${esc(ed.id)}"`:""} novalidate>
         <div class="field"><label for="${type}-desc">Description</label><input id="${type}-desc" name="desc" maxlength="80" placeholder="${isIn?"e.g. Monthly salary":"e.g. Weekly groceries"}" autocomplete="off" value="${ed?esc(ed.desc):""}"></div>
         <div class="two">
@@ -1174,10 +1200,19 @@ function availableIn(acc,editId){
   return a;
 }
 function moveHelp(from,amount,editId){
-  const avail=availableIn(from,editId),name=from?catName(from):"To assign";
-  let warn="";
-  if(amount>0&&amount>avail+0.004)warn=`${esc(name)} has ${fmt(avail)}. Moving ${fmt(amount)} leaves it at ${fmt(round2(avail-amount))}.`;
-  return {line:`${esc(name)} has ${fmt(avail)}${avail>0.004?` <button class="link" type="button" data-act="move-all" data-amount="${avail}">Move all ${fmt(avail)}</button>`:""}`,warn};
+  const avail=availableIn(from,editId),name=from?esc(catName(from)):"To assign";
+  const over=amount>0&&amount>avail+0.004;
+  return {over,
+    line:`${name} has ${fmt(avail)}${avail>0.004?` <button class="link" type="button" data-act="move-all" data-amount="${avail}">Move all ${fmt(avail)}</button>`:""}`,
+    warn:over?`${name} would be ${fmt(round2(amount-avail))} short after this.`:""};
+}
+function moveKey(pre){return `${pre.mode||"general"}|${pre.from??""}|${pre.to??""}|${pre.edit||""}`}
+function moveSubmitLabel(mode,amount,over){
+  if(mode==="edit")return over?"Save anyway":"Save changes";
+  if(over)return "Move anyway";
+  if(mode==="add")return amount>0?"Add "+fmt(amount):"Add money";
+  if(mode==="out")return amount>0?"Move "+fmt(amount)+" out":"Move money out";
+  return amount>0?"Move "+fmt(amount):"Move money";
 }
 function moveFormHTML(pre){
   pre=pre||{};
@@ -1185,30 +1220,37 @@ function moveFormHTML(pre){
   const from=pre.from!==undefined?pre.from:"", to=pre.to!==undefined?pre.to:(from?"":(first?first.id:""));
   const acctName=id=>id?esc(catName(id)):"To assign";
   const only=(sel,exclude)=>acctOptions(sel,true).replace(new RegExp(`<option value="${exclude}"[^>]*>[^<]*</option>`),"");
-  let title="Move money",hint="Between To assign and your accounts",submit="Move money",fromField,toField;
+  const amount=Number(pre.amount)||0,help=moveHelp(from||null,amount,pre.edit);
+  const helpLine=`<p class="move-help" id="mv-help">${help.line}</p>`;
+  let title="Move money",hint="Between To assign and your accounts",fromField,toField;
   if(mode==="add"){
-    title=`Add money to ${acctName(to)}`;hint="Choose where the money comes from";submit="Add money";
-    fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${only(from,to)}</select></div>`;
+    title=`Add money to ${acctName(to)}`;hint="Choose where the money comes from";
+    fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${only(from,to)}</select>${helpLine}</div>`;
     toField=`<div class="field"><span class="label-like" id="mv-to-label">To</span><input type="hidden" name="to" value="${esc(to)}"><div class="move-fixed" aria-labelledby="mv-to-label">${acctName(to)}</div></div>`;
   }else if(mode==="out"){
-    title=`Move money out of ${acctName(from)}`;hint="Choose where the money goes";submit="Move money out";
-    fromField=`<div class="field"><span class="label-like" id="mv-from-label">From</span><input type="hidden" name="from" value="${esc(from)}"><div class="move-fixed" aria-labelledby="mv-from-label">${acctName(from)}</div></div>`;
+    title=`Move money out of ${acctName(from)}`;hint="Choose where the money goes";
+    fromField=`<div class="field"><span class="label-like" id="mv-from-label">From</span><input type="hidden" name="from" value="${esc(from)}"><div class="move-fixed" aria-labelledby="mv-from-label">${acctName(from)}</div>${helpLine}</div>`;
     toField=`<div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${only(to,from)}</select></div>`;
   }else{
-    if(mode==="edit"){title="Edit money move";hint="Change any detail and save";submit="Save changes"}
-    fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${acctOptions(from,true)}</select></div>`;
+    if(mode==="edit"){
+      const t=state.transfers.find(x=>x.id===pre.edit);
+      const what=t?(t.note||(t.kind==="fund"?"Monthly budget funding":"Money move")):"Money move";
+      title=`Edit: ${esc(what)}, ${t?fmt(Number(t.amount)):""}, ${t?shortDate(t.date):""}`;hint="Change any detail and save";
+    }
+    fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${acctOptions(from,true)}</select>${helpLine}</div>`;
     toField=`<div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${acctOptions(to,true)}</select></div>`;
   }
-  const help=moveHelp(from||null,Number(pre.amount)||0,pre.edit);
+  const date=pre.date||fundDate(),pastNote=state.month!==monthKey(new Date())&&mode!=="edit"&&date.slice(0,7)===state.month
+    ?`<p class="move-help wide">You're looking at ${monthLabel(state.month)}, so this will be dated ${longDate(date)}. Change the date if you meant today.</p>`:"";
   return `<section class="panel" id="move-panel"><div class="panel-head"><h2>${title}</h2><span class="hint">${hint}</span></div>
   <form class="move" data-kind="move" data-mode="${mode}"${pre.edit?` data-edit="${esc(pre.edit)}"`:""} novalidate>
     ${fromField}${toField}
-    <div class="field"><label for="mv-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="mv-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${pre.amount?Number(pre.amount):""}" aria-describedby="mv-help mv-warn"></div></div>
-    <div class="field"><label for="mv-date">Date</label><input id="mv-date" name="date" type="date" value="${pre.date||fundDate()}"></div>
-    <p class="move-help wide" id="mv-help">${help.line}</p>
-    <p class="warn-text wide" id="mv-warn" aria-live="polite">${help.warn}</p>
+    <div class="field"><label for="mv-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="mv-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${amount||""}" aria-describedby="mv-help mv-warn"></div>
+      <p class="warn-text" id="mv-warn" aria-live="polite">${help.warn}</p></div>
+    <div class="field"><label for="mv-date">Date</label><input id="mv-date" name="date" type="date" value="${date}"></div>
+    ${pastNote}
     <div class="field wide"><label for="mv-note">Note <span class="opt">(optional)</span></label><input id="mv-note" name="note" maxlength="80" placeholder="e.g. Cover the electricity bill" autocomplete="off" value="${pre.note?esc(pre.note):""}"></div>
-    <div class="form-actions start wide"><button class="btn" type="submit">${submit}</button><button class="btn ghost" type="button" data-act="move-cancel">Cancel</button></div>
+    <div class="form-actions start wide"><button class="btn" type="submit" id="mv-submit">${moveSubmitLabel(mode,amount,help.over)}</button><button class="btn ghost" type="button" data-act="move-cancel">Cancel</button></div>
     <p class="form-msg wide" id="mv-msg" aria-live="polite"></p>
   </form></section>`;
 }
@@ -1216,9 +1258,16 @@ function updateMoveHelp(){
   const f=document.querySelector("form.move");if(!f)return;
   const from=f.elements.namedItem("from").value||null,amount=round2(parseFloat(f.elements.namedItem("amount").value)||0);
   const h=moveHelp(from,amount,f.dataset.edit);
-  const line=document.getElementById("mv-help"),warn=document.getElementById("mv-warn");
+  const line=document.getElementById("mv-help"),warn=document.getElementById("mv-warn"),btn=document.getElementById("mv-submit");
   if(line)line.innerHTML=h.line;
   if(warn&&warn.textContent!==h.warn)warn.textContent=h.warn;
+  if(btn)btn.textContent=moveSubmitLabel(f.dataset.mode,amount,h.over);
+}
+// Keep what was typed if the form is closed with Cancel or Esc, so reopening the same form brings it back.
+function saveMoveDraft(){
+  const f=document.querySelector("form.move");if(!f||!state.moveOpen)return;
+  const a=f.elements.namedItem("amount").value,n=f.elements.namedItem("note").value,d=f.elements.namedItem("date").value;
+  state.moveDraft=(a||n)?{key:moveKey(state.moveOpen),amount:a,note:n,date:d}:null;
 }
 function viewAccounts(){
   const m=state.month,end=monthEnd(m),name=monthLabel(m).split(" ")[0],by=spentBy();
@@ -1258,9 +1307,9 @@ function viewAccount(id){
   const m=state.month,start=m+"-01",end=monthEnd(m),mname=monthLabel(m).split(" ")[0],sid=esc(id),name=esc(c.name);
   const isCurrent=m===monthKey(new Date());
   const opening=balanceBefore(id,start),f=monthFlows(id,m),closing=round2(opening+f.in-f.out),neg=closing<-0.004;
-  const lim=Number(state.budgets[id])||0,target=Number(c.target)||0;
+  const lim=Number(state.budgets[id])||0,target=Number(c.target)||0,isGoal=target>0;
   const spent=round2(state.entries.filter(e=>e.type==="expense"&&e.categoryId===id&&e.date&&e.date.slice(0,7)===m).reduce((a,e)=>a+Number(e.amount),0));
-  const st=budgetStatus(spent,lim);
+  const st=budgetStatus(spent,lim),mo=state.moveOpen;
   // Statement records for the month
   const recs=[];
   for(const t of state.transfers)if((t.to===id||t.from===id)&&t.date>=start&&t.date<=end)
@@ -1268,50 +1317,62 @@ function viewAccount(id){
   for(const e of state.entries){
     if(e.date<start||e.date>end)continue;
     if(e.type==="expense"&&e.categoryId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc,amt:-Number(e.amount),eid:e.id,etype:"expense",ex:e.example});
-    else if(e.type==="income"&&e.accountId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc+" (income)",amt:Number(e.amount),eid:e.id,etype:"income",ex:e.example});
+    else if(e.type==="income"&&e.accountId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc,amt:Number(e.amount),eid:e.id,etype:"income",inc:true,ex:e.example});
   }
   recs.sort((a,b)=>(a.date+a.at).localeCompare(b.date+b.at));
   let run=opening;
-  const rowLabel=r=>`${r.desc}, ${r.amt>=0?"+":"−"}${fmt(Math.abs(r.amt))}, ${shortDate(r.date)}`;
-  const rows=recs.map(r=>{run=round2(run+r.amt);const below=run<-0.004;return `<tr><td class="date">${shortDate(r.date)}</td><td class="desc">${esc(r.desc)}${r.ex?'<span class="pill ex">Example</span>':""}</td>
-    <td class="amt${r.amt>=0?" pos":""}">${r.amt>=0?"+":"−"}${fmt(Math.abs(r.amt))}</td><td class="bal${below?" neg":""}"><span class="m-only">Balance </span>${fmt(run)}${below?'<span class="neg-tag">Below zero</span>':""}</td>
-    <td class="acts"><div class="acts-in">${r.tid?`<button class="icon-act" data-edittr="${esc(r.tid)}" aria-label="Edit money move: ${esc(rowLabel(r))}">${ICON.edit}</button><button class="del" data-deltr="${esc(r.tid)}" aria-label="Remove money move: ${esc(rowLabel(r))}">${ICON.trash}</button>`
-      :`<button class="icon-act" data-editentry="${esc(r.eid)}" aria-label="Edit ${r.etype}: ${esc(rowLabel(r))}">${ICON.edit}</button>`}</div></td></tr>`}).join("");
-  const budgetBlock=lim?`<div class="hero-budget${classic?" classic-budget":""}"><div class="line"><span><b>${Math.round(st.pct*100)}%</b> of the ${fmt(lim)} monthly budget spent · ${fmt(spent)}</span><span class="pill ${st.cls}">${st.cls==="over"?"● ":st.cls==="warn"?"▲ ":""}${st.label}</span></div>
-      <div class="track" role="progressbar" aria-label="${name} monthly budget spent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(st.pct,1)*100)}"><div class="fill ${st.cls==="ok"?"ok":st.cls}" style="width:${Math.max(spent?2:0,Math.min(st.pct,1)*100)}%"></div></div></div>`
-    :`<p class="hero-sub${classic?" classic-budget":""}">No monthly budget for ${name}. <button class="link" type="button" data-act="open-settings">Set one</button></p>`;
+  const signed=a=>(a>=0?"+":"−")+fmt(Math.abs(a));
+  const rowLabel=r=>`${r.desc}, ${signed(r.amt)}, ${shortDate(r.date)}`;
+  const rows=recs.map(r=>{run=round2(run+r.amt);const below=run<-0.004,editing=mo&&mo.edit&&mo.edit===r.tid;
+    const kind=r.tid?"money move":r.etype;
+    const acts=r.tid?`<button class="icon-act" data-edittr="${esc(r.tid)}" aria-label="Edit money move: ${esc(rowLabel(r))}">${ICON.edit}</button><button class="del" data-deltr="${esc(r.tid)}" aria-label="Remove money move: ${esc(rowLabel(r))}">${ICON.trash}</button>`
+      :`<button class="icon-act" data-editentry="${esc(r.eid)}" aria-label="Edit ${kind}: ${esc(rowLabel(r))}">${ICON.edit}</button><button class="del" data-del="${esc(r.eid)}" aria-label="Delete ${kind}: ${esc(rowLabel(r))}">${ICON.trash}</button>`;
+    return `<tr${editing?' class="editing"':""}><td class="date">${shortDate(r.date)}</td><td class="desc">${esc(r.desc)}${r.inc?'<span class="pill rep">Income</span>':""}${r.ex?'<span class="pill ex">Example</span>':""}</td>
+    <td class="amt${r.amt>=0?" pos":""}">${signed(r.amt)}</td><td class="bal${below?" neg":""}"><span class="m-only">Balance </span>${fmt(run)}${below?'<span class="neg-tag">Below zero</span>':""}</td>
+    <td class="acts"><div class="acts-in">${acts}</div></td></tr>`}).join("");
+  // Budget line describes spending; "left" is kept for the balance. Neutral while the account is short.
+  const budgetBlock=lim?`<div class="hero-budget${classic?" classic-budget":""}"><div class="line"><span>Spent <b>${fmt(spent)}</b> of your ${fmt(lim)} monthly budget <span class="nw">(${Math.round(st.pct*100)}%)</span></span><span class="pill ${neg?"ex":st.cls}">${neg?"":st.cls==="over"?"● ":st.cls==="warn"?"▲ ":""}${st.label}</span></div>
+      <div class="track" role="progressbar" aria-label="${name} monthly budget spent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(st.pct,1)*100)}"><div class="fill ${neg?"neutral":st.cls==="ok"?"ok":st.cls}" style="width:${Math.max(spent?2:0,Math.min(st.pct,1)*100)}%"></div></div></div>`
+    :isGoal?"":`<p class="hero-sub${classic?" classic-budget":""}">No monthly budget for ${name}. <button class="link" type="button" data-act="open-settings">Set one</button></p>`;
   const shortBlock=neg?`<div class="hero-short" role="note"><span><b>Overspent.</b> ${classic?`${name} is ${fmt(-closing)} short${isCurrent?"":" at the end of "+mname}. `:""}Add money from To assign or another account to cover it.</span><button class="btn" type="button" data-act="move-open" data-to="${sid}" data-amount="${-closing}">Add ${fmt(-closing)}</button></div>`:"";
-  const actions=`<div class="form-actions start"><button class="btn" data-act="move-open" data-to="${sid}">Add money</button><button class="btn ghost" data-act="move-open" data-from="${sid}">Move money out</button></div>`;
-  const top=classic?`<section class="panel" aria-labelledby="acct-sum"><h2 id="acct-sum" class="sr-only">Summary for ${monthLabel(m)}</h2><div class="totals">
+  const exp=k=>mo&&mo.mode===k&&!(k==="add"&&mo.amount&&neg)?"true":"false";
+  const actions=`<div class="form-actions start"><button class="btn${neg?" ghost":""}" data-act="move-open" data-to="${sid}" aria-expanded="${exp("add")}" aria-controls="move-panel">Add money</button><button class="btn ghost" data-act="move-open" data-from="${sid}" aria-expanded="${exp("out")}" aria-controls="move-panel">Move money out</button></div>`;
+  const subParts=[`Started ${mname} at <span class="nw">${fmt(opening)}</span>`];
+  if(f.in)subParts.push(`<span class="pos nw">+${fmt(f.in)} in</span>`);
+  if(f.out)subParts.push(`<span class="nw">−${fmt(f.out)} out</span>`);
+  if(!f.in&&!f.out)subParts.push("nothing in or out yet");
+  const top=classic?`<section class="panel acct-classic" aria-labelledby="acct-sum"><h2 id="acct-sum" class="sr-only">Summary for ${monthLabel(m)}</h2><div class="totals">
       <div>Balance, end of ${mname}<b class="${neg?"neg-text":""}">${fmt(closing)}</b></div>
       <div>Start of ${mname}<b>${fmt(opening)}</b></div><div>Added<b>+${fmt(f.in)}</b></div><div>Taken out<b>−${fmt(f.out)}</b></div>
     </div>${shortBlock}${budgetBlock}${actions}</section>`
     :`<section class="panel acct-hero${neg?" neg":""}" aria-labelledby="acct-sum"><h2 id="acct-sum" class="sr-only">Summary for ${monthLabel(m)}</h2>
-      <p class="hero-line"><span class="hero-amt">${fmt(Math.abs(closing))}</span> <span class="hero-words">${neg?"short in":"left in"} ${name}${isCurrent?"":" at the end of "+mname}</span></p>
+      <p class="hero-line"><span class="hero-amt">${fmt(Math.abs(closing))}</span> <span class="hero-words">${neg?"short in":isGoal?"saved in":"left in"} ${name}${isCurrent?"":" at the end of "+mname}</span></p>
       ${shortBlock}${budgetBlock}
-      <p class="hero-sub">Started ${mname} at <span class="nw">${fmt(opening)}</span> · <span class="pos nw">+${fmt(f.in)}</span> in · <span class="nw">−${fmt(f.out)}</span> out</p>
+      <p class="hero-sub">${subParts.join(" · ")}</p>
       ${actions}</section>`;
   const savedAt=balance(id,end),pct=target?Math.max(0,savedAt)/target:0;
   const goal=target?`<section class="panel"><div class="panel-head"><h2>Savings goal</h2><span class="hint">Target ${fmt(target)}${c.targetDate?" by "+longDate(c.targetDate):""}</span></div>
     <div class="goal-fig"><span><span class="big">${Math.round(pct*100)}%</span> saved${isCurrent?"":" by the end of "+mname}</span><span><b>${fmt(Math.max(0,savedAt))}</b> saved · <b>${fmt(Math.max(0,target-savedAt))}</b> to go</span></div>
     <div class="track" role="progressbar" aria-label="${name} savings goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(pct,1)*100)}"><div class="fill${savedAt>=target?" ok":""}" style="width:${savedAt>0?Math.max(2,Math.min(pct,1)*100):0}%"></div></div></section>`:"";
+  const canHide=!c.hidden&&catsOf("expense").length>1;
+  const hideLink=canHide?`<div class="quiet-actions"><button class="link" type="button" data-cathide="${sid}">Hide this account</button></div>`:"";
   const form=`<form class="acct-settings" data-kind="acct-settings" data-id="${sid}" novalidate>
       <div class="field"><label for="as-name">Name</label><input id="as-name" name="name" maxlength="40" value="${name}" autocomplete="off"></div>
       <div class="field"><label for="as-budget">Monthly budget <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-budget" name="budget" type="number" inputmode="decimal" min="0" step="0.01" value="${lim||""}" placeholder="No budget"></div></div>
       <div class="field"><label for="as-target">Savings target <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-target" name="target" type="number" inputmode="decimal" min="0" step="0.01" value="${target||""}" placeholder="No target"></div></div>
       <div class="field"><label for="as-date">Target date <span class="opt">(optional)</span></label><input id="as-date" name="targetDate" type="date" value="${c.targetDate||""}"></div>
-      <div class="form-actions start wide"><button class="btn" type="submit">Save changes</button>${classic?(c.hidden?`<button class="btn ghost" type="button" data-catshow="${sid}">Show account</button>`:catsOf("expense").length>1?`<button class="btn ghost" type="button" data-cathide="${sid}">Hide account</button>`:""):`<button class="btn ghost" type="button" data-act="toggle-settings">Cancel</button>`}</div>
+      <div class="form-actions start wide"><button class="btn" type="submit">Save changes</button>${classic?"":`<button class="btn ghost" type="button" data-act="toggle-settings">Cancel</button>`}</div>
       <p class="form-msg wide" id="as-msg" aria-live="polite"></p>
       <p class="hint wide">A savings target makes this account appear on the Savings goals page. To merge or delete it, go to <a class="link" href="#categories">Manage accounts</a>.</p>
     </form>`;
   const open=classic||state.settingsOpen;
   const settings=`<section class="panel"><div class="panel-head"><h2>Account settings</h2>${classic?"":`<button class="btn ghost" type="button" data-act="toggle-settings" aria-expanded="${open?"true":"false"}" aria-controls="acct-settings-body">${open?"Close settings":"Edit settings"}</button>`}</div>
-    ${classic?form:`<div id="acct-settings-body">${open?form:`<p class="settings-sum">${lim?"Monthly budget "+fmt(lim):"No monthly budget"} · ${target?"savings target "+fmt(target)+(c.targetDate?" by "+longDate(c.targetDate):""):"no savings target"}</p>`}
-      <div class="quiet-actions">${c.hidden?`<button class="link" type="button" data-catshow="${sid}">Show this account</button>`:catsOf("expense").length>1?`<button class="link" type="button" data-cathide="${sid}">Hide this account</button>`:""}</div></div>`}</section>`;
+    ${classic?form+hideLink:`<div id="acct-settings-body">${open?form:`<p class="settings-sum">${lim?"Monthly budget "+fmt(lim):"No monthly budget"} · ${target?"savings target "+fmt(target)+(c.targetDate?" by "+longDate(c.targetDate):""):"no savings target"}</p>`}${hideLink}</div>`}</section>`;
   const hiddenBanner=c.hidden?`<div class="banner"><p><b>${name} is hidden.</b> It's left out of forms and lists, but its history and money stay.</p><div class="banner-actions"><button class="btn ghost" data-catshow="${sid}">Show account</button></div></div>`:"";
-  return `<div class="head"><div>${back}<h1 tabindex="-1">${name}${c.hidden?' <span class="pill ex">Hidden</span>':""}${target?' <span class="pill rep">Goal</span>':""}</h1></div>${monthSwitcher()}</div>
+  const pills=(c.hidden?'<span class="pill ex">Hidden</span>':"")+(target?'<span class="pill rep">Goal</span>':"");
+  return `<div class="head"><div>${back}<div class="title-row"><h1 tabindex="-1">${name}</h1>${pills}</div></div>${monthSwitcher()}</div>
   ${layoutNotice()}${hiddenBanner}${top}
-  ${state.moveOpen?moveFormHTML(state.moveOpen):""}
+  ${mo?moveFormHTML(mo):""}
   ${goal}
   <section class="panel"><div class="panel-head"><h2 id="stmt-title" tabindex="-1">Statement for ${monthLabel(m)}</h2><span class="hint">${plural(recs.length,"record")}</span></div>
     ${recs.length||opening?`<div class="table-wrap"><table class="stmt" aria-labelledby="stmt-title"><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="amt">Amount</th><th scope="col" class="bal">Balance</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>
@@ -1554,7 +1615,8 @@ function route(){let h=location.hash.replace("#","");if(h==="budget")h="accounts
   state.fundOpen=false;state.moveOpen=null;state.settingsOpen=false;
   state.editing=state.editGoal=state.editContrib=state.editRule=state.confirmRule=state.restore=state.catEdit=null;
   // Arriving from "edit" on an account statement opens that entry for editing.
-  if(state.pendingEdit){const e=state.entries.find(x=>x.id===state.pendingEdit);if(e&&state.view===(e.type==="income"?"income":"expenses"))state.editing=e.id;state.pendingEdit=null}
+  if(state.pendingEdit){const e=state.entries.find(x=>x.id===state.pendingEdit);if(e&&state.view===(e.type==="income"?"income":"expenses"))state.editing=e.id;else state.returnTo=null;state.pendingEdit=null}
+  else if(state.returnTo&&state.view!=="account")state.returnTo=null;
   render(true);window.scrollTo(0,0);
   if(state.editing){const e=state.entries.find(x=>x.id===state.editing);if(e)document.getElementById((e.type==="income"?"income":"expense")+"-desc")?.focus({preventScroll:true})}const w=document.getElementById("view");w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(route._t);route._t=setTimeout(()=>w.classList.remove("enter"),600)}
 window.addEventListener("hashchange",route);
@@ -1570,7 +1632,8 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.act==="toggle-settings"){state.settingsOpen=!state.settingsOpen;state.focusAfter=state.settingsOpen?"#as-name":'[data-act="toggle-settings"]';render(true)}
   else if(b.dataset.act==="open-settings"){if(state.meta.accountLayout!=="classic")state.settingsOpen=true;state.focusAfter="#as-budget";render(true)}
   else if(b.dataset.act==="move-all"){const a=document.getElementById("mv-amount");if(a){a.value=b.dataset.amount;updateMoveHelp();a.focus()}}
-  else if(b.dataset.editentry){const e=state.entries.find(x=>x.id===b.dataset.editentry);if(!e)return;state.pendingEdit=e.id;state.month=e.date.slice(0,7);location.hash=e.type==="income"?"income":"expenses"}
+  else if(b.dataset.editentry){const e=state.entries.find(x=>x.id===b.dataset.editentry);if(!e)return;state.pendingEdit=e.id;state.returnTo={hash:location.hash.replace("#",""),name:catName(state.accountId),entry:e.id};state.month=e.date.slice(0,7);location.hash=e.type==="income"?"income":"expenses"}
+  else if(b.dataset.act==="return-account"){const r=state.returnTo;state.returnTo=null;state.editing=null;if(r){state.focusAfter=`[data-editentry="${CSS.escape(r.entry)}"]`;location.hash=r.hash}}
   else if(b.dataset.edittr){
     const t=state.transfers.find(x=>x.id===b.dataset.edittr);if(!t)return;
     state.moveOpen={mode:"edit",edit:t.id,from:t.from??"",to:t.to??"",amount:t.amount,date:t.date,note:t.note||""};state.moveOpener=`[data-edittr="${CSS.escape(t.id)}"]`;
@@ -1585,7 +1648,7 @@ view.addEventListener("click",async ev=>{
     if(panel){const r=panel.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}
     document.getElementById(e.type+"-desc")?.focus({preventScroll:true});
   }
-  else if(b.dataset.act==="cancel-edit"){state.editing=null;render(true)}
+  else if(b.dataset.act==="cancel-edit"){const r=state.returnTo;state.editing=null;if(r){state.returnTo=null;state.focusAfter=`[data-editentry="${CSS.escape(r.entry)}"]`;location.hash=r.hash;return}render(true)}
   // repeating items
   else if(b.dataset.addrule){const r=state.recurring.find(x=>x.id===b.dataset.addrule);if(r){await store.add(entryFromRule(r,state.month));toast((r.type==="income"?"Income":"Expense")+" added: "+r.desc)}}
   else if(b.dataset.skiprule){const r=state.recurring.find(x=>x.id===b.dataset.skiprule);if(r){await store.putDoc("recurring",{...r,skipped:[...(r.skipped||[]),state.month]});toast("Skipped "+r.desc+" for "+monthLabel(state.month).split(" ")[0])}}
@@ -1641,18 +1704,19 @@ view.addEventListener("click",async ev=>{
     if(state.view==="account")pre.mode=pre.to?"add":pre.from?"out":"general";
     if(pre.mode==="add"&&pre.from===undefined)pre.from="";
     if(pre.mode==="out"&&pre.to===undefined)pre.to="";
+    if(state.moveDraft&&state.moveDraft.key===moveKey(pre)&&!pre.amount){pre.amount=state.moveDraft.amount;pre.note=state.moveDraft.note;pre.date=state.moveDraft.date}
     state.moveOpen=pre;state.moveOpener=pre.mode==="out"?`[data-act="move-open"][data-from]`:`[data-act="move-open"]`;
     state.fundOpen=false;state.focusAfter="#mv-amount";render(true);
     const panel=document.getElementById("move-panel");if(panel)panel.scrollIntoView({block:"nearest"});
   }
-  else if(b.dataset.act==="move-cancel"){state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
+  else if(b.dataset.act==="move-cancel"){saveMoveDraft();state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
   else if(b.dataset.deltr){
     const t=state.transfers.find(x=>x.id===b.dataset.deltr);if(!t)return;
     const idx=state.transfers.indexOf(t);
     if(state.editContrib===t.id)state.editContrib=null;
     state.focusAfter=nextFocusAfterRemoval(b);
     state.transfers=state.transfers.filter(x=>x!==t);saveLocal();render();
-    toast("Money move removed",{undo:()=>{if(!state.transfers.some(x=>x.id===t.id)){state.transfers.splice(Math.min(idx,state.transfers.length),0,t);saveLocal();render();toast("Money move restored")}}});
+    toast(`Removed ${transferDesc(t,state.view==="account"&&(t.from===state.accountId||t.to===state.accountId)?state.accountId:t.to)} (${fmt(Number(t.amount))}).${effectNote()}`,{undo:()=>{if(!state.transfers.some(x=>x.id===t.id)){state.transfers.splice(Math.min(idx,state.transfers.length),0,t);state.focusAfter=`[data-deltr="${CSS.escape(t.id)}"]`;saveLocal();render();toast("Money move restored."+effectNote())}}});
   }
   else if(b.dataset.act==="dismiss-upgrade"){delete state.meta.upgradeNotice;saveLocal();render()}
   else if(b.dataset.act==="dl-pre15"){
@@ -1686,7 +1750,7 @@ view.addEventListener("click",async ev=>{
     const idx=state.entries.indexOf(e);if(state.editing===id)state.editing=null;
     state.focusAfter=nextFocusAfterRemoval(b);
     state.entries=state.entries.filter(x=>x!==e);saveLocal();render();
-    toast("Entry deleted",{undo:()=>{if(!state.entries.some(x=>x.id===e.id)){state.entries.splice(Math.min(idx,state.entries.length),0,e);saveLocal();render();toast("Entry restored")}}});
+    toast(`Deleted ${e.desc} (${fmt(Number(e.amount))}).${effectNote()}`,{undo:()=>{if(!state.entries.some(x=>x.id===e.id)){state.entries.splice(Math.min(idx,state.entries.length),0,e);state.focusAfter=`[data-del="${CSS.escape(e.id)}"]`;saveLocal();render();toast("Restored "+e.desc+"."+effectNote())}}});
   }
   else if(b.dataset.act==="clear-ex"){
     state.entries=state.entries.filter(e=>!e.example);state.transfers=state.transfers.filter(t=>!t.example);saveLocal();render();toast("Examples cleared");
@@ -1723,7 +1787,9 @@ view.addEventListener("submit",async ev=>{
     if(accountId)upd.accountId=accountId;else delete upd.accountId;
     state.editing=null;
     if(date.slice(0,7)!==state.month)state.month=date.slice(0,7);
-    await store.updateEntry(upd);render(true);
+    await store.updateEntry(upd);
+    if(state.returnTo){const r=state.returnTo;state.returnTo=null;state.focusAfter=`[data-editentry="${CSS.escape(r.entry)}"]`;location.hash=r.hash;toast("Changes saved: "+desc+", "+fmt(amount)+".");return}
+    render(true);
     const m=document.querySelector("form.entry .form-msg");if(m){m.textContent="Changes saved: "+desc+", "+fmt(amount)+".";m.className="form-msg ok"}
     return;
   }
@@ -1820,12 +1886,13 @@ function submitMove(f){
     const upd={...old,from,to,amount,date,updatedAt:new Date().toISOString()};
     if(note)upd.note=note;else delete upd.note;
     if((old.from??null)!==from||(old.to??null)!==to)upd.kind="move";
-    state.transfers=state.transfers.map(x=>x.id===old.id?upd:x);state.moveOpen=null;saveLocal();render(true);
-    toast("Money move updated");return;
+    state.transfers=state.transfers.map(x=>x.id===old.id?upd:x);state.moveOpen=null;state.moveDraft=null;state.focusAfter=`[data-edittr="${CSS.escape(old.id)}"]`;saveLocal();render(true);
+    toast("Money move updated."+effectNote());return;
   }
   const t={id:gid("t"),from,to,amount,date,kind:"move",createdAt:new Date().toISOString()};if(note)t.note=note;
-  state.transfers.push(t);state.moveOpen=null;saveLocal();render(true);
-  toast("Moved "+fmt(amount)+" from "+where(from)+" to "+where(to));
+  state.transfers.push(t);state.moveOpen=null;state.moveDraft=null;saveLocal();render(true);
+  const left=from?balance(from,monthEnd(state.month)):balance(null,monthEnd(state.month));
+  toast("Moved "+fmt(amount)+" from "+where(from)+" to "+where(to)+"."+(left<-0.004?` ${where(from)} is now ${fmt(-left)} short.`:""));
 }
 function submitAcctSettings(f){
   const c=catById(f.dataset.id);if(!c)return;
@@ -1840,6 +1907,12 @@ function submitAcctSettings(f){
   if(target){c.target=target;if(targetDate)c.targetDate=targetDate;else delete c.targetDate}else{delete c.target;delete c.targetDate}
   state.settingsOpen=false;state.focusAfter=state.meta.accountLayout==="classic"?"#as-name":'[data-act="toggle-settings"]';
   saveLocal();render(true);toast("Saved "+name);
+}
+// On an account page, say what a change did to the balance.
+function effectNote(acc){
+  acc=acc||(state.view==="account"?state.accountId:null);if(!acc||!catById(acc))return "";
+  const b=balance(acc,monthEnd(state.month));
+  return ` ${catName(acc)} ${b<-0.004?"is now "+fmt(-b)+" short":"now has "+fmt(b)}.`;
 }
 // After removing a row, focus the same kind of button on the next row, or the statement heading.
 function nextFocusAfterRemoval(btn){
@@ -1901,9 +1974,13 @@ view.addEventListener("change",async ev=>{
   render();
 });
 view.addEventListener("input",ev=>{if(ev.target.id==="mv-amount")updateMoveHelp()});
+document.getElementById("skipLink").addEventListener("click",()=>{const h=document.querySelector("#view h1");if(h){h.focus();h.scrollIntoView({block:"start"})}});
+{const tEl=document.getElementById("toast");
+  ["mouseenter","focusin"].forEach(e=>tEl.addEventListener(e,()=>clearTimeout(toast._t)));
+  ["mouseleave","focusout"].forEach(e=>tEl.addEventListener(e,()=>{if(!tEl.hidden)startToastTimer()}));}
 document.addEventListener("keydown",ev=>{
   if(ev.key!=="Escape"||!document.getElementById("tour").hidden)return;
-  if(state.moveOpen){state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
+  if(state.moveOpen){saveMoveDraft();state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
   else if(state.fundOpen){state.fundOpen=false;state.focusAfter='[data-act="fund-open"]';render()}
   else if(state.settingsOpen){state.settingsOpen=false;state.focusAfter='[data-act="toggle-settings"]';render(true)}
 });

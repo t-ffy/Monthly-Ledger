@@ -39,6 +39,32 @@ typography:
     lineHeight: 1.15
     letterSpacing: "-0.025em"
     fontFeature: "tnum"
+  figure-hero:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(32px, 4.4vw, 44px)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
+    fontFeature: "tnum"
+  figure-assign:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(30px, 4vw, 40px)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
+    fontFeature: "tnum"
+  figure-goal:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    letterSpacing: "-0.025em"
+    fontFeature: "tnum"
+  figure-total:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    letterSpacing: "-0.02em"
+    fontFeature: "tnum"
   headline:
     fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
     fontSize: "18px"
@@ -194,7 +220,8 @@ A cool, ink-on-paper palette with one indigo accent and three money-state colour
 
 ### Hierarchy
 - **Display** (700, clamp(26px, 3.4vw, 34px), line-height 1.08, tracking -0.025em, balanced wrapping): one page title per screen.
-- **Figure** (700, clamp(26px, 2.8vw, 32px), line-height 1.15, tracking -0.025em, tabular figures): headline amounts on stat cards. The To assign amount uses the same style at clamp(30px, 4vw, 40px).
+- **Figure** (700, clamp(26px, 2.8vw, 32px), line-height 1.15, tracking -0.025em, tabular figures): headline amounts on stat cards.
+- **Figure Hero** (700, clamp(32px, 4.4vw, 44px), line-height 1.1): the balance sentence on the New account page. **Figure Assign** (700, clamp(30px, 4vw, 40px)): the To assign amount. **Figure Goal** (700, 28px): goal percentages. **Figure Total** (700, 24px; 21px on phones): totals rows, including Classic's account figures, whose first figure (the balance) steps up to clamp(28px, 3.2vw, 34px).
 - **Headline** (600, 18px, line-height 1.25, tracking -0.01em): panel titles.
 - **Body** (400, 15px, line-height 1.55): running text, list rows and form values.
 - **Small** (400, 13px): hints, metadata and secondary lines.
@@ -262,7 +289,7 @@ The one place a figure goes big: an Indigo Edge panel with the To assign amount 
 Account rows put the name and this month's money in and out on the left, the balance right-aligned in the display face, then the monthly budget field and its progress bar. Statements are quiet tables: date, description, signed amount (Money Green for money in) and a running balance that turns Overspend Red below zero with the words "Below zero" under it. Every row has an edit button; money moves also have a remove button whose label names the record.
 
 ### Signature: the account summary
-Two layouts, chosen per device in **Settings → Styles**:
+Two layouts, chosen per device in **Settings → Styles**. "Left" only ever describes the balance; the budget line always describes spending ("Spent $64.00 of your $120.00 monthly budget (53%)", pill "$56.00 under budget" / "$10.60 over budget"), and turns neutral grey while the account is short. Savings-goal accounts read "saved in" instead of "left in".
 - **New (default):** the balance as a sentence, "$41.30 left in Groceries" (Display weight at clamp(32px, 4.4vw, 44px), the words in Ink Soft at 17px). When it's below zero it reads "$74.00 short in …" in Overspend Red, followed by a tinted Overspend Red Wash note with an "Add $74.00" button. The monthly budget bar and pill sit underneath, then one Small line ("Started December at … · +… in · −… out") and the Add money / Move money out buttons. Account settings stay collapsed behind "Edit settings", with "Hide this account" as a quiet link.
 - **Classic:** the original four totals side by side (balance, start of month, added, taken out), with the budget bar under them and settings always open.
 
@@ -270,7 +297,7 @@ Two layouts, chosen per device in **Settings → Styles**:
 Each opener gets its own form: "Add money to Groceries" fixes the destination and asks where the money comes from; "Move money out of Groceries" does the reverse; the Accounts page's general form offers both. A Small helper under the source states what it holds, with a "Move all" link, and a Caution-style warning appears as soon as the amount would take it below zero. Errors mark the field (`aria-invalid`) and move focus to it.
 
 ### Toasts
-Ink on Page Mist at the bottom of the screen for short confirmations. Removing a record shows an **Undo** button in the toast for 8 seconds. Every toast is also announced to screen readers.
+Ink on Page Mist at the bottom of the screen for short confirmations, sized to their text up to the screen width. They name what changed and its effect ("Deleted Weekly shop ($121.15). Groceries now has $210.85."). Removing a record shows an **Undo** button (44px tall on phones) for 10 seconds, paused while hovered or focused; Undo returns focus to the restored row. Every toast is also announced to screen readers.
 
 ### Walkthrough
 Shown once on a new device and replayable from Settings: a Paper card (14px corners, 26px padding, up to 480px wide) over the Scrim, centred on computers and resting at the bottom of the screen on phones. Six short steps, each with an Indigo Wash icon tile, a Headline title and two or three sentences, progress dots with "2 of 6", and Skip, Back and Next. The last step points to Settings → Styles and ends on "Add my first income". It traps focus, closes with Esc, and makes the page behind inert.
@@ -284,6 +311,7 @@ Two selectable cards on Paper Raised, each with a small schematic drawing of the
 - **Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.
 - **Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill; set small state text in the Ink variants (#a5291f, #7f4f00).
 - **Do** offer Undo for anything that removes a person's records, and keep keyboard focus where the person was working.
+- **Do** use one minus sign (−, U+2212) for every negative amount, and keep "left" for balances only.
 - **Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.
 - **Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.
 - **Do** define any new colour as a token for both light and dark themes.
