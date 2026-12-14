@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T09:01:56+00:00",
+  "title": "Design System: Monthly Ledger",
+  "extensions": {
+    "colorMeta": {
+      "page-mist": {
+        "role": "neutral",
+        "displayName": "Page Mist",
+        "canonical": "#f4f5f9",
+        "oklch": "oklch(97.1% 0.005 275.0)",
+        "cssVariable": "--bg",
+        "dark": "#0d1120",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414244",
+          "#606164",
+          "#818286",
+          "#a4a5a8",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "cssVariable": "--surface",
+        "dark": "#151a2c",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Paper Raised",
+        "canonical": "#fafbfd",
+        "oklch": "oklch(98.8% 0.003 264.5)",
+        "cssVariable": "--raised",
+        "dark": "#1a2035",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#414243",
+          "#606162",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e6ef",
+        "oklch": "oklch(92.5% 0.013 271.3)",
+        "cssVariable": "--line",
+        "dark": "#272e46",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#7f828a",
+          "#a3a5ac",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "track-mist": {
+        "role": "neutral",
+        "displayName": "Track Mist",
+        "canonical": "#eef0f6",
+        "oklch": "oklch(95.5% 0.008 271.3)",
+        "cssVariable": "--soft",
+        "dark": "#1e2539",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#606165",
+          "#808287",
+          "#a3a5a9",
+          "#c8c9cc",
+          "#edeef1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#151a2d",
+        "oklch": "oklch(22.3% 0.038 271.8)",
+        "cssVariable": "--fg",
+        "dark": "#eceef6",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22252d",
+          "#3d414f",
+          "#5b6173",
+          "#7a8199",
+          "#9ea4b9",
+          "#c4c9d9",
+          "#eaeefa"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#3d4459",
+        "oklch": "oklch(38.9% 0.037 270.3)",
+        "cssVariable": "--fg-2",
+        "dark": "#c3c8da",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22252d",
+          "#3d424f",
+          "#5a6173",
+          "#7a8299",
+          "#9ea5b8",
+          "#c3c9d8",
+          "#eaeef9"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#6a7189",
+        "oklch": "oklch(55.1% 0.038 272.3)",
+        "cssVariable": "--muted",
+        "dark": "#959cb5",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22252d",
+          "#3d414f",
+          "#5b6074",
+          "#7a819a",
+          "#9ea4b9",
+          "#c4c9d9",
+          "#ebeefa"
+        ]
+      },
+      "rail-navy": {
+        "role": "neutral",
+        "displayName": "Rail Navy",
+        "canonical": "#131833",
+        "oklch": "oklch(22.0% 0.053 273.4)",
+        "cssVariable": "--rail",
+        "dark": "#090c18",
+        "tonalRamp": [
+          "#090b11",
+          "#212431",
+          "#3c4154",
+          "#59607a",
+          "#7881a2",
+          "#9ca4c0",
+          "#c2c8df",
+          "#e9eefe"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "canonical": "#aab2cf",
+        "oklch": "oklch(76.7% 0.042 273.2)",
+        "cssVariable": "--rail-fg",
+        "dark": "#9199b6",
+        "tonalRamp": [
+          "#0a0b10",
+          "#22252e",
+          "#3d4151",
+          "#5a6076",
+          "#7a819c",
+          "#9ea4bb",
+          "#c3c8da",
+          "#eaeefb"
+        ]
+      },
+      "ledger-indigo": {
+        "role": "primary",
+        "displayName": "Ledger Indigo",
+        "canonical": "#3b4fd8",
+        "oklch": "oklch(50.1% 0.209 270.3)",
+        "cssVariable": "--accent",
+        "dark": "#8b98ff",
+        "tonalRamp": [
+          "#050821",
+          "#151f51",
+          "#293887",
+          "#3e54c1",
+          "#5672fc",
+          "#839ffe",
+          "#b5c7ff",
+          "#e8eeff"
+        ]
+      },
+      "ledger-indigo-deep": {
+        "role": "primary",
+        "displayName": "Ledger Indigo Deep",
+        "canonical": "#3243c2",
+        "oklch": "oklch(45.6% 0.197 270.3)",
+        "cssVariable": "--accent-hover",
+        "dark": "#a0abff",
+        "tonalRamp": [
+          "#050920",
+          "#16204e",
+          "#2a3a83",
+          "#4056bc",
+          "#5874f5",
+          "#839ffe",
+          "#b5c7fe",
+          "#e9eefe"
+        ]
+      },
+      "indigo-wash": {
+        "role": "primary",
+        "displayName": "Indigo Wash",
+        "canonical": "#e8ebfd",
+        "oklch": "oklch(94.3% 0.024 278.4)",
+        "cssVariable": "--accent-soft",
+        "dark": "#232b55",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#24252a",
+          "#40414a",
+          "#5e606d",
+          "#7f8191",
+          "#a2a4b2",
+          "#c7c8d3",
+          "#edeef5"
+        ]
+      },
+      "indigo-edge": {
+        "role": "primary",
+        "displayName": "Indigo Edge",
+        "canonical": "#c9d0f7",
+        "oklch": "oklch(86.5% 0.055 277.2)",
+        "cssVariable": "--accent-line",
+        "dark": "#3a4486",
+        "tonalRamp": [
+          "#0a0b11",
+          "#222431",
+          "#3d4054",
+          "#5b5f7b",
+          "#7a80a3",
+          "#9ea3c1",
+          "#c3c8df",
+          "#eaedfe"
+        ]
+      },
+      "money-green": {
+        "role": "state",
+        "displayName": "Money Green",
+        "canonical": "#157a4e",
+        "oklch": "oklch(51.4% 0.112 158.4)",
+        "cssVariable": "--good",
+        "dark": "#4cc68c",
+        "tonalRamp": [
+          "#020f07",
+          "#0b2c1c",
+          "#1a4d33",
+          "#29714d",
+          "#3c9669",
+          "#72b690",
+          "#a4d7b9",
+          "#d5f9e3"
+        ]
+      },
+      "money-green-wash": {
+        "role": "state",
+        "displayName": "Money Green Wash",
+        "canonical": "#e1f3e9",
+        "oklch": "oklch(94.8% 0.023 161.7)",
+        "cssVariable": "--good-soft",
+        "dark": "#153326",
+        "tonalRamp": [
+          "#090c0a",
+          "#212723",
+          "#3b4540",
+          "#58655e",
+          "#77877e",
+          "#9ba9a1",
+          "#c2ccc6",
+          "#e9f1ec"
+        ]
+      },
+      "overspend-red": {
+        "role": "state",
+        "displayName": "Overspend Red",
+        "canonical": "#c23a30",
+        "oklch": "oklch(54.8% 0.174 28.4)",
+        "cssVariable": "--bad",
+        "dark": "#ff7f74",
+        "tonalRamp": [
+          "#1a0403",
+          "#43120e",
+          "#71241e",
+          "#a3382f",
+          "#d64f43",
+          "#ef8072",
+          "#feb3a8",
+          "#ffe9e5"
+        ]
+      },
+      "overspend-red-wash": {
+        "role": "state",
+        "displayName": "Overspend Red Wash",
+        "canonical": "#fbe7e4",
+        "oklch": "oklch(94.3% 0.022 27.8)",
+        "cssVariable": "--bad-soft",
+        "dark": "#3b1d1d",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#2a2322",
+          "#493f3e",
+          "#6b5e5b",
+          "#8f7e7b",
+          "#b0a19f",
+          "#d2c6c4",
+          "#f5eceb"
+        ]
+      },
+      "caution-amber": {
+        "role": "state",
+        "displayName": "Caution Amber",
+        "canonical": "#b06d00",
+        "oklch": "oklch(59.4% 0.130 68.2)",
+        "cssVariable": "--warn",
+        "dark": "#f2b74c",
+        "tonalRamp": [
+          "#140800",
+          "#371f00",
+          "#5e3801",
+          "#885403",
+          "#b47110",
+          "#d0985a",
+          "#ecc092",
+          "#feebd7"
+        ]
+      },
+      "caution-amber-wash": {
+        "role": "state",
+        "displayName": "Caution Amber Wash",
+        "canonical": "#fcf0d8",
+        "oklch": "oklch(95.8% 0.034 84.6)",
+        "cssVariable": "--warn-soft",
+        "dark": "#382a12",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251d",
+          "#474135",
+          "#69604f",
+          "#8c816c",
+          "#ada492",
+          "#cfc8ba",
+          "#f3eee4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One page title per screen."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Headline amounts on stat cards; the To assign amount uses it at clamp(30px, 4vw, 40px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, list rows and form values."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Hints, metadata and secondary lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase field labels, table headers, stat labels and eyebrows."
+      }
+    },
+    "themes": {
+      "light": "default",
+      "dark": "prefers-color-scheme: dark, or data-theme=\"dark\" on the root; values in colorMeta.dark"
+    },
+    "shadows": [
+      {
+        "name": "panel-ambient",
+        "value": "0 1px 2px rgba(20,26,45,.04), 0 2px 8px rgba(20,26,45,.04)",
+        "dark": "0 1px 2px rgba(0,0,0,.25)",
+        "purpose": "Panels, stat cards and the month switcher."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 24px rgba(0,0,0,.2)",
+        "purpose": "Short confirmations near the bottom of the screen."
+      },
+      {
+        "name": "floating-prompt",
+        "value": "0 12px 32px rgba(20,26,45,.18)",
+        "purpose": "The update prompt, the only floating card."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px var(--accent-soft)",
+        "purpose": "Focused inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Section entrances, toasts and progress fills."
+      },
+      {
+        "name": "section-rise",
+        "value": "rise .34s, children staggered by .03s up to .12s",
+        "purpose": "Content fades up 8px when switching sections; not replayed on in-place updates."
+      },
+      {
+        "name": "toast-in",
+        "value": ".22s",
+        "purpose": "Toasts and the update prompt slide up 8px."
+      },
+      {
+        "name": "progress-fill",
+        "value": "width .5s",
+        "purpose": "Progress bars animate to their new width."
+      },
+      {
+        "name": "hover",
+        "value": ".15s to .2s",
+        "purpose": "Colour and background changes on controls."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disables all animation and transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stats-wrap",
+        "value": "1180px"
+      },
+      {
+        "name": "single-column",
+        "value": "980px"
+      },
+      {
+        "name": "top-tab-bar",
+        "value": "820px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a panel or form, such as Add expense or Fund accounts.",
+      "html": "<button class=\"ds-btn\">Fund accounts</button>",
+      "css": ".ds-btn{font-family:'Instrument Sans',system-ui,sans-serif;border:1px solid transparent;border-radius:10px;padding:11px 18px;font-weight:600;font-size:14.5px;cursor:pointer;background:#3b4fd8;color:#ffffff;transition:background-color .15s,transform .1s}.ds-btn:hover{background:#3243c2}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #3b4fd8;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions such as Move money, Cancel or Load sample month.",
+      "html": "<button class=\"ds-btn-ghost\">Move money</button>",
+      "css": ".ds-btn-ghost{font-family:'Instrument Sans',system-ui,sans-serif;border:1px solid #c9d0f7;border-radius:10px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer;background:#ffffff;color:#3b4fd8;transition:background-color .15s}.ds-btn-ghost:hover{background:#e8ebfd}.ds-btn-ghost:active{transform:translateY(1px)}.ds-btn-ghost:focus-visible{outline:2px solid #3b4fd8;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Only for confirming that data will be replaced or deleted.",
+      "html": "<button class=\"ds-btn-danger\">Replace my data</button>",
+      "css": ".ds-btn-danger{font-family:'Instrument Sans',system-ui,sans-serif;border:1px solid transparent;border-radius:10px;padding:11px 18px;font-weight:600;font-size:14.5px;cursor:pointer;background:#c23a30;color:#ffffff}.ds-btn-danger:hover{filter:brightness(1.08)}.ds-btn-danger:active{transform:translateY(1px)}.ds-btn-danger:focus-visible{outline:2px solid #3b4fd8;outline-offset:2px}"
+    },
+    {
+      "name": "Money Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labelled amount field with the currency symbol inside.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-amt\">Amount</label><div class=\"ds-money\"><span>$</span><input id=\"ds-amt\" class=\"ds-input\" type=\"number\" placeholder=\"0.00\"></div></div>",
+      "css": ".ds-field{font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:7px;width:240px}.ds-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6a7189}.ds-money{position:relative}.ds-money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#6a7189;font-size:14px}.ds-input{font-family:'Instrument Sans',system-ui,sans-serif;box-sizing:border-box;width:100%;min-height:44px;border:1px solid #e3e6ef;background:#fafbfd;border-radius:10px;padding:10px 12px 10px 32px;font-size:15px;color:#151a2d;transition:border-color .15s,box-shadow .15s}.ds-input:hover{border-color:#c9d0f7}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#3b4fd8;background:#ffffff;box-shadow:0 0 0 3px #e8ebfd}"
+    },
+    {
+      "name": "Navigation Rail",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "The navy sidebar with the active section filled in indigo.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-nav\" href=\"#\">Dashboard</a><a class=\"ds-nav ds-active\" href=\"#\" aria-current=\"page\">Accounts</a><a class=\"ds-nav\" href=\"#\">Savings goals</a></nav>",
+      "css": ".ds-rail{font-family:'Instrument Sans',system-ui,sans-serif;background:#131833;padding:16px;display:flex;flex-direction:column;gap:4px;width:208px;border-radius:14px}.ds-nav{display:block;padding:10px 12px;border-radius:10px;color:#aab2cf;text-decoration:none;font-weight:500;font-size:14.5px;transition:background-color .2s,color .2s}.ds-nav:hover{background:rgba(255,255,255,.07);color:#ffffff}.ds-nav:focus-visible{outline:2px solid #ffffff;outline-offset:2px}.ds-active,.ds-active:hover{background:#3b4fd8;color:#ffffff;font-weight:600}.ds-nav:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Money State Pills",
+      "kind": "chip",
+      "refersTo": "pill-over",
+      "description": "Small tags for money states; always paired with words.",
+      "html": "<span class=\"ds-pill ds-ok\">$96.20 left</span> <span class=\"ds-pill ds-warn\">Near budget</span> <span class=\"ds-pill ds-over\">Overspent</span> <span class=\"ds-pill ds-rep\">Monthly</span>",
+      "css": ".ds-pill{font-family:'Instrument Sans',system-ui,sans-serif;display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:2px 9px;border-radius:99px;white-space:nowrap}.ds-ok{background:#e1f3e9;color:#157a4e}.ds-warn{background:#fcf0d8;color:#b06d00}.ds-over{background:#fbe7e4;color:#c23a30}.ds-rep{background:#e8ebfd;color:#3b4fd8}.ds-pill:hover,.ds-pill:focus-visible,.ds-pill:active{filter:none}"
+    },
+    {
+      "name": "Stat Card",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A labelled headline figure on Paper, as on the Dashboard.",
+      "html": "<div class=\"ds-stat\"><div class=\"ds-stat-label\">To assign</div><div class=\"ds-stat-value\">$2,150.00</div><div class=\"ds-stat-sub\">Put it into accounts →</div></div>",
+      "css": ".ds-stat{font-family:'Instrument Sans',system-ui,sans-serif;background:#ffffff;border:1px solid #e3e6ef;border-radius:14px;box-shadow:0 1px 2px rgba(20,26,45,.04),0 2px 8px rgba(20,26,45,.04);padding:20px 22px;display:flex;flex-direction:column;gap:8px;width:260px}.ds-stat-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6a7189}.ds-stat-value{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums;color:#151a2d}.ds-stat-sub{font-size:13px;color:#3b4fd8;font-weight:600}.ds-stat:hover,.ds-stat:focus-visible,.ds-stat:active{box-shadow:0 1px 2px rgba(20,26,45,.04),0 2px 8px rgba(20,26,45,.04)}"
+    },
+    {
+      "name": "Budget Progress",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Spending against a monthly budget: indigo, then amber from 80%, red when over.",
+      "html": "<div class=\"ds-prog\"><div class=\"ds-prog-line\"><span><b>51%</b> · $203.45 of $400.00 spent</span><span class=\"ds-prog-pill\">$196.55 left</span></div><div class=\"ds-track\"><div class=\"ds-fill\" style=\"width:51%\"></div></div></div>",
+      "css": ".ds-prog{font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:7px;width:340px;font-size:13px;color:#6a7189}.ds-prog b{color:#151a2d;font-variant-numeric:tabular-nums}.ds-prog-line{display:flex;justify-content:space-between;align-items:center;gap:8px}.ds-prog-pill{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:#e1f3e9;color:#157a4e}.ds-track{height:8px;border-radius:99px;background:#eef0f6;overflow:hidden}.ds-fill{height:100%;border-radius:99px;background:#3b4fd8;transition:width .5s cubic-bezier(.2,.7,.2,1)}.ds-prog:hover,.ds-prog:focus-visible,.ds-prog:active{color:#6a7189}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Ledger",
+    "overview": "Monthly Ledger is a quiet, orderly book of someone's money. Its job is to make a person feel in control of their money: every figure legible at a glance, every screen arranged the same way, and nothing on screen competing with the numbers. A dark navy frame holds the app steady, and the work happens on pale paper panels inside it. Colour is rationed: a single indigo marks what you can press or where you are, and green, amber and red appear only when money itself needs attention.\n\nThe mood is **trustworthy, friendly and efficient**. Trustworthy comes from precise, tabular figures, a fixed structure and plain words. Friendly comes from soft rounded panels, generous spacing and an empty-state message wherever data could be missing, so first-time budgeters are never faced with a blank page. Efficient comes from compact rows, scannable statements and forms that put the most-used fields first.\n\nIt deliberately rejects two looks. **Flashy fintech**: no gradients, glows, neon or crypto-dashboard drama. And the **spreadsheet look**: no dense grids of cells or accounting-software chrome. Lists are rows with breathing room, not cells.",
+    "keyCharacteristics": [
+      "A dark navy rail that frames every screen and stays dark in both themes.",
+      "Pale paper panels on a misty page, with hairline borders and the faintest shadow.",
+      "One indigo accent; green, amber and red reserved for money states.",
+      "A characterful grotesque for headings and figures, a plain sans for everything else.",
+      "Tabular figures for every amount, so columns of money line up.",
+      "Light and dark themes built from the same tokens."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Indigo is the only decorative colour. If something is coloured and it isn't indigo, it must be telling the person about the state of their money.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Tokens Rule",
+        "body": "Every colour comes from a token defined for both light and dark themes. A literal colour that only works in one theme is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every amount of money is set with tabular figures, so digits line up in lists, tables and statements.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-on-Mist Rule",
+        "body": "Depth comes from Paper panels on Page Mist with a Hairline border. A new shadow is only justified for something that genuinely floats above the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.",
+      "**Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill.",
+      "**Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.",
+      "**Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.",
+      "**Do** define any new colour as a token for both light and dark themes.",
+      "**Do** give every list or chart an empty state with plain guidance and, where it helps, one action.",
+      "**Do** keep phone layouts to a single column with the bottom tab bar, stacked table rows and 44px fields."
+    ],
+    "donts": [
+      "**Don't** add gradients, glows, neon colours or other flashy fintech effects.",
+      "**Don't** present money as a dense spreadsheet grid; use rows with breathing room and right-aligned figures.",
+      "**Don't** introduce a second accent colour or use the money-state colours for decoration.",
+      "**Don't** add new shadows to things that don't float; depth comes from Paper on Page Mist.",
+      "**Don't** use finance jargon in labels; follow the terminology in PRODUCT.md."
+    ]
+  }
+}

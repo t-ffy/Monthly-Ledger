@@ -1,0 +1,268 @@
+---
+name: Monthly Ledger
+description: A calm, private envelope-budgeting app that runs on your own device.
+colors:
+  page-mist: "#f4f5f9"
+  paper: "#ffffff"
+  paper-raised: "#fafbfd"
+  hairline: "#e3e6ef"
+  track-mist: "#eef0f6"
+  ink: "#151a2d"
+  ink-soft: "#3d4459"
+  ink-muted: "#6a7189"
+  rail-navy: "#131833"
+  rail-text: "#aab2cf"
+  ledger-indigo: "#3b4fd8"
+  ledger-indigo-deep: "#3243c2"
+  indigo-wash: "#e8ebfd"
+  indigo-edge: "#c9d0f7"
+  money-green: "#157a4e"
+  money-green-wash: "#e1f3e9"
+  overspend-red: "#c23a30"
+  overspend-red-wash: "#fbe7e4"
+  caution-amber: "#b06d00"
+  caution-amber-wash: "#fcf0d8"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(26px, 3.4vw, 34px)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
+  figure:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(26px, 2.8vw, 32px)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
+    fontFeature: "tnum"
+  headline:
+    fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Instrument Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.55
+  small:
+    fontFamily: "Instrument Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Instrument Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "11.5px"
+    fontWeight: 600
+    letterSpacing: "0.08em"
+rounded:
+  xs: "8px"
+  sm: "10px"
+  md: "14px"
+  pill: "99px"
+spacing:
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "20px"
+  panel: "22px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ledger-indigo}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.sm}"
+    padding: "11px 18px"
+  button-primary-hover:
+    backgroundColor: "{colors.ledger-indigo-deep}"
+  button-ghost:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ledger-indigo}"
+    rounded: "{rounded.sm}"
+    padding: "8px 14px"
+  button-ghost-hover:
+    backgroundColor: "{colors.indigo-wash}"
+  button-danger:
+    backgroundColor: "{colors.overspend-red}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.sm}"
+    padding: "11px 18px"
+  input:
+    backgroundColor: "{colors.paper-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "10px 12px"
+    height: "44px"
+  panel:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.panel}"
+  nav-item:
+    textColor: "{colors.rail-text}"
+    rounded: "{rounded.sm}"
+    padding: "10px 12px"
+  nav-item-active:
+    backgroundColor: "{colors.ledger-indigo}"
+    textColor: "{colors.paper}"
+  pill-over:
+    backgroundColor: "{colors.overspend-red-wash}"
+    textColor: "{colors.overspend-red}"
+    rounded: "{rounded.pill}"
+    padding: "2px 9px"
+  pill-warn:
+    backgroundColor: "{colors.caution-amber-wash}"
+    textColor: "{colors.caution-amber}"
+    rounded: "{rounded.pill}"
+    padding: "2px 9px"
+  pill-ok:
+    backgroundColor: "{colors.money-green-wash}"
+    textColor: "{colors.money-green}"
+    rounded: "{rounded.pill}"
+    padding: "2px 9px"
+  chip:
+    backgroundColor: "{colors.track-mist}"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.pill}"
+    padding: "2px 10px"
+---
+
+# Design System: Monthly Ledger
+
+## Overview
+**Creative North Star: "The Calm Ledger"**
+
+Monthly Ledger is a quiet, orderly book of someone's money. Its job is to make a person feel in control of their money: every figure legible at a glance, every screen arranged the same way, and nothing on screen competing with the numbers. A dark navy frame holds the app steady, and the work happens on pale paper panels inside it. Colour is rationed: a single indigo marks what you can press or where you are, and green, amber and red appear only when money itself needs attention.
+
+The mood is **trustworthy, friendly and efficient**. Trustworthy comes from precise, tabular figures, a fixed structure and plain words. Friendly comes from soft rounded panels, generous spacing and an empty-state message wherever data could be missing, so first-time budgeters are never faced with a blank page. Efficient comes from compact rows, scannable statements and forms that put the most-used fields first.
+
+It deliberately rejects two looks. **Flashy fintech**: no gradients, glows, neon or crypto-dashboard drama. And the **spreadsheet look**: no dense grids of cells or accounting-software chrome. Lists are rows with breathing room, not cells.
+
+**Key Characteristics:**
+- A dark navy rail that frames every screen and stays dark in both themes.
+- Pale paper panels on a misty page, with hairline borders and the faintest shadow.
+- One indigo accent; green, amber and red reserved for money states.
+- A characterful grotesque for headings and figures, a plain sans for everything else.
+- Tabular figures for every amount, so columns of money line up.
+- Light and dark themes built from the same tokens.
+
+## Colors
+A cool, ink-on-paper palette with one indigo accent and three money-state colours.
+
+### Primary
+- **Ledger Indigo** (#3b4fd8; dark theme #8b98ff): the only accent. Primary buttons, the active navigation item, progress-bar fills under 80% of budget, links, focus rings and section eyebrows.
+- **Ledger Indigo Deep** (#3243c2; dark theme #a0abff): hover state for primary buttons.
+- **Indigo Wash** (#e8ebfd; dark theme #232b55): soft fills for info banners, the focus halo on inputs, ghost-button hover, and "Monthly" or "Goal" tags.
+- **Indigo Edge** (#c9d0f7; dark theme #3a4486): borders on ghost buttons, banners, the To assign panel and inline edit forms.
+
+### Neutral
+- **Page Mist** (#f4f5f9; dark theme #0d1120): the page behind all panels.
+- **Paper** (#ffffff; dark theme #151a2d): panels, stat cards and the month switcher.
+- **Paper Raised** (#fafbfd; dark theme #1a2035): input fields, empty states and table-row hover, slightly lifted from Paper.
+- **Hairline** (#e3e6ef; dark theme #272e46): every border and row divider.
+- **Track Mist** (#eef0f6; dark theme #1e2539): empty progress tracks and neutral category chips.
+- **Ink** (#151a2d; dark theme #eceef6): headings, figures and primary text.
+- **Ink Soft** (#3d4459; dark theme #c3c8da): body copy inside banners, insights and lists.
+- **Ink Muted** (#6a7189; dark theme #959cb5): labels, hints, dates and secondary details.
+- **Rail Navy** (#131833; dark theme #090c18): the sidebar and phone tab bar.
+- **Rail Text** (#aab2cf; dark theme #9199b6): inactive navigation text on the rail.
+
+### Money states
+- **Money Green** (#157a4e; dark theme #4cc68c) on **Money Green Wash** (#e1f3e9; dark theme #153326): income, positive net balance, "Reached" goals, money added.
+- **Caution Amber** (#b06d00; dark theme #f2b74c) on **Caution Amber Wash** (#fcf0d8; dark theme #382a12): an account at 80% or more of its monthly budget.
+- **Overspend Red** (#c23a30; dark theme #ff7f74) on **Overspend Red Wash** (#fbe7e4; dark theme #3b1d1d): over budget, negative balances, overspent accounts, form errors and destructive buttons.
+
+### Named Rules
+**The One Accent Rule.** Indigo is the only decorative colour. If something is coloured and it isn't indigo, it must be telling the person about the state of their money.
+
+**The Same Tokens Rule.** Every colour comes from a token defined for both light and dark themes. A literal colour that only works in one theme is a bug.
+
+## Typography
+**Display font:** Bricolage Grotesque (falling back to Segoe UI and system-ui), weights 600 and 700. A grotesque with a little personality, used for page titles, panel headings and big figures, which gives the app its friendly edge.
+**Body font:** Instrument Sans (falling back to Segoe UI, system-ui and -apple-system), weights 400 to 600. Neutral and highly legible at small sizes, for everything people read or type.
+
+### Hierarchy
+- **Display** (700, clamp(26px, 3.4vw, 34px), line-height 1.08, tracking -0.025em, balanced wrapping): one page title per screen.
+- **Figure** (700, clamp(26px, 2.8vw, 32px), line-height 1.15, tracking -0.025em, tabular figures): headline amounts on stat cards. The To assign amount uses the same style at clamp(30px, 4vw, 40px).
+- **Headline** (600, 18px, line-height 1.25, tracking -0.01em): panel titles.
+- **Body** (400, 15px, line-height 1.55): running text, list rows and form values.
+- **Small** (400, 13px): hints, metadata and secondary lines.
+- **Label** (600, 11.5px, uppercase, tracking 0.08em, Ink Muted): field labels, table headers, stat labels and eyebrows (eyebrows take Ledger Indigo).
+
+### Named Rules
+**The Tabular Figures Rule.** Every amount of money is set with tabular figures, so digits line up in lists, tables and statements.
+
+## Layout
+- **Frame:** a 240px Rail Navy sidebar beside a scrolling work area. The content column is capped at 1060px, with 36px above and 64px below.
+- **Rhythm:** sections stack 20px apart. Panels have 22px of padding and 16px gaps inside. Smaller groupings use 12px and 8px.
+- **Grids:** two-column layouts (Dashboard panels at 1.15fr to 1fr; entry pages with a 340px form beside the list) collapse to one column under 980px. Stat cards sit four across, two across under 1180px, and stack under 820px.
+- **Breakpoints:** 1180px (stats wrap), 980px (single column), 820px (sidebar becomes a top tab bar), 560px (bottom tab bar of five evenly spaced items, stacked table rows and one-column forms).
+- **Phones:** a side gutter of at least 16px, respecting safe areas. Tables turn into stacked rows instead of scrolling sideways, and touch targets are at least 44px tall for fields and 32px for icon buttons.
+
+## Elevation & Depth
+Mostly flat, with tonal layering. Panels are separated by Hairline borders and a barely-there ambient shadow, not by depth. Only floating elements lift.
+
+**Shadow Vocabulary:**
+- **Panel ambient** (`0 1px 2px rgba(20,26,45,.04), 0 2px 8px rgba(20,26,45,.04)`; dark theme `0 1px 2px rgba(0,0,0,.25)`): panels, stat cards and the month switcher.
+- **Toast** (`0 8px 24px rgba(0,0,0,.2)`): short confirmations near the bottom of the screen.
+- **Floating prompt** (`0 12px 32px rgba(20,26,45,.18)`): the update prompt, the only floating card.
+- **Focus halo** (`0 0 0 3px` Indigo Wash): focused inputs.
+
+### Named Rules
+**The Paper-on-Mist Rule.** Depth comes from Paper panels on Page Mist with a Hairline border. A new shadow is only justified for something that genuinely floats above the page.
+
+## Shapes
+Softly rounded throughout. Panels and stat cards use 14px corners; buttons, inputs, banners and the month switcher use 10px; icon buttons use 8px; pills, chips and progress bars are fully rounded (99px). Borders are always 1px Hairline, except dashed Hairline around empty states and solid Indigo Edge on ghost buttons and inline edit forms.
+
+## Components
+
+### Buttons
+Confident but not loud.
+- **Primary:** Ledger Indigo, white text, 10px corners, 11px by 18px padding, 600 weight at 14.5px. Hover darkens to Ledger Indigo Deep; pressing nudges it down 1px.
+- **Ghost:** Paper background, Ledger Indigo text, Indigo Edge border, 8px by 14px padding at 13.5px. Hover fills with Indigo Wash.
+- **Danger:** Overspend Red with white text, used only to confirm replacing or deleting data.
+- **Link:** Ledger Indigo text at 600 weight with no underline until hovered, for inline actions such as Edit, Manage and Open account.
+- **Icon buttons:** 32px square, Ink Muted. Edit hovers to Indigo Wash with Ledger Indigo; delete hovers to Overspend Red Wash with Overspend Red.
+- **Focus:** every control gets a 2px Ledger Indigo outline offset by 2px (white on the rail).
+
+### Inputs
+Raised, calm and roomy. Paper Raised fill, Hairline border, 10px corners, 10px by 12px padding, at least 44px tall. Hover turns the border Indigo Edge; focus turns it Ledger Indigo with a 3px Indigo Wash halo. Labels sit above in the Label style. Money fields carry the currency symbol inside on the left. Errors appear as a line of Overspend Red text under the form, not as red fields.
+
+### Panels and stat cards
+Paper, 14px corners, Hairline border and Panel ambient shadow, with 22px padding. Panel headers pair a Headline title with a Small hint on the right. Stat cards lead with an uppercase label and a small tinted icon tile, then a Figure-style amount.
+
+### Navigation
+A Rail Navy sidebar with icon-and-label items (10px corners, 10px by 12px padding, Rail Text). The active item fills with Ledger Indigo and white text. Under 820px it becomes a top tab bar, and under 560px a fixed bottom bar of five evenly spaced items with icons above labels.
+
+### Pills and chips
+Small fully rounded tags in the Label weight at 11.5px: state pills (Over budget, Near budget, Overspent, Reached) use each money state's colour on its wash; "Monthly" and "Goal" tags use Ledger Indigo on Indigo Wash; "Example" and "Hidden" use Ink Muted on Track Mist. Category and account chips in tables use Ink Soft on Track Mist.
+
+### Progress bars
+8px fully rounded tracks in Track Mist (10px on goals). The fill is Ledger Indigo under 80% of the budget, Caution Amber from 80%, and Overspend Red over the budget. Each bar is paired with a text label and a pill, so state never relies on colour alone.
+
+### Banners and empty states
+Banners are Indigo Wash with an Indigo Edge border and Ink Soft text, used for helpful notices (examples, backups, updates, installing) with their actions on the right. Empty states sit in a dashed Hairline box on Paper Raised, with an indigo icon tile, a short title, one line of plain guidance and, where useful, a ghost button.
+
+### Signature: the To assign panel
+The one place a figure goes big: an Indigo Edge panel with the To assign amount at clamp(30px, 4vw, 40px), a one-line explanation, and **Fund accounts** and **Move money** beside it. The amount turns Overspend Red when more has been assigned than received.
+
+### Signature: account rows and statements
+Account rows put the name and this month's money in and out on the left, the balance right-aligned in the display face, then the monthly budget field and its progress bar. Statements are quiet tables: date, description, signed amount (Money Green for money in) and a running balance that turns Overspend Red below zero.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.
+- **Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill.
+- **Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.
+- **Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.
+- **Do** define any new colour as a token for both light and dark themes.
+- **Do** give every list or chart an empty state with plain guidance and, where it helps, one action.
+- **Do** keep phone layouts to a single column with the bottom tab bar, stacked table rows and 44px fields.
+
+### Don't:
+- **Don't** add gradients, glows, neon colours or other flashy fintech effects.
+- **Don't** present money as a dense spreadsheet grid; use rows with breathing room and right-aligned figures.
+- **Don't** introduce a second accent colour or use the money-state colours for decoration.
+- **Don't** add new shadows to things that don't float; depth comes from Paper on Page Mist.
+- **Don't** use finance jargon in labels; follow the terminology in PRODUCT.md.
