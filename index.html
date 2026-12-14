@@ -30,6 +30,7 @@ img{max-width:100%}
   --rail:#131833; --rail-fg:#aab2cf; --rail-hi:#ffffff; --rail-hover:rgba(255,255,255,.07);
   --accent:#3b4fd8; --accent-hover:#3243c2; --accent-soft:#e8ebfd; --accent-line:#c9d0f7; --on-accent:#ffffff;
   --good:#157a4e; --good-soft:#e1f3e9; --bad:#c23a30; --bad-soft:#fbe7e4; --warn:#b06d00; --warn-soft:#fcf0d8;
+  --bad-ink:#a5291f; --warn-ink:#7f4f00; --scrim:rgba(13,17,32,.48);
   --shadow:0 1px 2px rgba(20,26,45,.04),0 2px 8px rgba(20,26,45,.04);
 
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
@@ -43,6 +44,7 @@ img{max-width:100%}
   --rail:#090c18; --rail-fg:#9199b6; --rail-hi:#ffffff; --rail-hover:rgba(255,255,255,.06);
   --accent:#8b98ff; --accent-hover:#a0abff; --accent-soft:#232b55; --accent-line:#3a4486; --on-accent:#0d1120;
   --good:#4cc68c; --good-soft:#153326; --bad:#ff7f74; --bad-soft:#3b1d1d; --warn:#f2b74c; --warn-soft:#382a12;
+  --bad-ink:#ff8f85; --warn-ink:#f5c36a; --scrim:rgba(0,0,0,.6);
   --shadow:0 1px 2px rgba(0,0,0,.25);
   color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -51,6 +53,7 @@ img{max-width:100%}
   --rail:#090c18; --rail-fg:#9199b6; --rail-hi:#ffffff; --rail-hover:rgba(255,255,255,.06);
   --accent:#8b98ff; --accent-hover:#a0abff; --accent-soft:#232b55; --accent-line:#3a4486; --on-accent:#0d1120;
   --good:#4cc68c; --good-soft:#153326; --bad:#ff7f74; --bad-soft:#3b1d1d; --warn:#f2b74c; --warn-soft:#382a12;
+  --bad-ink:#ff8f85; --warn-ink:#f5c36a; --scrim:rgba(0,0,0,.6);
   --shadow:0 1px 2px rgba(0,0,0,.25);
   color-scheme:dark}
 
@@ -162,10 +165,10 @@ h2{font-family:var(--display);font-weight:600;font-size:var(--t-h2);letter-spaci
 .insights li .sw.ok{background:var(--good)}
 
 .pill{display:inline-block;font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:2px;white-space:nowrap}
-.pill.over{background:var(--bad-soft);color:var(--bad)}
-.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.over{background:var(--bad-soft);color:var(--bad-ink)}
+.pill.warn{background:var(--warn-soft);color:var(--warn-ink)}
 .pill.ok{background:var(--good-soft);color:var(--good)}
-.pill.ex{background:var(--soft);color:var(--muted);font-weight:500}
+.pill.ex{background:var(--soft);color:var(--fg-2);font-weight:500}
 
 /* ---- insights ---- */
 .insights{gap:14px}
@@ -329,6 +332,7 @@ form.c-edit .form-msg{grid-column:1/-1}
 
 /* ---- categories ---- */
 .label-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.label-like{font-family:var(--body);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .label-row .link{font-size:12.5px;font-weight:600}
 .newcat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
 .newcat .btn{padding:10px 14px;font-size:13.5px}
@@ -400,6 +404,88 @@ tr.open-row td{color:var(--muted)}
   .stmt tbody td.amt{grid-area:amt}
   .stmt tbody td.bal{grid-area:cat;text-align:left}
 }
+
+/* ---- 1.6: account page, settings, walkthrough, toasts ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.totals b.neg-text{color:var(--bad)}
+.toast{display:flex;align-items:center;gap:14px}
+.toast-act{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:5px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
+.toast-act:hover{background:rgba(127,127,127,.18)}
+.toast-act:focus-visible{outline:2px solid var(--accent-soft);outline-offset:2px}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none;margin-bottom:4px;min-height:28px}
+.back-link svg{width:14px;height:14px}
+.back-link:hover{text-decoration:underline;text-underline-offset:3px}
+h1 .pill{vertical-align:8px}
+h1:focus,h2[tabindex="-1"]:focus{outline:none} /* headings take focus only so screen readers start there */
+.head-side{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;justify-content:flex-end}
+.acct-hero{gap:14px}
+.hero-line{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.hero-amt{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,44px);letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--fg);overflow-wrap:anywhere}
+.acct-hero.neg .hero-amt{color:var(--bad)}
+.hero-words{font-size:17px;font-weight:500;color:var(--fg-2)}
+.hero-sub{margin:0;font-size:var(--t-small);color:var(--muted);font-variant-numeric:tabular-nums}
+.hero-sub .pos{font-weight:600}
+.nw{white-space:nowrap}
+.hero-short{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 12px 10px 14px;border-radius:var(--radius-sm);background:var(--bad-soft);color:var(--bad-ink);font-size:14px;font-weight:500}
+.hero-short .btn{padding:7px 14px;font-size:13.5px}
+.hero-budget{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--muted)}
+.hero-budget .line{display:flex;justify-content:space-between;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.hero-budget .pill{margin-left:0}
+.hero-budget b{color:var(--fg);font-variant-numeric:tabular-nums}
+.classic-budget{padding-top:14px;border-top:1px solid var(--line)}
+.neg-tag{display:block;font-size:11.5px;font-weight:600;color:var(--bad-ink);line-height:1.3}
+.settings-sum{margin:0;color:var(--muted);font-size:var(--t-small)}
+.quiet-actions{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.move-help{margin:0;font-size:var(--t-small);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.move-help .link{font-size:13px}
+.move-fixed{display:flex;align-items:center;min-height:44px;padding:10px 12px;border:1px dashed var(--line);border-radius:var(--radius-sm);font-weight:600;color:var(--fg)}
+form.move .warn-text:empty{display:none}
+.field [aria-invalid="true"]{border-color:var(--bad)}
+.this-month{font-size:13px}
+/* settings */
+.settings-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+fieldset.style-opts{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset.style-opts legend{padding:0;margin-bottom:10px}
+.style-opt{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--raised);cursor:pointer;transition:border-color .15s,box-shadow .15s,background-color .15s}
+.style-opt:hover{border-color:var(--accent-line)}
+.style-opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface)}
+.style-opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.style-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.style-opt .opt-name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.style-opt .opt-name i{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent-line);flex:none}
+.style-opt:has(input:checked) .opt-name i{border:5px solid var(--accent)}
+.style-opt .opt-desc{font-size:13px;color:var(--muted)}
+.style-opt svg{width:100%;height:auto;max-width:100%;display:block;border-radius:8px;background:var(--bg)}
+.setting-row{display:flex;flex-direction:column;gap:7px;max-width:320px}
+.setting-row select{width:100%;border:1px solid var(--line);background:var(--raised);border-radius:var(--radius-sm);padding:10px 12px;min-height:44px}
+/* walkthrough */
+.tour-back{position:fixed;inset:0;z-index:60;background:var(--scrim);display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.tour{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(20,26,45,.18);width:min(480px,100%);padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px;animation:toast-in .25s var(--ease)}
+.tour-ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.tour-ico svg{width:22px;height:22px}
+.tour h2{font-size:22px}
+.tour p{margin:0;color:var(--fg-2);font-size:15.5px;line-height:1.55}
+.tour-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:8px}
+.tour-progress{display:flex;align-items:center;gap:6px;margin-right:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tour-progress i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.tour-progress i.on{background:var(--accent)}
+.tour-progress span{margin-left:6px}
+.tour-foot .btn{padding:9px 16px;font-size:14px}
+@media (max-width:980px){.settings-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .tour-back{place-items:end center}
+  .tour{border-radius:var(--radius) var(--radius) var(--radius) var(--radius);padding:22px 18px 18px}
+  .tour-foot .btn{flex:1}
+  .tour-progress{width:100%}
+  fieldset.style-opts{grid-template-columns:minmax(0,1fr)}
+  .del,.icon-act,.icon-btn{width:44px;height:44px}
+  .back-link{min-height:44px}
+  .acct-settings .hint .link,.settings-links .link{display:inline-flex;min-height:44px;align-items:center}
+  .head-side{justify-content:space-between;width:100%}
+  .head-side .month{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.tour{animation:none}}
 
 /* ---- install offer ---- */
 .install-wrap{margin-bottom:20px}
@@ -514,13 +600,8 @@ tr.open-row td{color:var(--muted)}
     </nav>
     <div class="rail-foot">
       <a class="rail-link" href="#backup" data-view="backup"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8 4 5v4.6c0 3.7 2.6 6.4 6 7.6 3.4-1.2 6-3.9 6-7.6V5z"/><path d="m7.4 10 1.8 1.8 3.5-3.6"/></svg>Backup &amp; restore</a>
-      <a class="rail-link" href="#categories" data-view="categories"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h5.2l7.8 7.8-4.2 4.2-7.8-7.8z"/><circle cx="7" cy="8" r="1"/></svg>Categories</a>
-      <label for="currency">Currency</label>
-      <select id="currency">
-        <option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option>
-        <option value="KES">KES KSh</option><option value="NGN">NGN ₦</option><option value="ZAR">ZAR R</option>
-        <option value="INR">INR ₹</option><option value="CAD">CAD $</option><option value="AUD">AUD $</option><option value="JPY">JPY ¥</option>
-      </select>
+      <a class="rail-link" href="#categories" data-view="categories"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h5.2l7.8 7.8-4.2 4.2-7.8-7.8z"/><circle cx="7" cy="8" r="1"/></svg>Accounts &amp; sources</a>
+      <a class="rail-link" href="#settings" data-view="settings"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M15 6h1M4 14h1M9 14h7"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>Settings</a>
       <div class="sync"><span class="dot" id="syncDot"></span><span id="syncText">Connecting…</span></div>
       <button class="install-side" id="installSide" type="button" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6 8.5 10 12.5 14 8.5"/><path d="M4 15.5h12"/></svg>Install app</button>
       <div class="ver" id="appVersion"></div>
@@ -537,7 +618,9 @@ tr.open-row td{color:var(--muted)}
     <div class="wrap" id="view"></div>
   </main>
 </div>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" hidden><span id="toastText"></span><button class="toast-act" id="toastAct" type="button" hidden></button></div>
+<div class="sr-only" id="srLive" role="status" aria-live="polite"></div>
+<div class="tour-back" id="tour" hidden></div>
 <div class="update" id="updateBar" role="dialog" aria-labelledby="updateTitle" hidden>
   <div class="update-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9M6 8.5 10 12.5 14 8.5"/><path d="M4 15.5h12"/></svg></div>
   <div class="update-text"><p class="update-title" id="updateTitle">Update available</p><p class="update-notes" id="updateNotes"></p></div>
@@ -569,7 +652,17 @@ function gid(p){return p+"-"+Date.now().toString(36)+"-"+Math.random().toString(
 function uid(){return "e-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
 function inMonth(e){return e.date&&e.date.slice(0,7)===state.month}
 function sum(list){return list.reduce((a,e)=>a+(Number(e.amount)||0),0)}
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2200)}
+// Short confirmation near the bottom of the screen; with opts.undo it carries an Undo button for 8 seconds.
+function toast(msg,opts){
+  const t=document.getElementById("toast"),txt=document.getElementById("toastText"),act=document.getElementById("toastAct");
+  txt.textContent=msg;announce(msg);
+  if(opts&&opts.undo){act.hidden=false;act.textContent=opts.label||"Undo";act.onclick=()=>{t.hidden=true;clearTimeout(toast._t);opts.undo()}}
+  else{act.hidden=true;act.onclick=null}
+  t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true},opts&&opts.undo?8000:2600);
+}
+// Screen readers hear this; the region is always in the page so announcements are reliable.
+function announce(msg){const r=document.getElementById("srLive");if(!r)return;r.textContent="";setTimeout(()=>{r.textContent=msg},30)}
+const CURRENCIES=[["USD","USD $"],["EUR","EUR €"],["GBP","GBP £"],["KES","KES KSh"],["NGN","NGN ₦"],["ZAR","ZAR R"],["INR","INR ₹"],["CAD","CAD $"],["AUD","AUD $"],["JPY","JPY ¥"]];
 function initials(s){return s.slice(0,2).toUpperCase()}
 
 function exampleEntries(){
@@ -659,9 +752,9 @@ function acctOptions(selId,withPool){
 function transferDesc(t,forAcc){
   if(t.kind==="opening")return t.note||"Opening balance";
   if(t.kind==="fund")return "Monthly budget top-up";
-  const other=forAcc===t.to?t.from:t.to,where=other===null?"To assign":catName(other);
-  const base=(forAcc===t.to?"From ":"To ")+where;
-  return t.note?t.note+" · "+base.toLowerCase():base;
+  const into=forAcc===t.to,other=into?t.from:t.to;
+  const phrase=other===null?(into?"added from To assign":"moved back to To assign"):(into?"moved from ":"moved to ")+catName(other);
+  return t.note?t.note+" · "+phrase:phrase.charAt(0).toUpperCase()+phrase.slice(1);
 }
 function uniqueAcctName(list,name){
   name=(String(name||"").trim()||"Savings goal").slice(0,40);
@@ -721,10 +814,13 @@ function startLocal(reason){
     state.meta.upgradeNotice=true;
   }
   migrateData(state);migrateAccounts(state);
+  // 1.6: a new device gets the walkthrough; a device that already had the app hears about the new layout once.
+  if(!state.meta.layoutNoticeShown){state.meta.layoutNoticeShown=true;if(saved)state.meta.layoutNotice=true;else state.meta.tour="pending"}
   if(!state.meta.firstUseAt)state.meta.firstUseAt=new Date().toISOString();
   saveLocal(true);
   setSync(true,reason||"Saved on this device");
   render();
+  if(state.meta.tour==="pending")openTour();
 }
 function setSync(ok,text){document.getElementById("syncDot").classList.toggle("ok",ok);document.getElementById("syncText").textContent=text}
 
@@ -844,7 +940,7 @@ function parseBackup(text){
     .map(r=>({...r,skipped:Array.isArray(r.skipped)?r.skipped.filter(isMonth):[]}));
   const budgets={};
   if(d.budgets&&typeof d.budgets==="object")for(const [k,v] of Object.entries(d.budgets)){if((v2?catOk(k,"expense"):k.length<=60)&&amt(v))budgets[k]=v;else skipped++}
-  const known=[...document.getElementById("currency").options].map(o=>o.value);
+  const known=CURRENCIES.map(c=>c[0]);
   const currency=known.includes(d.currency)?d.currency:state.currency;
   const data=migrateAccounts(migrateData({categories,entries,goals,contribs,transfers,recurring,budgets,currency}),v3);
   delete data.meta;
@@ -864,6 +960,11 @@ function backupReminder(){
   const days=Math.floor((Date.now()-Date.parse(since))/864e5);if(!(days>=30))return "";
   return `<div class="banner"><p><b>${m.lastBackupAt?`It's been ${days} days since your last backup.`:"You haven't backed up your ledger yet."}</b> Your data only lives on this device. A backup file lets you get it back if the browser's data is cleared or the device is lost.</p>
     <div class="banner-actions"><button class="btn ghost" data-act="snooze-backup">Remind me later</button><button class="btn" data-act="download-backup">Back up now</button></div></div>`;
+}
+function layoutNotice(){
+  if(!state.meta.layoutNotice)return "";
+  return `<div class="banner"><p><b>Account pages have a new layout.</b> They now lead with what's left to spend and your monthly budget. Prefer the original? Switch to Classic in Settings, under Styles.</p>
+    <div class="banner-actions"><button class="btn ghost" data-go="settings">Open Settings</button><button class="btn" data-act="dismiss-layout">Got it</button></div></div>`;
 }
 function upgradeNotice(){
   if(!state.meta.upgradeNotice)return "";
@@ -909,9 +1010,13 @@ function viewBackup(){
 function emptyState(icon,title,text,action,compact){
   return `<div class="empty-state${compact?" compact":""}"><div class="es-ico">${ICON[icon]}</div><div><p class="es-title">${title}</p><p class="es-text">${text}</p></div>${action?`<button class="btn ghost" data-go="${action[0]}">${action[1]}</button>`:""}</div>`;
 }
-function header(eyebrow,title){
-  return `<div class="head"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1></div>
+function monthSwitcher(){
+  const cur=monthKey(new Date());
+  return `<div class="head-side">${state.month!==cur?`<button class="link this-month" data-act="this-month">Back to this month</button>`:""}
   <div class="month" role="group" aria-label="Month"><button class="icon-btn" data-act="prev" aria-label="Previous month">${ICON.prev}</button><span class="num">${monthLabel(state.month)}</span><button class="icon-btn" data-act="next" aria-label="Next month">${ICON.next}</button></div></div>`;
+}
+function header(eyebrow,title){
+  return `<div class="head"><div><div class="eyebrow">${eyebrow}</div><h1 tabindex="-1">${title}</h1></div>${monthSwitcher()}</div>`;
 }
 function banner(){
   if(state.mode==="loading")return `<div class="banner"><p>Loading your entries…</p></div>`;
@@ -940,7 +1045,7 @@ function viewDashboard(){
   const budgeted=Object.entries(state.budgets).filter(([,v])=>v>0);
   const recent=[...month].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
   const pool=balance(null,monthEnd(state.month));
-  return header("Overview","Dashboard")+upgradeNotice()+banner()+backupReminder()+dueHTML(null)+`
+  return header("Overview","Dashboard")+upgradeNotice()+layoutNotice()+banner()+backupReminder()+dueHTML(null)+`
   <section class="stats">
     <div class="stat inc"><div class="label"><span class="chip-ico">${ICON.up}</span>Total income</div><div class="value">${fmt(inc)}</div><div class="sub">${month.filter(e=>e.type==="income").length} entries this month</div></div>
     <div class="stat exp"><div class="label"><span class="chip-ico">${ICON.down}</span>Total expenses</div><div class="value">${fmt(exp)}</div><div class="sub">${month.filter(e=>e.type==="expense").length} entries this month</div></div>
@@ -960,7 +1065,7 @@ function viewDashboard(){
       ${recent.length?`<div class="list">${recent.map(rowHTML).join("")}</div>`:emptyState("list","No activity this month","Income and expenses you record will show up here, newest first.",["income","Add income"])}
     </div>
   </section>
-  <p class="data-foot"><span>${state.meta.lastBackupAt?"Last backup "+relDays(state.meta.lastBackupAt):"Not backed up yet"}</span><a class="link" href="#backup">Backup &amp; restore</a></p>`;
+  <p class="data-foot"><span>${state.meta.lastBackupAt?"Last backup "+relDays(state.meta.lastBackupAt):"Not backed up yet"}</span><a class="link" href="#backup">Backup &amp; restore</a><a class="link" href="#settings">Settings</a></p>`;
 }
 function insightsHTML(month,inc,exp,net,by){
   const name=monthLabel(state.month).split(" ")[0];
@@ -1061,20 +1166,59 @@ function fundHTML(){
     <div class="form-actions start"><button class="btn" data-act="fund-confirm">Fund ${plural(todo.length,"account")}</button><button class="btn ghost" data-act="fund-cancel">Cancel</button></div>`;
   return `<section class="panel" id="fund-panel"><div class="panel-head"><h2>Fund accounts for ${name}</h2><span class="hint">Tops each account up to its monthly budget</span></div>${body}</section>`;
 }
+// Money a source can give, as of the end of the month being viewed. Editing a move adds its own amount back.
+function availableIn(acc,editId){
+  let a=balance(acc,monthEnd(state.month));
+  const t=editId&&state.transfers.find(x=>x.id===editId);
+  if(t&&(t.from??null)===acc)a=round2(a+Number(t.amount));
+  return a;
+}
+function moveHelp(from,amount,editId){
+  const avail=availableIn(from,editId),name=from?catName(from):"To assign";
+  let warn="";
+  if(amount>0&&amount>avail+0.004)warn=`${esc(name)} has ${fmt(avail)}. Moving ${fmt(amount)} leaves it at ${fmt(round2(avail-amount))}.`;
+  return {line:`${esc(name)} has ${fmt(avail)}${avail>0.004?` <button class="link" type="button" data-act="move-all" data-amount="${avail}">Move all ${fmt(avail)}</button>`:""}`,warn};
+}
 function moveFormHTML(pre){
   pre=pre||{};
-  const first=catsOf("expense")[0];
+  const mode=pre.mode||"general",first=catsOf("expense")[0];
   const from=pre.from!==undefined?pre.from:"", to=pre.to!==undefined?pre.to:(from?"":(first?first.id:""));
-  return `<section class="panel" id="move-panel"><div class="panel-head"><h2>Move money</h2><span class="hint">Between To assign and your accounts</span></div>
-  <form class="move" data-kind="move" novalidate>
-    <div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${acctOptions(from,true)}</select></div>
-    <div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${acctOptions(to,true)}</select></div>
-    <div class="field"><label for="mv-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="mv-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div></div>
-    <div class="field"><label for="mv-date">Date</label><input id="mv-date" name="date" type="date" value="${fundDate()}"></div>
-    <div class="field wide"><label for="mv-note">Note <span class="opt">(optional)</span></label><input id="mv-note" name="note" maxlength="80" placeholder="e.g. Cover the electricity bill" autocomplete="off"></div>
-    <div class="form-actions start wide"><button class="btn" type="submit">Move money</button><button class="btn ghost" type="button" data-act="move-cancel">Cancel</button></div>
-    <p class="form-msg wide" aria-live="polite"></p>
+  const acctName=id=>id?esc(catName(id)):"To assign";
+  const only=(sel,exclude)=>acctOptions(sel,true).replace(new RegExp(`<option value="${exclude}"[^>]*>[^<]*</option>`),"");
+  let title="Move money",hint="Between To assign and your accounts",submit="Move money",fromField,toField;
+  if(mode==="add"){
+    title=`Add money to ${acctName(to)}`;hint="Choose where the money comes from";submit="Add money";
+    fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${only(from,to)}</select></div>`;
+    toField=`<div class="field"><span class="label-like" id="mv-to-label">To</span><input type="hidden" name="to" value="${esc(to)}"><div class="move-fixed" aria-labelledby="mv-to-label">${acctName(to)}</div></div>`;
+  }else if(mode==="out"){
+    title=`Move money out of ${acctName(from)}`;hint="Choose where the money goes";submit="Move money out";
+    fromField=`<div class="field"><span class="label-like" id="mv-from-label">From</span><input type="hidden" name="from" value="${esc(from)}"><div class="move-fixed" aria-labelledby="mv-from-label">${acctName(from)}</div></div>`;
+    toField=`<div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${only(to,from)}</select></div>`;
+  }else{
+    if(mode==="edit"){title="Edit money move";hint="Change any detail and save";submit="Save changes"}
+    fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${acctOptions(from,true)}</select></div>`;
+    toField=`<div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${acctOptions(to,true)}</select></div>`;
+  }
+  const help=moveHelp(from||null,Number(pre.amount)||0,pre.edit);
+  return `<section class="panel" id="move-panel"><div class="panel-head"><h2>${title}</h2><span class="hint">${hint}</span></div>
+  <form class="move" data-kind="move" data-mode="${mode}"${pre.edit?` data-edit="${esc(pre.edit)}"`:""} novalidate>
+    ${fromField}${toField}
+    <div class="field"><label for="mv-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="mv-amount" name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" value="${pre.amount?Number(pre.amount):""}" aria-describedby="mv-help mv-warn"></div></div>
+    <div class="field"><label for="mv-date">Date</label><input id="mv-date" name="date" type="date" value="${pre.date||fundDate()}"></div>
+    <p class="move-help wide" id="mv-help">${help.line}</p>
+    <p class="warn-text wide" id="mv-warn" aria-live="polite">${help.warn}</p>
+    <div class="field wide"><label for="mv-note">Note <span class="opt">(optional)</span></label><input id="mv-note" name="note" maxlength="80" placeholder="e.g. Cover the electricity bill" autocomplete="off" value="${pre.note?esc(pre.note):""}"></div>
+    <div class="form-actions start wide"><button class="btn" type="submit">${submit}</button><button class="btn ghost" type="button" data-act="move-cancel">Cancel</button></div>
+    <p class="form-msg wide" id="mv-msg" aria-live="polite"></p>
   </form></section>`;
+}
+function updateMoveHelp(){
+  const f=document.querySelector("form.move");if(!f)return;
+  const from=f.elements.namedItem("from").value||null,amount=round2(parseFloat(f.elements.namedItem("amount").value)||0);
+  const h=moveHelp(from,amount,f.dataset.edit);
+  const line=document.getElementById("mv-help"),warn=document.getElementById("mv-warn");
+  if(line)line.innerHTML=h.line;
+  if(warn&&warn.textContent!==h.warn)warn.textContent=h.warn;
 }
 function viewAccounts(){
   const m=state.month,end=monthEnd(m),name=monthLabel(m).split(" ")[0],by=spentBy();
@@ -1100,59 +1244,172 @@ function acctRowHTML(r,i){
     <div class="acct-name"><a class="acct-link" href="#account-${id}">${nm}</a>${c.target?'<span class="pill rep">Goal</span>':""}${c.hidden?'<span class="pill ex">Hidden</span>':""}${r.bal<-0.004?'<span class="pill over">Overspent</span>':""}
       <small>${r.f.in||r.f.out?`This month <span class="pos">+${fmt(r.f.in)}</span> · −${fmt(r.f.out)}`:"No money in or out this month"}</small></div>
     <div class="acct-bal${r.bal<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(r.bal)}</div>
-    <div class="b-limit"><span>${esc(symbol())}</span><input id="limit-${i}" data-cat="${id}" type="number" inputmode="decimal" min="0" step="1" placeholder="Budget" value="${r.lim||""}" aria-label="${nm} monthly budget"></div>
+    <div class="b-limit"><span>${esc(symbol())}</span><input id="limit-${i}" data-cat="${id}" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Budget" value="${r.lim||""}" aria-label="${nm} monthly budget"></div>
     <div class="b-prog">${r.lim?`<div class="line"><span><b>${Math.round(st.pct*100)}%</b> · ${fmt(r.sp)} of ${fmt(r.lim)} spent</span><span class="pill ${st.cls}">${st.cls==="over"?"● ":st.cls==="warn"?"▲ ":""}${st.label}</span></div><div class="track" role="progressbar" aria-label="${nm} spending" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(st.pct,1)*100)}"><div class="fill ${st.cls==="ok"?"ok":st.cls}" style="width:${Math.max(r.sp?2:0,Math.min(st.pct,1)*100)}%"></div></div>`
       :`<div class="line"><span>${r.sp?fmt(r.sp)+" spent · ":""}No monthly budget</span></div><div class="track"></div>`}</div>
   </div>`;
 }
 function viewAccount(id){
   const c=catById(id);
-  if(!c||c.type!=="expense")return `<div class="head"><div><div class="eyebrow"><a class="link" href="#accounts">Accounts</a></div><h1>Account not found</h1></div></div>
+  const back=`<a class="back-link" href="#accounts">${ICON.prev}Accounts</a>`;
+  if(!c||c.type!=="expense")return `<div class="head"><div>${back}<h1 tabindex="-1">Account not found</h1></div></div>
     ${emptyState("gauge","This account doesn't exist","It may have been merged into another account or deleted.",["accounts","Back to Accounts"])}`;
-  const m=state.month,start=m+"-01",end=monthEnd(m),name=monthLabel(m).split(" ")[0],sid=esc(id);
-  const opening=balanceBefore(id,start),f=monthFlows(id,m),closing=round2(opening+f.in-f.out);
+  const classic=state.meta.accountLayout==="classic";
+  const m=state.month,start=m+"-01",end=monthEnd(m),mname=monthLabel(m).split(" ")[0],sid=esc(id),name=esc(c.name);
+  const isCurrent=m===monthKey(new Date());
+  const opening=balanceBefore(id,start),f=monthFlows(id,m),closing=round2(opening+f.in-f.out),neg=closing<-0.004;
+  const lim=Number(state.budgets[id])||0,target=Number(c.target)||0;
+  const spent=round2(state.entries.filter(e=>e.type==="expense"&&e.categoryId===id&&e.date&&e.date.slice(0,7)===m).reduce((a,e)=>a+Number(e.amount),0));
+  const st=budgetStatus(spent,lim);
+  // Statement records for the month
   const recs=[];
   for(const t of state.transfers)if((t.to===id||t.from===id)&&t.date>=start&&t.date<=end)
     recs.push({date:t.date,at:t.createdAt||"",desc:transferDesc(t,id),amt:t.to===id?Number(t.amount):-Number(t.amount),tid:t.id,ex:t.example});
   for(const e of state.entries){
     if(e.date<start||e.date>end)continue;
-    if(e.type==="expense"&&e.categoryId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc,amt:-Number(e.amount),ex:e.example});
-    else if(e.type==="income"&&e.accountId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc+" (income)",amt:Number(e.amount),ex:e.example});
+    if(e.type==="expense"&&e.categoryId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc,amt:-Number(e.amount),eid:e.id,etype:"expense",ex:e.example});
+    else if(e.type==="income"&&e.accountId===id)recs.push({date:e.date,at:e.createdAt||"",desc:e.desc+" (income)",amt:Number(e.amount),eid:e.id,etype:"income",ex:e.example});
   }
   recs.sort((a,b)=>(a.date+a.at).localeCompare(b.date+b.at));
   let run=opening;
-  const rows=recs.map(r=>{run=round2(run+r.amt);return `<tr><td class="date">${shortDate(r.date)}</td><td class="desc">${esc(r.desc)}${r.ex?'<span class="pill ex">Example</span>':""}</td>
-    <td class="amt${r.amt>=0?" pos":""}">${r.amt>=0?"+":"−"}${fmt(Math.abs(r.amt))}</td><td class="bal${run<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(run)}</td>
-    <td class="acts">${r.tid?`<div class="acts-in"><button class="del" data-deltr="${esc(r.tid)}" aria-label="Remove this money move">${ICON.trash}</button></div>`:""}</td></tr>`}).join("");
-  const lim=Number(state.budgets[id])||0,target=Number(c.target)||0;
-  const saved=balance(id,nowEnd()),pct=target?Math.max(0,saved)/target:0;
-  return header(`<a class="link" href="#accounts">Accounts</a>`,esc(c.name))+`
-  <section class="panel"><div class="totals">
-    <div>Balance, end of ${name}<b class="${closing<-0.004?"neg-text":""}">${fmt(closing)}</b></div>
-    <div>Start of ${name}<b>${fmt(opening)}</b></div><div>Added<b>+${fmt(f.in)}</b></div><div>Taken out<b>−${fmt(f.out)}</b></div>
-  </div>
-  <div class="form-actions start"><button class="btn" data-act="move-open" data-to="${sid}">Add money</button><button class="btn ghost" data-act="move-open" data-from="${sid}">Move money out</button></div></section>
-  ${state.moveOpen?moveFormHTML(state.moveOpen):""}
-  ${target?`<section class="panel"><div class="panel-head"><h2>Savings goal</h2><span class="hint">Target ${fmt(target)}${c.targetDate?" by "+longDate(c.targetDate):""}</span></div>
-    <div class="goal-fig"><span><span class="big">${Math.round(pct*100)}%</span> saved</span><span><b>${fmt(saved)}</b> saved · <b>${fmt(Math.max(0,target-saved))}</b> to go</span></div>
-    <div class="track"><div class="fill${saved>=target?" ok":""}" style="width:${saved>0?Math.max(2,Math.min(pct,1)*100):0}%"></div></div></section>`:""}
-  <section class="panel"><div class="panel-head"><h2>Statement for ${monthLabel(m)}</h2><span class="hint">${plural(recs.length,"record")}${lim?" · monthly budget "+fmt(lim):""}</span></div>
-    ${recs.length||opening?`<div class="table-wrap"><table class="stmt"><thead><tr><th>Date</th><th>Description</th><th class="amt">Amount</th><th class="bal">Balance</th><th><span hidden>Actions</span></th></tr></thead><tbody>
-      <tr class="open-row"><td class="date">${shortDate(start)}</td><td class="desc">Balance at the start of ${name}</td><td class="amt"></td><td class="bal${opening<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(opening)}</td><td class="acts"></td></tr>
-      ${rows}</tbody></table></div>`
-      :emptyState("list","Nothing in or out this month",`Add money to ${esc(c.name)} from To assign, or pay an expense from it, and it will be listed here with a running balance.`,null,true)}
-  </section>
-  <section class="panel"><h2>Account settings</h2>
-    <form class="acct-settings" data-kind="acct-settings" data-id="${sid}" novalidate>
-      <div class="field"><label for="as-name">Name</label><input id="as-name" name="name" maxlength="40" value="${esc(c.name)}" autocomplete="off"></div>
-      <div class="field"><label for="as-budget">Monthly budget <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-budget" name="budget" type="number" inputmode="decimal" min="0" step="1" value="${lim||""}" placeholder="No budget"></div></div>
+  const rowLabel=r=>`${r.desc}, ${r.amt>=0?"+":"−"}${fmt(Math.abs(r.amt))}, ${shortDate(r.date)}`;
+  const rows=recs.map(r=>{run=round2(run+r.amt);const below=run<-0.004;return `<tr><td class="date">${shortDate(r.date)}</td><td class="desc">${esc(r.desc)}${r.ex?'<span class="pill ex">Example</span>':""}</td>
+    <td class="amt${r.amt>=0?" pos":""}">${r.amt>=0?"+":"−"}${fmt(Math.abs(r.amt))}</td><td class="bal${below?" neg":""}"><span class="m-only">Balance </span>${fmt(run)}${below?'<span class="neg-tag">Below zero</span>':""}</td>
+    <td class="acts"><div class="acts-in">${r.tid?`<button class="icon-act" data-edittr="${esc(r.tid)}" aria-label="Edit money move: ${esc(rowLabel(r))}">${ICON.edit}</button><button class="del" data-deltr="${esc(r.tid)}" aria-label="Remove money move: ${esc(rowLabel(r))}">${ICON.trash}</button>`
+      :`<button class="icon-act" data-editentry="${esc(r.eid)}" aria-label="Edit ${r.etype}: ${esc(rowLabel(r))}">${ICON.edit}</button>`}</div></td></tr>`}).join("");
+  const budgetBlock=lim?`<div class="hero-budget${classic?" classic-budget":""}"><div class="line"><span><b>${Math.round(st.pct*100)}%</b> of the ${fmt(lim)} monthly budget spent · ${fmt(spent)}</span><span class="pill ${st.cls}">${st.cls==="over"?"● ":st.cls==="warn"?"▲ ":""}${st.label}</span></div>
+      <div class="track" role="progressbar" aria-label="${name} monthly budget spent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(st.pct,1)*100)}"><div class="fill ${st.cls==="ok"?"ok":st.cls}" style="width:${Math.max(spent?2:0,Math.min(st.pct,1)*100)}%"></div></div></div>`
+    :`<p class="hero-sub${classic?" classic-budget":""}">No monthly budget for ${name}. <button class="link" type="button" data-act="open-settings">Set one</button></p>`;
+  const shortBlock=neg?`<div class="hero-short" role="note"><span><b>Overspent.</b> ${classic?`${name} is ${fmt(-closing)} short${isCurrent?"":" at the end of "+mname}. `:""}Add money from To assign or another account to cover it.</span><button class="btn" type="button" data-act="move-open" data-to="${sid}" data-amount="${-closing}">Add ${fmt(-closing)}</button></div>`:"";
+  const actions=`<div class="form-actions start"><button class="btn" data-act="move-open" data-to="${sid}">Add money</button><button class="btn ghost" data-act="move-open" data-from="${sid}">Move money out</button></div>`;
+  const top=classic?`<section class="panel" aria-labelledby="acct-sum"><h2 id="acct-sum" class="sr-only">Summary for ${monthLabel(m)}</h2><div class="totals">
+      <div>Balance, end of ${mname}<b class="${neg?"neg-text":""}">${fmt(closing)}</b></div>
+      <div>Start of ${mname}<b>${fmt(opening)}</b></div><div>Added<b>+${fmt(f.in)}</b></div><div>Taken out<b>−${fmt(f.out)}</b></div>
+    </div>${shortBlock}${budgetBlock}${actions}</section>`
+    :`<section class="panel acct-hero${neg?" neg":""}" aria-labelledby="acct-sum"><h2 id="acct-sum" class="sr-only">Summary for ${monthLabel(m)}</h2>
+      <p class="hero-line"><span class="hero-amt">${fmt(Math.abs(closing))}</span> <span class="hero-words">${neg?"short in":"left in"} ${name}${isCurrent?"":" at the end of "+mname}</span></p>
+      ${shortBlock}${budgetBlock}
+      <p class="hero-sub">Started ${mname} at <span class="nw">${fmt(opening)}</span> · <span class="pos nw">+${fmt(f.in)}</span> in · <span class="nw">−${fmt(f.out)}</span> out</p>
+      ${actions}</section>`;
+  const savedAt=balance(id,end),pct=target?Math.max(0,savedAt)/target:0;
+  const goal=target?`<section class="panel"><div class="panel-head"><h2>Savings goal</h2><span class="hint">Target ${fmt(target)}${c.targetDate?" by "+longDate(c.targetDate):""}</span></div>
+    <div class="goal-fig"><span><span class="big">${Math.round(pct*100)}%</span> saved${isCurrent?"":" by the end of "+mname}</span><span><b>${fmt(Math.max(0,savedAt))}</b> saved · <b>${fmt(Math.max(0,target-savedAt))}</b> to go</span></div>
+    <div class="track" role="progressbar" aria-label="${name} savings goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(pct,1)*100)}"><div class="fill${savedAt>=target?" ok":""}" style="width:${savedAt>0?Math.max(2,Math.min(pct,1)*100):0}%"></div></div></section>`:"";
+  const form=`<form class="acct-settings" data-kind="acct-settings" data-id="${sid}" novalidate>
+      <div class="field"><label for="as-name">Name</label><input id="as-name" name="name" maxlength="40" value="${name}" autocomplete="off"></div>
+      <div class="field"><label for="as-budget">Monthly budget <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-budget" name="budget" type="number" inputmode="decimal" min="0" step="0.01" value="${lim||""}" placeholder="No budget"></div></div>
       <div class="field"><label for="as-target">Savings target <span class="opt">(optional)</span></label><div class="money-in"><span>${esc(symbol())}</span><input id="as-target" name="target" type="number" inputmode="decimal" min="0" step="0.01" value="${target||""}" placeholder="No target"></div></div>
       <div class="field"><label for="as-date">Target date <span class="opt">(optional)</span></label><input id="as-date" name="targetDate" type="date" value="${c.targetDate||""}"></div>
-      <div class="form-actions start wide"><button class="btn" type="submit">Save changes</button>${c.hidden?`<button class="btn ghost" type="button" data-catshow="${sid}">Show account</button>`:catsOf("expense").length>1?`<button class="btn ghost" type="button" data-cathide="${sid}">Hide account</button>`:""}</div>
-      <p class="form-msg wide" aria-live="polite"></p>
-      <p class="hint wide">A savings target makes this account appear on the Savings goals page. To merge or delete the account, use the <a class="link" href="#categories">Categories page</a>.</p>
-    </form></section>`;
+      <div class="form-actions start wide"><button class="btn" type="submit">Save changes</button>${classic?(c.hidden?`<button class="btn ghost" type="button" data-catshow="${sid}">Show account</button>`:catsOf("expense").length>1?`<button class="btn ghost" type="button" data-cathide="${sid}">Hide account</button>`:""):`<button class="btn ghost" type="button" data-act="toggle-settings">Cancel</button>`}</div>
+      <p class="form-msg wide" id="as-msg" aria-live="polite"></p>
+      <p class="hint wide">A savings target makes this account appear on the Savings goals page. To merge or delete it, go to <a class="link" href="#categories">Manage accounts</a>.</p>
+    </form>`;
+  const open=classic||state.settingsOpen;
+  const settings=`<section class="panel"><div class="panel-head"><h2>Account settings</h2>${classic?"":`<button class="btn ghost" type="button" data-act="toggle-settings" aria-expanded="${open?"true":"false"}" aria-controls="acct-settings-body">${open?"Close settings":"Edit settings"}</button>`}</div>
+    ${classic?form:`<div id="acct-settings-body">${open?form:`<p class="settings-sum">${lim?"Monthly budget "+fmt(lim):"No monthly budget"} · ${target?"savings target "+fmt(target)+(c.targetDate?" by "+longDate(c.targetDate):""):"no savings target"}</p>`}
+      <div class="quiet-actions">${c.hidden?`<button class="link" type="button" data-catshow="${sid}">Show this account</button>`:catsOf("expense").length>1?`<button class="link" type="button" data-cathide="${sid}">Hide this account</button>`:""}</div></div>`}</section>`;
+  const hiddenBanner=c.hidden?`<div class="banner"><p><b>${name} is hidden.</b> It's left out of forms and lists, but its history and money stay.</p><div class="banner-actions"><button class="btn ghost" data-catshow="${sid}">Show account</button></div></div>`:"";
+  return `<div class="head"><div>${back}<h1 tabindex="-1">${name}${c.hidden?' <span class="pill ex">Hidden</span>':""}${target?' <span class="pill rep">Goal</span>':""}</h1></div>${monthSwitcher()}</div>
+  ${layoutNotice()}${hiddenBanner}${top}
+  ${state.moveOpen?moveFormHTML(state.moveOpen):""}
+  ${goal}
+  <section class="panel"><div class="panel-head"><h2 id="stmt-title" tabindex="-1">Statement for ${monthLabel(m)}</h2><span class="hint">${plural(recs.length,"record")}</span></div>
+    ${recs.length||opening?`<div class="table-wrap"><table class="stmt" aria-labelledby="stmt-title"><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="amt">Amount</th><th scope="col" class="bal">Balance</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>
+      <tr class="open-row"><td class="date">${shortDate(start)}</td><td class="desc">Balance at the start of ${mname}</td><td class="amt"></td><td class="bal${opening<-0.004?" neg":""}"><span class="m-only">Balance </span>${fmt(opening)}</td><td class="acts"></td></tr>
+      ${rows}</tbody></table></div>`
+      :emptyState("list","Nothing in or out this month",`Add money to ${name} from To assign, or pay an expense from it, and it will be listed here with a running balance.`,null,true)}
+  </section>
+  ${settings}`;
 }
+
+/* ---------- settings ---------- */
+function layoutSketch(kind){
+  // A small authored diagram of each account-page layout, drawn with the theme's tokens.
+  const big=kind==="new";
+  return `<svg viewBox="0 0 200 88" aria-hidden="true" focusable="false"><rect x="8" y="8" width="184" height="72" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+  ${big?`<rect x="18" y="18" width="72" height="14" rx="3" fill="var(--fg)"/><rect x="96" y="22" width="56" height="7" rx="3" fill="var(--muted)"/>
+  <rect x="18" y="40" width="164" height="6" rx="3" fill="var(--soft)"/><rect x="18" y="40" width="98" height="6" rx="3" fill="var(--accent)"/>
+  <rect x="18" y="54" width="110" height="5" rx="2.5" fill="var(--line)"/><rect x="18" y="66" width="40" height="8" rx="3" fill="var(--accent)"/>`
+  :`<rect x="18" y="18" width="34" height="5" rx="2.5" fill="var(--muted)"/><rect x="18" y="27" width="34" height="9" rx="3" fill="var(--fg)"/>
+  <rect x="60" y="18" width="34" height="5" rx="2.5" fill="var(--muted)"/><rect x="60" y="27" width="34" height="9" rx="3" fill="var(--fg)"/>
+  <rect x="102" y="18" width="34" height="5" rx="2.5" fill="var(--muted)"/><rect x="102" y="27" width="34" height="9" rx="3" fill="var(--fg)"/>
+  <rect x="144" y="18" width="34" height="5" rx="2.5" fill="var(--muted)"/><rect x="144" y="27" width="34" height="9" rx="3" fill="var(--fg)"/>
+  <rect x="18" y="46" width="164" height="5" rx="2.5" fill="var(--line)"/><rect x="18" y="56" width="164" height="5" rx="2.5" fill="var(--line)"/><rect x="18" y="66" width="40" height="8" rx="3" fill="var(--accent)"/>`}</svg>`;
+}
+function viewSettings(){
+  const lay=state.meta.accountLayout==="classic"?"classic":"new";
+  const opt=(v,title,desc)=>`<label class="style-opt"><input type="radio" name="acctLayout" value="${v}"${lay===v?" checked":""}>${layoutSketch(v)}
+    <span class="opt-name"><i aria-hidden="true"></i>${title}</span><span class="opt-desc">${desc}</span></label>`;
+  return `<div class="head"><div><div class="eyebrow">Your app</div><h1 tabindex="-1">Settings</h1></div></div>
+  <section class="panel" aria-labelledby="styles-title"><div class="panel-head"><h2 id="styles-title">Styles</h2><span class="hint">Only changes how the app looks on this device</span></div>
+    <fieldset class="style-opts"><legend class="label-like">Account page layout</legend>
+      ${opt("new","New","Leads with what's left to spend and the monthly budget, with the month's details in one line. Settings stay tucked away until you need them.")}
+      ${opt("classic","Classic","The original layout: balance, start of month, money added and money taken out side by side, with settings always open.")}
+    </fieldset></section>
+  <section class="settings-grid">
+    <div class="panel"><h2>Currency</h2>
+      <div class="setting-row"><label class="label-like" for="currency-setting">Show amounts in</label>
+        <select id="currency-setting">${CURRENCIES.map(([v,l])=>`<option value="${v}"${state.currency===v?" selected":""}>${l}</option>`).join("")}</select></div>
+      <p class="hint" style="margin:0">Changing the currency changes the symbol only. Amounts aren't converted.</p></div>
+    <div class="panel"><h2>Help and your data</h2>
+      <p class="body-text">New here, or want a refresher? The walkthrough takes about a minute.</p>
+      <div class="form-actions start"><button class="btn ghost" type="button" data-act="tour-start">Show the walkthrough again</button></div>
+      <p class="settings-links data-foot"><a class="link" href="#backup">Backup &amp; restore</a><a class="link" href="#categories">Manage accounts and income sources</a></p></div>
+  </section>`;
+}
+
+/* ---------- walkthrough (first run, replayable from Settings) ---------- */
+const TOUR=[
+  {icon:"spark",title:"Welcome to Monthly Ledger",body:"A calm place to plan your money. Everything you enter stays on this device: there's no account to create, and it works offline. This walkthrough takes about a minute."},
+  {icon:"inbox",title:"Income goes to To assign",body:"When you record income, it waits in To assign until you decide what it's for. You'll see it at the top of the Accounts page."},
+  {icon:"wallet",title:"Give every amount a job",body:"Accounts work like envelopes for things like Rent, Groceries or a holiday. Fund accounts tops each one up to its monthly budget, and Move money shifts money between them."},
+  {icon:"list",title:"Spend from an account",body:"Each expense is paid from an account, so you always know what's left. Open an account to see every amount in and out, with a running balance."},
+  {icon:"upload",title:"Keep a backup",body:"Your ledger lives only on this device. Download a backup now and then from Backup & restore, so you can get it back or move it to a new device."},
+  {icon:"gauge",title:"Make it yours",body:"Account pages use a new layout that leads with what's left to spend. Prefer the classic one? You can switch any time in Settings, under Styles."}
+];
+let tourStep=0,tourReturn=null;
+function openTour(){
+  tourStep=0;tourReturn=document.activeElement;
+  const app=document.querySelector(".app");if(app)app.inert=true;
+  document.getElementById("tour").hidden=false;renderTour(true);
+}
+function renderTour(focusFirst){
+  const s=TOUR[tourStep],last=tourStep===TOUR.length-1,el=document.getElementById("tour");
+  el.innerHTML=`<div class="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourBody">
+    <div class="tour-ico" aria-hidden="true">${ICON[s.icon]}</div>
+    <h2 id="tourTitle" tabindex="-1">${s.title}</h2><p id="tourBody">${s.body}</p>
+    <div class="tour-foot"><div class="tour-progress">${TOUR.map((_,i)=>`<i class="${i<=tourStep?"on":""}"></i>`).join("")}<span>${tourStep+1} of ${TOUR.length}</span></div>
+      ${last?`<button class="btn ghost" type="button" data-tour="settings">Open Settings</button><button class="btn" type="button" data-tour="income">Add my first income</button>`
+        :`<button class="link" type="button" data-tour="skip">Skip</button>${tourStep?`<button class="btn ghost" type="button" data-tour="back">Back</button>`:""}<button class="btn" type="button" data-tour="next">${tourStep?"Next":"Show me"}</button>`}
+    </div>${last?`<button class="link" type="button" data-tour="done" style="align-self:flex-start">Close the walkthrough</button>`:""}</div>`;
+  document.getElementById("tourTitle").focus();
+  announce(`Step ${tourStep+1} of ${TOUR.length}. ${s.title}`);
+}
+function closeTour(go){
+  document.getElementById("tour").hidden=true;document.getElementById("tour").innerHTML="";
+  const app=document.querySelector(".app");if(app)app.inert=false;
+  state.meta.tour="done";saveLocal();
+  if(go){location.hash=go;return}
+  if(tourReturn&&document.contains(tourReturn)&&tourReturn!==document.body)tourReturn.focus();else document.querySelector("#view h1")?.focus({preventScroll:true});
+}
+document.getElementById("tour").addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-tour]");if(!b)return;
+  const a=b.dataset.tour;
+  if(a==="next"){tourStep=Math.min(TOUR.length-1,tourStep+1);renderTour()}
+  else if(a==="back"){tourStep=Math.max(0,tourStep-1);renderTour()}
+  else if(a==="skip"||a==="done")closeTour();
+  else if(a==="settings")closeTour("settings");
+  else if(a==="income")closeTour("income");
+});
+document.getElementById("tour").addEventListener("keydown",ev=>{
+  if(ev.key==="Escape"){ev.preventDefault();closeTour();return}
+  if(ev.key!=="Tab")return;
+  const f=[...document.querySelectorAll("#tour button")];if(!f.length)return;
+  const i=f.indexOf(document.activeElement);
+  if(ev.shiftKey&&(i<=0)){ev.preventDefault();f[f.length-1].focus()}
+  else if(!ev.shiftKey&&i===f.length-1){ev.preventDefault();f[0].focus()}
+  else if(i===-1){ev.preventDefault();f[0].focus()}
+});
 
 function viewCategories(){
   const panel=type=>{
@@ -1166,7 +1423,7 @@ function viewCategories(){
       </form>
       <div class="cat-list">${list.map(c=>catRow(c,type)).join("")}</div></div>`;
   };
-  return `<div class="head"><div><div class="eyebrow">Organise</div><h1>Categories</h1></div></div>
+  return `<div class="head"><div><div class="eyebrow">Organise</div><h1 tabindex="-1">Accounts &amp; sources</h1></div></div>
   <p class="cat-intro"><b>Accounts</b> hold your money: you move money into them from To assign, and expenses are paid out of them. <b>Income sources</b> label where income comes from. Rename, hide or merge them at any time; changes apply everywhere, including past entries.</p>
   <section class="grid2">${panel("expense")}${panel("income")}</section>`;
 }
@@ -1274,29 +1531,51 @@ function viewGoals(){
 function render(fresh){
   const v=document.getElementById("view");
   v.classList.remove("enter"); // the fade-in plays only when switching sections (route adds it back after this)
-  const focusId=document.activeElement&&document.activeElement.id;
+  // Remember what had focus so keyboard users stay in place after the page redraws.
+  const ae=document.activeElement;let focusSel=null;const hadFocus=ae&&ae!==document.body&&v.contains(ae);
+  if(hadFocus){
+    if(ae.id)focusSel="#"+CSS.escape(ae.id);
+    else{const attrs=[...ae.attributes].filter(a=>a.name.startsWith("data-"));if(attrs.length)focusSel=ae.tagName.toLowerCase()+attrs.map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("")}
+  }
   const keep={};
   if(!fresh)v.querySelectorAll("form.entry input:not([type=checkbox]),form.entry select,form.contrib input,form.cat-add input,form.cat-inline input,form.goal-edit input,form.c-edit input,form.rule-edit input,form.rule-edit select,form.move input,form.move select,form.acct-settings input").forEach(el=>{if(el.id)keep[el.id]=el.value});
-  v.innerHTML=state.view==="income"?viewEntries("income"):state.view==="expenses"?viewEntries("expense"):state.view==="accounts"?viewAccounts():state.view==="account"?viewAccount(state.accountId):state.view==="goals"?viewGoals():state.view==="backup"?viewBackup():state.view==="categories"?viewCategories():viewDashboard();
+  v.innerHTML=state.view==="income"?viewEntries("income"):state.view==="expenses"?viewEntries("expense"):state.view==="accounts"?viewAccounts():state.view==="account"?viewAccount(state.accountId):state.view==="goals"?viewGoals():state.view==="backup"?viewBackup():state.view==="categories"?viewCategories():state.view==="settings"?viewSettings():viewDashboard();
   Object.entries(keep).forEach(([id,val])=>{const el=document.getElementById(id);if(el&&el.name!=="date"||el&&val)el.value=val});
   v.querySelectorAll("form.entry select[name=category]").forEach(sel=>{const row=document.getElementById(sel.form.dataset.type+"-newcat-row");if(row)row.hidden=sel.value!=="__new"});
-  if(focusId){const el=document.getElementById(focusId);if(el&&el.tagName!=="BUTTON")el.focus()}
+  const want=state.focusAfter;state.focusAfter=null;
+  const target=(want&&v.querySelector(want))||(focusSel&&v.querySelector(focusSel))||(hadFocus?v.querySelector("h1"):null);
+  if(target)target.focus({preventScroll:true});
   const navView=state.view==="account"?"accounts":state.view;
   document.querySelectorAll(".nav a,.rail-link").forEach(a=>{if(a.dataset.view===navView)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  document.getElementById("currency").value=state.currency;
 }
 function route(){let h=location.hash.replace("#","");if(h==="budget")h="accounts"; // old links to the Budget page
   if(h.startsWith("account-")){state.view="account";state.accountId=h.slice(8)}
-  else state.view=["dashboard","income","expenses","accounts","goals","backup","categories"].includes(h)?h:"dashboard";
-  state.fundOpen=false;state.moveOpen=null;
-  state.editing=state.editGoal=state.editContrib=state.editRule=state.confirmRule=state.restore=state.catEdit=null;render(true);window.scrollTo(0,0);const w=document.getElementById("view");w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(route._t);route._t=setTimeout(()=>w.classList.remove("enter"),600)}
+  else state.view=["dashboard","income","expenses","accounts","goals","backup","categories","settings"].includes(h)?h:"dashboard";
+  state.fundOpen=false;state.moveOpen=null;state.settingsOpen=false;
+  state.editing=state.editGoal=state.editContrib=state.editRule=state.confirmRule=state.restore=state.catEdit=null;
+  // Arriving from "edit" on an account statement opens that entry for editing.
+  if(state.pendingEdit){const e=state.entries.find(x=>x.id===state.pendingEdit);if(e&&state.view===(e.type==="income"?"income":"expenses"))state.editing=e.id;state.pendingEdit=null}
+  render(true);window.scrollTo(0,0);
+  if(state.editing){const e=state.entries.find(x=>x.id===state.editing);if(e)document.getElementById((e.type==="income"?"income":"expense")+"-desc")?.focus({preventScroll:true})}const w=document.getElementById("view");w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(route._t);route._t=setTimeout(()=>w.classList.remove("enter"),600)}
 window.addEventListener("hashchange",route);
 
 const view=document.getElementById("view");
 view.addEventListener("click",async ev=>{
   const b=ev.target.closest("button,[data-go]");if(!b)return;
-  if(b.dataset.act==="prev"){state.month=shiftMonth(state.month,-1);render()}
-  else if(b.dataset.act==="next"){state.month=shiftMonth(state.month,1);render()}
+  if(b.dataset.act==="prev"){state.month=shiftMonth(state.month,-1);render();announce("Showing "+monthLabel(state.month))}
+  else if(b.dataset.act==="next"){state.month=shiftMonth(state.month,1);render();announce("Showing "+monthLabel(state.month))}
+  else if(b.dataset.act==="this-month"){state.month=monthKey(new Date());state.focusAfter='[data-act="next"]';render();announce("Showing "+monthLabel(state.month))}
+  else if(b.dataset.act==="dismiss-layout"){delete state.meta.layoutNotice;saveLocal();render()}
+  else if(b.dataset.act==="tour-start"){openTour()}
+  else if(b.dataset.act==="toggle-settings"){state.settingsOpen=!state.settingsOpen;state.focusAfter=state.settingsOpen?"#as-name":'[data-act="toggle-settings"]';render(true)}
+  else if(b.dataset.act==="open-settings"){if(state.meta.accountLayout!=="classic")state.settingsOpen=true;state.focusAfter="#as-budget";render(true)}
+  else if(b.dataset.act==="move-all"){const a=document.getElementById("mv-amount");if(a){a.value=b.dataset.amount;updateMoveHelp();a.focus()}}
+  else if(b.dataset.editentry){const e=state.entries.find(x=>x.id===b.dataset.editentry);if(!e)return;state.pendingEdit=e.id;state.month=e.date.slice(0,7);location.hash=e.type==="income"?"income":"expenses"}
+  else if(b.dataset.edittr){
+    const t=state.transfers.find(x=>x.id===b.dataset.edittr);if(!t)return;
+    state.moveOpen={mode:"edit",edit:t.id,from:t.from??"",to:t.to??"",amount:t.amount,date:t.date,note:t.note||""};state.moveOpener=`[data-edittr="${CSS.escape(t.id)}"]`;
+    state.fundOpen=false;state.focusAfter="#mv-amount";render(true);document.getElementById("move-panel")?.scrollIntoView({block:"nearest"});
+  }
   else if(b.dataset.go){location.hash=b.dataset.go}
   // editing income and expenses
   else if(b.dataset.edit){
@@ -1341,8 +1620,8 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.act==="cat-cancel"){state.catEdit=null;render()}
   else if(b.dataset.cathide||b.dataset.catshow){
     const c=catById(b.dataset.cathide||b.dataset.catshow);if(!c)return;
-    if(b.dataset.cathide&&catsOf(c.type).length<=1){toast("Keep at least one category visible");return}
-    c.hidden=!!b.dataset.cathide;saveLocal();render();toast(c.hidden?c.name+" is hidden. Its history stays.":c.name+" is visible again");
+    if(b.dataset.cathide&&catsOf(c.type).length<=1){toast(c.type==="income"?"Keep at least one income source visible":"Keep at least one account visible");return}
+    c.hidden=!!b.dataset.cathide;state.focusAfter=c.hidden?`[data-catshow="${CSS.escape(c.id)}"]`:`[data-cathide="${CSS.escape(c.id)}"]`;saveLocal();render();toast(c.hidden?c.name+" is hidden. Its history stays.":c.name+" is visible again");
   }
   else if(b.dataset.catdel){
     const c=catById(b.dataset.catdel),u=c&&catUsage(c.id);if(!c)return;
@@ -1358,15 +1637,22 @@ view.addEventListener("click",async ev=>{
     state.fundOpen=false;saveLocal();render();toast("Funded "+plural(todo.length,"account")+" with "+fmt(round2(todo.reduce((a,x)=>a+x.need,0))));
   }
   else if(b.dataset.act==="move-open"){
-    const pre={};if(b.dataset.from!==undefined)pre.from=b.dataset.from;if(b.dataset.to!==undefined)pre.to=b.dataset.to;
-    state.moveOpen=pre;state.fundOpen=false;render(true);
+    const pre={};if(b.dataset.from!==undefined)pre.from=b.dataset.from;if(b.dataset.to!==undefined)pre.to=b.dataset.to;if(b.dataset.amount)pre.amount=round2(Number(b.dataset.amount));
+    if(state.view==="account")pre.mode=pre.to?"add":pre.from?"out":"general";
+    if(pre.mode==="add"&&pre.from===undefined)pre.from="";
+    if(pre.mode==="out"&&pre.to===undefined)pre.to="";
+    state.moveOpen=pre;state.moveOpener=pre.mode==="out"?`[data-act="move-open"][data-from]`:`[data-act="move-open"]`;
+    state.fundOpen=false;state.focusAfter="#mv-amount";render(true);
     const panel=document.getElementById("move-panel");if(panel)panel.scrollIntoView({block:"nearest"});
-    document.getElementById("mv-amount")?.focus({preventScroll:true});
   }
-  else if(b.dataset.act==="move-cancel"){state.moveOpen=null;render(true)}
+  else if(b.dataset.act==="move-cancel"){state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
   else if(b.dataset.deltr){
-    if(state.editContrib===b.dataset.deltr)state.editContrib=null;
-    state.transfers=state.transfers.filter(t=>t.id!==b.dataset.deltr);saveLocal();render();toast("Money move removed");
+    const t=state.transfers.find(x=>x.id===b.dataset.deltr);if(!t)return;
+    const idx=state.transfers.indexOf(t);
+    if(state.editContrib===t.id)state.editContrib=null;
+    state.focusAfter=nextFocusAfterRemoval(b);
+    state.transfers=state.transfers.filter(x=>x!==t);saveLocal();render();
+    toast("Money move removed",{undo:()=>{if(!state.transfers.some(x=>x.id===t.id)){state.transfers.splice(Math.min(idx,state.transfers.length),0,t);saveLocal();render();toast("Money move restored")}}});
   }
   else if(b.dataset.act==="dismiss-upgrade"){delete state.meta.upgradeNotice;saveLocal();render()}
   else if(b.dataset.act==="dl-pre15"){
@@ -1396,8 +1682,11 @@ view.addEventListener("click",async ev=>{
     else{saveLocal();render();toast(c.name+" is no longer a goal. The account stays on the Accounts page.")}
   }
   else if(b.dataset.del){
-    const id=b.dataset.del;if(state.editing===id)state.editing=null;
-    try{await store.remove(id);toast("Entry deleted")}catch(e){toast("Couldn't delete that entry. Try again.")}
+    const id=b.dataset.del,e=state.entries.find(x=>x.id===id);if(!e)return;
+    const idx=state.entries.indexOf(e);if(state.editing===id)state.editing=null;
+    state.focusAfter=nextFocusAfterRemoval(b);
+    state.entries=state.entries.filter(x=>x!==e);saveLocal();render();
+    toast("Entry deleted",{undo:()=>{if(!state.entries.some(x=>x.id===e.id)){state.entries.splice(Math.min(idx,state.entries.length),0,e);saveLocal();render();toast("Entry restored")}}});
   }
   else if(b.dataset.act==="clear-ex"){
     state.entries=state.entries.filter(e=>!e.example);state.transfers=state.transfers.filter(t=>!t.example);saveLocal();render();toast("Examples cleared");
@@ -1508,30 +1797,57 @@ function submitCatForm(f){
     state.catEdit=null;saveLocal();render();toast("Merged "+src.name+" into "+dst.name);
   }
 }
+// Shows a form error next to the field it's about, and moves focus there.
+function formFail(f,field,text){
+  const msg=f.querySelector(".form-msg");
+  f.querySelectorAll('[aria-invalid="true"]').forEach(x=>x.removeAttribute("aria-invalid"));
+  msg.textContent=text;msg.classList.remove("ok");msg.classList.add("err");
+  const el=field&&f.elements.namedItem(field);
+  if(el&&el.type!=="hidden"&&el.focus){el.setAttribute("aria-invalid","true");el.setAttribute("aria-errormessage",msg.id);el.focus()}
+}
 function submitMove(f){
-  const msg=f.querySelector(".form-msg"),fail=t=>{msg.textContent=t;msg.className="form-msg err"};
   const el=n=>f.elements.namedItem(n);
   const from=el("from").value||null,to=el("to").value||null,amount=round2(parseFloat(el("amount").value)),date=el("date").value,note=el("note").value.trim();
-  if(from===to)return fail("Choose two different places to move money between.");
-  if((from&&!catById(from))||(to&&!catById(to)))return fail("Pick accounts to move money between.");
-  if(!(amount>0))return fail("Enter an amount greater than zero.");
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return fail("Pick a date.");
+  if(from===to)return formFail(f,f.dataset.mode==="out"?"to":"from","Choose two different places to move money between.");
+  if(from&&!catById(from))return formFail(f,"from","Pick where the money comes from.");
+  if(to&&!catById(to))return formFail(f,"to","Pick where the money goes.");
+  if(!(amount>0))return formFail(f,"amount","Enter an amount greater than zero.");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return formFail(f,"date","Pick a date.");
+  const where=a=>a?catName(a):"To assign";
+  state.focusAfter=state.moveOpener||'[data-act="move-open"]';
+  if(f.dataset.edit){
+    const old=state.transfers.find(x=>x.id===f.dataset.edit);if(!old){state.moveOpen=null;render(true);return}
+    const upd={...old,from,to,amount,date,updatedAt:new Date().toISOString()};
+    if(note)upd.note=note;else delete upd.note;
+    if((old.from??null)!==from||(old.to??null)!==to)upd.kind="move";
+    state.transfers=state.transfers.map(x=>x.id===old.id?upd:x);state.moveOpen=null;saveLocal();render(true);
+    toast("Money move updated");return;
+  }
   const t={id:gid("t"),from,to,amount,date,kind:"move",createdAt:new Date().toISOString()};if(note)t.note=note;
   state.transfers.push(t);state.moveOpen=null;saveLocal();render(true);
-  toast("Moved "+fmt(amount)+" from "+(from?catName(from):"To assign")+" to "+(to?catName(to):"To assign"));
+  toast("Moved "+fmt(amount)+" from "+where(from)+" to "+where(to));
 }
 function submitAcctSettings(f){
   const c=catById(f.dataset.id);if(!c)return;
-  const msg=f.querySelector(".form-msg"),fail=t=>{msg.textContent=t;msg.className="form-msg err"};
   const el=n=>f.elements.namedItem(n);
-  const name=el("name").value.trim(),budget=Math.round(parseFloat(el("budget").value)||0),target=round2(parseFloat(el("target").value)||0),targetDate=el("targetDate").value;
-  const nameErr=checkCatName("expense",name,c.id);if(nameErr)return fail(nameErr);
-  if(budget<0||target<0)return fail("Amounts can't be negative.");
-  if(targetDate&&!target)return fail("Add a savings target to go with the target date, or clear the date.");
+  const name=el("name").value.trim(),budget=round2(parseFloat(el("budget").value)||0),target=round2(parseFloat(el("target").value)||0),targetDate=el("targetDate").value;
+  const nameErr=checkCatName("expense",name,c.id);if(nameErr)return formFail(f,"name",nameErr);
+  if(budget<0)return formFail(f,"budget","A monthly budget can't be negative.");
+  if(target<0)return formFail(f,"target","A savings target can't be negative.");
+  if(targetDate&&!target)return formFail(f,"targetDate","Add a savings target to go with the target date, or clear the date.");
   c.name=name;
   if(budget)state.budgets[c.id]=budget;else delete state.budgets[c.id];
   if(target){c.target=target;if(targetDate)c.targetDate=targetDate;else delete c.targetDate}else{delete c.target;delete c.targetDate}
+  state.settingsOpen=false;state.focusAfter=state.meta.accountLayout==="classic"?"#as-name":'[data-act="toggle-settings"]';
   saveLocal();render(true);toast("Saved "+name);
+}
+// After removing a row, focus the same kind of button on the next row, or the statement heading.
+function nextFocusAfterRemoval(btn){
+  const row=btn.closest("tr,.c-row,.row");const attr=btn.dataset.deltr?"data-deltr":btn.dataset.del?"data-del":null;
+  let n=row&&row.nextElementSibling;
+  while(n&&attr&&!n.querySelector(`[${attr}]`))n=n.nextElementSibling;
+  if(n&&attr){const nb=n.querySelector(`[${attr}]`);return `[${attr}="${CSS.escape(nb.getAttribute(attr))}"]`}
+  return state.view==="account"?"#stmt-title":"h1";
 }
 async function submitGoalForm(f){
   const kind=f.dataset.kind;
@@ -1574,22 +1890,28 @@ view.addEventListener("change",async ev=>{
     if(row){row.hidden=inp.value!=="__new";if(!row.hidden)row.querySelector("input").focus()}
     return;
   }
+  if(inp.name==="acctLayout"){state.meta.accountLayout=inp.value;saveLocal();state.focusAfter=`input[name="acctLayout"][value="${inp.value}"]`;render();toast(inp.value==="classic"?"Account pages now use the Classic layout":"Account pages now use the New layout");return}
+  if(inp.id==="currency-setting"){state.currency=inp.value;saveLocal();state.focusAfter="#currency-setting";render();toast("Currency set to "+inp.value);return}
+  if(inp.id==="mv-from"||inp.id==="mv-to"){updateMoveHelp();return}
   if(!inp.dataset.cat)return;
-  const v=Math.max(0,Math.round(parseFloat(inp.value)||0));
+  const v=Math.max(0,round2(parseFloat(inp.value)||0));
   if(v)state.budgets[inp.dataset.cat]=v;else delete state.budgets[inp.dataset.cat];
   clearTimeout(budgetTimer);
   budgetTimer=setTimeout(async()=>{try{await store.saveSettings();toast("Monthly budget saved")}catch(e){toast("Couldn't save the budget. Try again.")}},300);
   render();
+});
+view.addEventListener("input",ev=>{if(ev.target.id==="mv-amount")updateMoveHelp()});
+document.addEventListener("keydown",ev=>{
+  if(ev.key!=="Escape"||!document.getElementById("tour").hidden)return;
+  if(state.moveOpen){state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
+  else if(state.fundOpen){state.fundOpen=false;state.focusAfter='[data-act="fund-open"]';render()}
+  else if(state.settingsOpen){state.settingsOpen=false;state.focusAfter='[data-act="toggle-settings"]';render(true)}
 });
 view.addEventListener("keydown",ev=>{
   if(ev.key!=="Enter")return;
   if(ev.target.dataset&&ev.target.dataset.cat)ev.target.blur();
   // Enter in the quick "new category" box adds the category instead of submitting the entry form.
   if(ev.target.id&&ev.target.id.endsWith("-newcat-name")){ev.preventDefault();ev.target.closest(".newcat").querySelector("button").click()}
-});
-document.getElementById("currency").addEventListener("change",async ev=>{
-  state.currency=ev.target.value;render();
-  try{await store.saveSettings()}catch(e){toast("Couldn't save the currency.")}
 });
 
 route();

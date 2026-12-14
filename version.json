@@ -1,4 +1,4 @@
 {
-  "version": "1.5.0",
-  "notes": "Categories are now accounts: income lands in To assign, you fund your accounts, and balances roll over month to month."
+  "version": "1.6.0",
+  "notes": "A clearer account page (with a Classic option in Settings), Undo for removals, safer money moves and a short walkthrough for new devices."
 }

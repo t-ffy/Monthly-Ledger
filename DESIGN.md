@@ -20,8 +20,11 @@ colors:
   money-green-wash: "#e1f3e9"
   overspend-red: "#c23a30"
   overspend-red-wash: "#fbe7e4"
+  overspend-red-ink: "#a5291f"
   caution-amber: "#b06d00"
   caution-amber-wash: "#fcf0d8"
+  caution-amber-ink: "#7f4f00"
+  scrim: "rgba(13,17,32,.48)"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, Segoe UI, system-ui, sans-serif"
@@ -107,12 +110,12 @@ components:
     textColor: "{colors.paper}"
   pill-over:
     backgroundColor: "{colors.overspend-red-wash}"
-    textColor: "{colors.overspend-red}"
+    textColor: "{colors.overspend-red-ink}"
     rounded: "{rounded.pill}"
     padding: "2px 9px"
   pill-warn:
     backgroundColor: "{colors.caution-amber-wash}"
-    textColor: "{colors.caution-amber}"
+    textColor: "{colors.caution-amber-ink}"
     rounded: "{rounded.pill}"
     padding: "2px 9px"
   pill-ok:
@@ -120,6 +123,12 @@ components:
     textColor: "{colors.money-green}"
     rounded: "{rounded.pill}"
     padding: "2px 9px"
+  walkthrough:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "26px"
+    width: "480px"
   chip:
     backgroundColor: "{colors.track-mist}"
     textColor: "{colors.ink-soft}"
@@ -171,6 +180,8 @@ A cool, ink-on-paper palette with one indigo accent and three money-state colour
 - **Money Green** (#157a4e; dark theme #4cc68c) on **Money Green Wash** (#e1f3e9; dark theme #153326): income, positive net balance, "Reached" goals, money added.
 - **Caution Amber** (#b06d00; dark theme #f2b74c) on **Caution Amber Wash** (#fcf0d8; dark theme #382a12): an account at 80% or more of its monthly budget.
 - **Overspend Red** (#c23a30; dark theme #ff7f74) on **Overspend Red Wash** (#fbe7e4; dark theme #3b1d1d): over budget, negative balances, overspent accounts, form errors and destructive buttons.
+- **Overspend Red Ink** (#a5291f; dark theme #ff8f85) and **Caution Amber Ink** (#7f4f00; dark theme #f5c36a): small state text on its wash (pills, the overspent note, "Below zero"), so it reaches 4.5:1. Bars and large figures keep the brighter colours.
+- **Scrim** (rgba(13,17,32,.48); dark theme rgba(0,0,0,.6)): dims the page behind the walkthrough, the only modal.
 
 ### Named Rules
 **The One Accent Rule.** Indigo is the only decorative colour. If something is coloured and it isn't indigo, it must be telling the person about the state of their money.
@@ -197,7 +208,8 @@ A cool, ink-on-paper palette with one indigo accent and three money-state colour
 - **Rhythm:** sections stack 20px apart. Panels have 22px of padding and 16px gaps inside. Smaller groupings use 12px and 8px.
 - **Grids:** two-column layouts (Dashboard panels at 1.15fr to 1fr; entry pages with a 340px form beside the list) collapse to one column under 980px. Stat cards sit four across, two across under 1180px, and stack under 820px.
 - **Breakpoints:** 1180px (stats wrap), 980px (single column), 820px (sidebar becomes a top tab bar), 560px (bottom tab bar of five evenly spaced items, stacked table rows and one-column forms).
-- **Phones:** a side gutter of at least 16px, respecting safe areas. Tables turn into stacked rows instead of scrolling sideways, and touch targets are at least 44px tall for fields and 32px for icon buttons.
+- **Phones:** a side gutter of at least 16px, respecting safe areas. Tables turn into stacked rows instead of scrolling sideways, and touch targets are at least 44px: fields, icon buttons, month arrows and the back link.
+- **Page headers:** main sections pair a small Ledger Indigo label with the page title. Pages one level down (an account) replace the label with a "← Accounts" back link; never add a decorative label above a heading.
 
 ## Elevation & Depth
 Mostly flat, with tonal layering. Panels are separated by Hairline borders and a barely-there ambient shadow, not by depth. Only floating elements lift.
@@ -247,13 +259,31 @@ Banners are Indigo Wash with an Indigo Edge border and Ink Soft text, used for h
 The one place a figure goes big: an Indigo Edge panel with the To assign amount at clamp(30px, 4vw, 40px), a one-line explanation, and **Fund accounts** and **Move money** beside it. The amount turns Overspend Red when more has been assigned than received.
 
 ### Signature: account rows and statements
-Account rows put the name and this month's money in and out on the left, the balance right-aligned in the display face, then the monthly budget field and its progress bar. Statements are quiet tables: date, description, signed amount (Money Green for money in) and a running balance that turns Overspend Red below zero.
+Account rows put the name and this month's money in and out on the left, the balance right-aligned in the display face, then the monthly budget field and its progress bar. Statements are quiet tables: date, description, signed amount (Money Green for money in) and a running balance that turns Overspend Red below zero with the words "Below zero" under it. Every row has an edit button; money moves also have a remove button whose label names the record.
+
+### Signature: the account summary
+Two layouts, chosen per device in **Settings → Styles**:
+- **New (default):** the balance as a sentence, "$41.30 left in Groceries" (Display weight at clamp(32px, 4.4vw, 44px), the words in Ink Soft at 17px). When it's below zero it reads "$74.00 short in …" in Overspend Red, followed by a tinted Overspend Red Wash note with an "Add $74.00" button. The monthly budget bar and pill sit underneath, then one Small line ("Started December at … · +… in · −… out") and the Add money / Move money out buttons. Account settings stay collapsed behind "Edit settings", with "Hide this account" as a quiet link.
+- **Classic:** the original four totals side by side (balance, start of month, added, taken out), with the budget bar under them and settings always open.
+
+### Move money forms
+Each opener gets its own form: "Add money to Groceries" fixes the destination and asks where the money comes from; "Move money out of Groceries" does the reverse; the Accounts page's general form offers both. A Small helper under the source states what it holds, with a "Move all" link, and a Caution-style warning appears as soon as the amount would take it below zero. Errors mark the field (`aria-invalid`) and move focus to it.
+
+### Toasts
+Ink on Page Mist at the bottom of the screen for short confirmations. Removing a record shows an **Undo** button in the toast for 8 seconds. Every toast is also announced to screen readers.
+
+### Walkthrough
+Shown once on a new device and replayable from Settings: a Paper card (14px corners, 26px padding, up to 480px wide) over the Scrim, centred on computers and resting at the bottom of the screen on phones. Six short steps, each with an Indigo Wash icon tile, a Headline title and two or three sentences, progress dots with "2 of 6", and Skip, Back and Next. The last step points to Settings → Styles and ends on "Add my first income". It traps focus, closes with Esc, and makes the page behind inert.
+
+### Style options
+Two selectable cards on Paper Raised, each with a small schematic drawing of the layout, a radio-style marker and one sentence. The chosen card takes a Ledger Indigo border with the Indigo Wash halo.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.
-- **Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill.
+- **Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill; set small state text in the Ink variants (#a5291f, #7f4f00).
+- **Do** offer Undo for anything that removes a person's records, and keep keyboard focus where the person was working.
 - **Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.
 - **Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.
 - **Do** define any new colour as a token for both light and dark themes.

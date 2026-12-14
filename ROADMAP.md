@@ -4,6 +4,7 @@ Planned improvements, roughly in priority order.
 
 ## Released
 
+- **1.6.0**: a clearer account page (with a Classic option in Settings → Styles), Undo, editable money moves, add/move-out forms with overdraw warnings, a first-run walkthrough, and keyboard and screen-reader improvements, from the Impeccable critique of the account page.
 - **1.5.0**: categories become accounts (envelope budgeting). Income lands in To assign; Fund accounts and Move money put it into accounts; expenses come out of them; balances roll over; each account has a statement. Savings goals are accounts with a target.
 - **1.4.0**: your own categories. Add, rename, hide and merge income and expense categories; every category has a permanent id.
 - **1.3.0**: back up and restore (with a 30-day reminder), edit entries, goals and contributions, and repeating monthly entries.

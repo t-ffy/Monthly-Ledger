@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T09:01:56+00:00",
+  "generatedAt": "2026-12-14T09:35:04+00:00",
   "title": "Design System: Monthly Ledger",
   "extensions": {
     "colorMeta": {
@@ -328,6 +328,24 @@
           "#f5eceb"
         ]
       },
+      "overspend-red-ink": {
+        "role": "state",
+        "displayName": "Overspend Red Ink",
+        "canonical": "#a5291f",
+        "oklch": "oklch(47.8% 0.162 29.2)",
+        "cssVariable": "--bad-ink",
+        "dark": "#ff8f85",
+        "tonalRamp": [
+          "#190403",
+          "#41140f",
+          "#6e2820",
+          "#9f3d32",
+          "#d15546",
+          "#eb8475",
+          "#ffb3a7",
+          "#fee9e5"
+        ]
+      },
       "caution-amber": {
         "role": "state",
         "displayName": "Caution Amber",
@@ -363,6 +381,32 @@
           "#cfc8ba",
           "#f3eee4"
         ]
+      },
+      "caution-amber-ink": {
+        "role": "state",
+        "displayName": "Caution Amber Ink",
+        "canonical": "#7f4f00",
+        "oklch": "oklch(47.1% 0.102 69.9)",
+        "cssVariable": "--warn-ink",
+        "dark": "#f5c36a",
+        "tonalRamp": [
+          "#120902",
+          "#33210a",
+          "#583b17",
+          "#805826",
+          "#a97738",
+          "#c69c6c",
+          "#e4c39e",
+          "#feebd6"
+        ]
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "rgba(13,17,32,.48)",
+        "cssVariable": "--scrim",
+        "dark": "rgba(0,0,0,.6)",
+        "purpose": "Dims the page behind the walkthrough."
       }
     },
     "typographyMeta": {
@@ -514,9 +558,9 @@
       "name": "Money State Pills",
       "kind": "chip",
       "refersTo": "pill-over",
-      "description": "Small tags for money states; always paired with words.",
+      "description": "Small tags for money states; always paired with words. Text uses the Ink variants for 4.5:1.",
       "html": "<span class=\"ds-pill ds-ok\">$96.20 left</span> <span class=\"ds-pill ds-warn\">Near budget</span> <span class=\"ds-pill ds-over\">Overspent</span> <span class=\"ds-pill ds-rep\">Monthly</span>",
-      "css": ".ds-pill{font-family:'Instrument Sans',system-ui,sans-serif;display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:2px 9px;border-radius:99px;white-space:nowrap}.ds-ok{background:#e1f3e9;color:#157a4e}.ds-warn{background:#fcf0d8;color:#b06d00}.ds-over{background:#fbe7e4;color:#c23a30}.ds-rep{background:#e8ebfd;color:#3b4fd8}.ds-pill:hover,.ds-pill:focus-visible,.ds-pill:active{filter:none}"
+      "css": ".ds-pill{font-family:'Instrument Sans',system-ui,sans-serif;display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:2px 9px;border-radius:99px;white-space:nowrap}.ds-ok{background:#e1f3e9;color:#157a4e}.ds-warn{background:#fcf0d8;color:#7f4f00}.ds-over{background:#fbe7e4;color:#a5291f}.ds-rep{background:#e8ebfd;color:#3b4fd8}.ds-pill:hover,.ds-pill:focus-visible,.ds-pill:active{filter:none}"
     },
     {
       "name": "Stat Card",
@@ -570,7 +614,8 @@
     ],
     "dos": [
       "**Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.",
-      "**Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill.",
+      "**Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill; set small state text in the Ink variants (#a5291f, #7f4f00).",
+      "**Do** offer Undo for anything that removes a person's records, and keep keyboard focus where the person was working.",
       "**Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.",
       "**Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.",
       "**Do** define any new colour as a token for both light and dark themes.",

@@ -11,6 +11,9 @@ A personal finance app that runs entirely in the browser. Track monthly income a
 - **Repeating entries**: tick **Repeat every month** for salary, rent, subscriptions and bills. Each month they appear in a due list to add with one tap (or skip), and you can edit or stop a repeat at any time.
 - **Accounts and income sources**: add, rename, hide or merge them on the **Categories** page, or add one straight from the entry form. Changes apply to past entries too.
 - **Accounts (envelope budgeting)**: income lands in **To assign**, and you move it into accounts such as Groceries or Rent. Expenses are paid from an account, unspent money rolls over to the next month, and **Fund accounts** tops every account up to its monthly budget in one tap. **Move money** shifts money between accounts, for example to cover overspending. Each account has a statement with a running balance. Budget bars turn amber at 80% of an account's monthly budget and red when you go over.
+- **Account pages**: each account leads with what's left to spend and its monthly budget, followed by a statement with a running balance. Edit or remove any record from the statement; removals can be undone.
+- **Settings**: choose the **New** or **Classic** account page layout under **Styles** (saved per device), set your currency, and replay the walkthrough.
+- **First-run walkthrough**: a one-minute introduction on a new device, skippable and replayable.
 - **Savings goals**: a goal is an account with a target amount and an optional target date. Add money to it from To assign and track the percentage saved and the amount remaining.
 - **Backup and restore**: download all your data as one file, and restore it on the same or a new device. The dashboard reminds you if you haven't backed up in 30 days.
 - Installable on phones and desktops, and works offline after the first visit.
