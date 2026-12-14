@@ -4,6 +4,7 @@ Planned improvements, roughly in priority order.
 
 ## Released
 
+- **1.7.0**: from the third account-page critique: money can't go below zero from the move forms, expenses and income edit in place on the statement, a quieter budget bar, amounts with a decimal comma, safer removing and hiding, a statement filter, keyboard shortcuts and a short "How this account works".
 - **1.6.1**: every finding from the second account-page critique: one meaning of "left", plain-language warnings and confirmations, stronger Undo, statement edits that return to the account, skip link and phone tap targets, Classic tidy-ups.
 - **1.6.0**: a clearer account page (with a Classic option in Settings → Styles), Undo, editable money moves, add/move-out forms with overdraw warnings, a first-run walkthrough, and keyboard and screen-reader improvements, from the Impeccable critique of the account page.
 - **1.5.0**: categories become accounts (envelope budgeting). Income lands in To assign; Fund accounts and Move money put it into accounts; expenses come out of them; balances roll over; each account has a statement. Savings goals are accounts with a target.

@@ -1,4 +1,4 @@
 {
-  "version": "1.6.1",
-  "notes": "Clearer wording on the account page, a stronger Undo, statement edits that bring you back, and keyboard improvements."
+  "version": "1.7.0",
+  "notes": "Safer, calmer account page: no accidental negatives, inline editing, quieter budget bar, decimal commas, safer removing and hiding, statement filter and shortcuts."
 }
