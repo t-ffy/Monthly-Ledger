@@ -1,4 +1,4 @@
 {
-  "version": "1.7.0",
-  "notes": "Safer, calmer account page: no accidental negatives, inline editing, quieter budget bar, decimal commas, safer removing and hiding, statement filter and shortcuts."
+  "version": "1.8.0",
+  "notes": "You pick your own accounts, the Dashboard leads with To assign and what's left to spend, each account chooses how it's funded, and adding things is safer with Undo throughout."
 }

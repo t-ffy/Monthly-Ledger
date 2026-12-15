@@ -4,6 +4,7 @@ Planned improvements, roughly in priority order.
 
 ## Released
 
+- **1.8.0**: from the first whole-app critique: you pick your own accounts on a new device, a Getting started list, a Dashboard that leads with To assign and what's left to spend, a funding choice per account (add the budget, or top up to it), forms that clear after Add and never preselect the wrong account, Undo for adding, funding, merging, restoring and budget changes, repeating items that spot a duplicate, inline editing on Income and Expenses, a More tab on phones and clearer form fields.
 - **1.7.0**: from the third account-page critique: money can't go below zero from the move forms, expenses and income edit in place on the statement, a quieter budget bar, amounts with a decimal comma, safer removing and hiding, a statement filter, keyboard shortcuts and a short "How this account works".
 - **1.6.1**: every finding from the second account-page critique: one meaning of "left", plain-language warnings and confirmations, stronger Undo, statement edits that return to the account, skip link and phone tap targets, Classic tidy-ups.
 - **1.6.0**: a clearer account page (with a Classic option in Settings → Styles), Undo, editable money moves, add/move-out forms with overdraw warnings, a first-run walkthrough, and keyboard and screen-reader improvements, from the Impeccable critique of the account page.
@@ -16,8 +17,6 @@ Planned improvements, roughly in priority order.
 ### More insight from the same data
 - **Trends over time:** income against expenses for the last 6 to 12 months, and how each category changes month to month.
 - **Search and filters:** find entries by description; filter by category or amount.
-- **Your own categories:** add, rename or hide categories.
-- **Savings tied to spending:** optionally record a goal contribution as an expense in the Savings category, so the dashboard balance reflects money moved into savings.
 - **Spreadsheet export:** a CSV file for Excel or Google Sheets.
 
 ### Sharing devices

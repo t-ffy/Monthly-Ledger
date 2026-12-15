@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T09:58:40+00:00",
+  "generatedAt": "2026-12-15T10:45:40+00:00",
   "title": "Design System: Monthly Ledger",
   "extensions": {
     "colorMeta": {
@@ -133,19 +133,37 @@
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#6a7189",
-        "oklch": "oklch(55.1% 0.038 272.3)",
+        "canonical": "#646b83",
+        "oklch": "oklch(53.1% 0.039 272.3)",
         "cssVariable": "--muted",
         "dark": "#959cb5",
         "tonalRamp": [
           "#0a0b0f",
-          "#22252d",
+          "#22252e",
           "#3d414f",
           "#5b6074",
           "#7a819a",
           "#9ea4b9",
           "#c4c9d9",
-          "#ebeefa"
+          "#eaeefa"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#878ea3",
+        "oklch": "oklch(64.8% 0.032 270.9)",
+        "cssVariable": "--field-line",
+        "dark": "#646c8a",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22252c",
+          "#3e424d",
+          "#5b6171",
+          "#7b8296",
+          "#9fa5b6",
+          "#c4c9d6",
+          "#ebeef8"
         ]
       },
       "rail-navy": {
@@ -636,7 +654,8 @@
     "dos": [
       "**Do** use Ledger Indigo (#3b4fd8) for every primary action, active state, link and progress fill, and nothing decorative besides.",
       "**Do** reserve Money Green, Caution Amber and Overspend Red for money states, always paired with words or a pill; set small state text in the Ink variants (#a5291f, #7f4f00).",
-      "**Do** offer Undo for anything that removes a person's records, and keep keyboard focus where the person was working.",
+      "**Do** offer Undo for anything that adds, moves, merges, restores or removes a person's records, and keep keyboard focus where the person was working.",
+      "**Do** make a person choose when a wrong default would file money in the wrong place; never preselect the first item of a list.",
       "**Do** use one minus sign (−, U+2212) for every negative amount, and keep \"left\" for balances only.",
       "**Do** set every amount in tabular figures, with headline amounts in Bricolage Grotesque 700.",
       "**Do** build new surfaces from Paper panels (14px corners, Hairline border, Panel ambient shadow) on Page Mist.",
