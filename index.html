@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#131833">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Ledger">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@ img{max-width:100%}
   --t-label:11.5px; --t-small:13px; --t-body:15px; --t-h2:18px; --t-h1:clamp(26px,3.4vw,34px); --t-figure:clamp(26px,2.8vw,32px);
   --radius:14px; --radius-sm:10px; --ease:cubic-bezier(.2,.7,.2,1);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){:root{
   --bg:#0d1120; --surface:#151a2c; --raised:#1a2035; --line:#272e46; --soft:#1e2539;
   --fg:#eceef6; --fg-2:#c3c8da; --muted:#959cb5; --field-line:#646c8a;
   --rail:#090c18; --rail-fg:#9199b6; --rail-hi:#ffffff; --rail-hover:rgba(255,255,255,.06);
@@ -47,15 +47,6 @@ img{max-width:100%}
   --bad-ink:#ff8f85; --warn-ink:#f5c36a; --scrim:rgba(0,0,0,.6);
   --shadow:0 1px 2px rgba(0,0,0,.25);
   color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0d1120; --surface:#151a2c; --raised:#1a2035; --line:#272e46; --soft:#1e2539;
-  --fg:#eceef6; --fg-2:#c3c8da; --muted:#959cb5; --field-line:#646c8a;
-  --rail:#090c18; --rail-fg:#9199b6; --rail-hi:#ffffff; --rail-hover:rgba(255,255,255,.06);
-  --accent:#8b98ff; --accent-hover:#a0abff; --accent-soft:#232b55; --accent-line:#3a4486; --on-accent:#0d1120;
-  --good:#4cc68c; --good-soft:#153326; --bad:#ff7f74; --bad-soft:#3b1d1d; --warn:#f2b74c; --warn-soft:#382a12;
-  --bad-ink:#ff8f85; --warn-ink:#f5c36a; --scrim:rgba(0,0,0,.6);
-  --shadow:0 1px 2px rgba(0,0,0,.25);
-  color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -67,7 +58,7 @@ b,strong{font-weight:600}
 /* ---- type roles ---- */
 h1{font-family:var(--display);font-weight:700;font-size:var(--t-h1);letter-spacing:-.025em;line-height:1.08;margin:6px 0 0;text-wrap:balance}
 h2{font-family:var(--display);font-weight:600;font-size:var(--t-h2);letter-spacing:-.01em;line-height:1.25;margin:0;text-wrap:balance}
-.eyebrow,.field label,.stat .label,th,.totals>div,.rail-foot label{font-family:var(--body);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow,.field label,th,.totals>div,.rail-foot label{font-family:var(--body);font-size:var(--t-label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .eyebrow{color:var(--accent)}
 .hint,.goal-note,.sub,.meta{font-size:var(--t-small);color:var(--muted)}
 
@@ -116,24 +107,10 @@ h2{font-family:var(--display);font-weight:600;font-size:var(--t-h2);letter-spaci
 .banner b{color:var(--fg)}
 
 /* ---- surfaces ---- */
-.panel,.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.panel{padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
 .grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
 .split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
-
-/* ---- stats ---- */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.stat{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
-.stat .label{display:flex;align-items:center;gap:9px}
-.chip-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
-.chip-ico svg{width:14px;height:14px}
-.inc .chip-ico{background:var(--good-soft);color:var(--good)}
-.exp .chip-ico{background:var(--bad-soft);color:var(--bad)}
-.net .chip-ico{background:var(--accent-soft);color:var(--accent)}
-.stat .value{font-family:var(--display);font-weight:700;font-size:var(--t-figure);letter-spacing:-.025em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.stat.net.neg .value{color:var(--bad)}
-.stat.net.pos .value{color:var(--good)}
 
 /* ---- buttons & links ---- */
 .btn{border:1px solid transparent;border-radius:var(--radius-sm);padding:11px 18px;font-weight:600;font-size:14.5px;cursor:pointer;background:var(--accent);color:var(--on-accent);
@@ -286,7 +263,6 @@ form.contrib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px) au
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:500;font-size:14.5px;line-height:1.4}
 .check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
 .check small{display:block;font-weight:400;font-size:var(--t-small);color:var(--muted);margin-top:2px}
-.editing-panel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .pill.rep{background:var(--accent-soft);color:var(--accent)}
 td.acts{width:1%;white-space:nowrap}
 .acts-in{display:flex;gap:2px;justify-content:flex-end}
@@ -353,11 +329,6 @@ form.cat-inline p{margin:0;flex-basis:100%;font-size:var(--t-small);color:var(--
 @media (max-width:560px){.cat-row{grid-template-columns:minmax(0,1fr)}.cat-acts{justify-content:flex-start}}
 
 /* ---- accounts ---- */
-.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1180px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pool .chip-ico{background:var(--accent-soft);color:var(--accent)}
-.stat.pool.neg .value{color:var(--bad)}
-.stat .sub .link{font-size:13px}
 .assign{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-color:var(--accent-line)}
 .assign-main{min-width:0;flex:1 1 280px}
 .assign-main .hint{margin:4px 0 0;max-width:60ch}
@@ -548,11 +519,6 @@ form.move .field .warn-text{margin-top:4px;font-size:13px}
   .nav a svg{width:16px;height:16px}
   .nav .full{display:none}.nav .short{display:inline}
   .main{padding-block:24px 48px}
-  .stats{grid-template-columns:minmax(0,1fr)!important;gap:12px}
-  .stat{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:16px 18px}
-  .stat .label{flex:1 1 auto}
-  .stat .value{font-size:24px}
-  .stat .sub{flex-basis:100%}
   .b-row{grid-template-columns:minmax(0,1fr) 130px;gap:10px 16px}
   .b-prog{grid-column:1/-1}
 }
@@ -758,7 +724,7 @@ tr.edit-row td{padding:4px 0 14px}
 
 <script>
 (function(){
-// Starting categories for a new device. People can add, rename, hide and merge them on the Categories page.
+// Starting categories for older data migration. On new devices, people pick their own accounts on the Accounts page and manage income sources on Income sources.
 const DEFAULT_CATS={
   income:["Salary","Freelance","Business","Investments","Gifts","Refunds","Other"],
   expense:["Housing","Groceries","Transport","Utilities","Dining out","Health","Entertainment","Shopping","Education","Savings","Other"]
@@ -770,11 +736,13 @@ const LOCAL_KEY="monthly-ledger-v1";
 const BEFORE_RESTORE_KEY="monthly-ledger-v1-before-restore";
 
 const BACKUP_FORMAT=3; // 2: categories have ids. 3: money moves between accounts; savings goals are accounts
-const state={mode:"loading",entries:[],transfers:[],fundOpen:false,moveOpen:null,accountId:null,recurring:[],categories:[],catEdit:null,meta:{},editing:null,editGoal:null,editContrib:null,editRule:null,confirmRule:null,restore:null,confirmGoal:null,budgets:{},currency:"USD",month:monthKey(new Date()),view:"dashboard"};
+const state={mode:"loading",entries:[],transfers:[],fundOpen:false,moveOpen:null,accountId:null,recurring:[],categories:[],catEdit:null,meta:{},editGoal:null,editContrib:null,editRule:null,confirmRule:null,restore:null,confirmGoal:null,budgets:{},currency:"USD",month:monthKey(new Date()),view:"dashboard"};
 
 /* ---------- helpers ---------- */
 function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
 function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function isValidMonth(v){if(typeof v!=="string"||!/^\d{4}-\d{2}$/.test(v))return false;const m=Number(v.slice(5,7));return m>=1&&m<=12}
+function isValidDate(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const [y,m,d]=v.split("-").map(Number),dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d}
 function shiftMonth(key,n){const [y,m]=key.split("-").map(Number);return monthKey(new Date(y,m-1+n,1))}
 function monthLabel(key){const [y,m]=key.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(undefined,{month:"long",year:"numeric"})}
 function fmt(n){let out;try{out=new Intl.NumberFormat(undefined,{style:"currency",currency:state.currency,maximumFractionDigits:state.currency==="JPY"?0:2}).format(n)}catch(e){out=n.toFixed(2)}return out.replace(/-/g,"−")}
@@ -821,10 +789,10 @@ function exampleEntries(){
     ["expense","Bus pass",64,"Transport",2],["expense","Dinner with friends",58.9,"Dining out",7],["expense","Groceries top-up",61.1,"Groceries",10],
     ["expense","Gym membership",39,"Health",4],["expense","Streaming subscriptions",27.98,"Entertainment",6],["expense","Running shoes",118,"Shopping",12]
   ];
-  return rows.map(([type,desc,amount,cat,day])=>({id:uid(),type,desc,amount,categoryId:ensureCat(type,cat).id,date:d(day),example:true}));
+  return rows.map(([type,desc,amount,cat,day])=>({id:uid(),type,desc,amount,categoryId:ensureCat(type,cat,true).id,date:d(day),example:true}));
 }
 const EXAMPLE_BUDGETS={Housing:1400,Groceries:400,Transport:120,Utilities:150,"Dining out":150,Health:60,Entertainment:50,Shopping:100};
-function exampleBudgets(){const b={};for(const [n,v] of Object.entries(EXAMPLE_BUDGETS))b[ensureCat("expense",n).id]=v;return b}
+function exampleBudgets(){const b={};for(const [n,v] of Object.entries(EXAMPLE_BUDGETS))b[ensureCat("expense",n,true).id]=v;return b}
 function exampleFunding(budgets){const d=state.month+"-01",now=new Date().toISOString();return Object.entries(budgets).map(([to,amount])=>({id:gid("t"),from:null,to,amount,date:d,kind:"fund",example:true,createdAt:now}))}
 
 /* ---------- categories ---------- */
@@ -833,7 +801,7 @@ function catName(id){const c=catById(id);return c?c.name:"Uncategorised"}
 function catSort(a,b){const ao=a.name.toLowerCase()==="other",bo=b.name.toLowerCase()==="other";return ao!==bo?(ao?1:-1):a.name.localeCompare(b.name,undefined,{sensitivity:"base"})}
 function catsOf(type,all){return state.categories.filter(c=>c.type===type&&(all||!c.hidden)).sort(catSort)}
 function findCat(list,type,name){const n=name.trim().toLowerCase();return list.find(c=>c.type===type&&c.name.trim().toLowerCase()===n)}
-function ensureCat(type,name){let c=findCat(state.categories,type,name);if(!c){c={id:gid("k"),type,name,createdAt:new Date().toISOString()};state.categories.push(c)}return c}
+function ensureCat(type,name,isExample){let c=findCat(state.categories,type,name);if(!c){c={id:gid("k"),type,name,createdAt:new Date().toISOString()};if(isExample)c.example=true;state.categories.push(c)}return c}
 // pick: with no selection, start on "Choose…" so nothing is filed somewhere by accident.
 function catOptions(type,selId,withNew,pick){
   const list=catsOf(type);const sel=selId&&catById(selId);if(sel&&sel.hidden)list.push(sel);
@@ -911,10 +879,11 @@ function flows(acc,keep){
 function balance(acc,upTo){const f=flows(acc,x=>x.date<=upTo);return round2(f.in-f.out)}
 function balanceBefore(acc,day){const f=flows(acc,x=>x.date<day);return round2(f.in-f.out)}
 function monthFlows(acc,m){return flows(acc,x=>x.date&&x.date.slice(0,7)===m)}
-function acctOptions(selId,withPool){
-  const list=catsOf("expense");const sel=selId&&catById(selId);if(sel&&sel.hidden)list.push(sel);
-  return (withPool?`<option value=""${!selId?" selected":""}>To assign</option>`:"")
-    +list.map(c=>`<option value="${esc(c.id)}"${c.id===selId?" selected":""}>${esc(c.name)}${c.hidden?" (hidden)":""}</option>`).join("");
+function acctOptions(selId,withPool,excludeId){
+  const excl=excludeId===undefined?undefined:(excludeId||null);
+  const list=catsOf("expense");const sel=selId&&catById(selId);if(sel&&sel.hidden&&!list.some(c=>c.id===sel.id))list.push(sel);
+  const opts=list.filter(c=>c.id!==excl).map(c=>`<option value="${esc(c.id)}"${c.id===selId?" selected":""}>${esc(c.name)}${c.hidden?" (hidden)":""}</option>`).join("");
+  return (withPool&&excl!==null?`<option value=""${!selId?" selected":""}>To assign</option>`:"")+opts;
 }
 function transferDesc(t,forAcc){
   if(t.kind==="opening")return t.note||"Opening balance";
@@ -956,13 +925,20 @@ function migrateAccounts(d,alreadyV3){
 
 /* ---------- storage ---------- */
 const PRE15_KEY="monthly-ledger-v1-before-1.5";
+function quotaErr(){const e=new Error("Storage is full");e.code="quota_exceeded";return e}
+function saveOrRevert(rollback){
+  if(saveLocal(true))return true;
+  if(rollback)rollback();
+  render();
+  toast("Couldn't save on this device. Its storage may be full.");
+  return false;
+}
 const store={
-  async add(entry){state.entries.push(entry);saveLocal();render()},
-  async remove(id){state.entries=state.entries.filter(e=>e.id!==id);saveLocal();render()},
-  async saveSettings(){saveLocal()},
-  async putDoc(kind,body){state[kind]=state[kind].filter(x=>x.id!==body.id).concat([body]);saveLocal();render()},
-  async dropDoc(kind,id){state[kind]=state[kind].filter(x=>x.id!==id);saveLocal();render()},
-  async updateEntry(entry){state.entries=state.entries.map(e=>e.id===entry.id?entry:e);saveLocal();render()}
+  async add(entry){const prev=state.entries;state.entries=state.entries.concat([entry]);if(!saveLocal(true)){state.entries=prev;throw quotaErr()}render()},
+  async saveSettings(){if(!saveLocal(true))throw quotaErr()},
+  async putDoc(kind,body){const prev=state[kind];state[kind]=state[kind].filter(x=>x.id!==body.id).concat([body]);if(!saveLocal(true)){state[kind]=prev;throw quotaErr()}render()},
+  async dropDoc(kind,id){const prev=state[kind];state[kind]=state[kind].filter(x=>x.id!==id);if(!saveLocal(true)){state[kind]=prev;throw quotaErr()}render()},
+  async updateEntry(entry){const prev=state.entries;state.entries=state.entries.map(e=>e.id===entry.id?entry:e);if(!saveLocal(true)){state.entries=prev;throw quotaErr()}render()}
 };
 function saveLocal(silent){
   try{localStorage.setItem(LOCAL_KEY,JSON.stringify({entries:state.entries,budgets:state.budgets,currency:state.currency,recurring:state.recurring,categories:state.categories,transfers:state.transfers,meta:state.meta}));return true}
@@ -1054,13 +1030,14 @@ function repeatRulesHTML(type){
       <div class="field"><label for="re-desc-${id}">Description</label><input id="re-desc-${id}" name="desc" maxlength="80" value="${esc(r.desc)}" autocomplete="off"></div>
       <div class="field"><label for="re-amt-${id}">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="re-amt-${id}" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${Number(r.amount)}"></div></div>
       <div class="field"><label for="re-day-${id}">Day of month</label><input id="re-day-${id}" name="day" type="number" inputmode="numeric" min="1" max="31" step="1" value="${r.day}"></div>
-      <div class="field" style="grid-column:1/-1"><label for="re-cat-${id}">${type==="income"?"Source":"Account"}</label><select id="re-cat-${id}" name="category">${catOptions(type,r.categoryId)}</select></div>
+      <div class="field"${type==="income"?"":' style="grid-column:1/-1"'}><label for="re-cat-${id}">${type==="income"?"Source":"Account"}</label><select id="re-cat-${id}" name="category">${catOptions(type,r.categoryId)}</select></div>
+      ${type==="income"?`<div class="field"><label for="re-acct-${id}">Put into</label><select id="re-acct-${id}" name="account">${acctOptions(r.accountId||"",true)}</select></div>`:""}
       <p class="hint">Changes apply to months you haven't added yet. Entries already added stay as they are.</p>
       <div class="form-actions"><button class="btn" type="submit">Save</button><button class="btn ghost" type="button" data-act="cancel-rule">Cancel</button></div>
       <p class="form-msg" aria-live="polite"></p>
     </form>`;
     const confirming=state.confirmRule===r.id;
-    return `<div class="rule-row"><div class="what"><div class="desc">${esc(r.desc)}</div><div class="meta">${esc(catName(r.categoryId))} · ${ordinal(r.day)} of each month · since ${monthLabel(r.start)}</div></div>
+    return `<div class="rule-row"><div class="what"><div class="desc">${esc(r.desc)}</div><div class="meta">${esc(catName(r.categoryId))}${type==="income"&&r.accountId?" → "+esc(catName(r.accountId)):""} · ${ordinal(r.day)} of each month · since ${monthLabel(r.start)}</div></div>
       <div class="money">${fmt(Number(r.amount))}</div>
       <div class="rule-acts">${confirming?`<span class="hint">Stop repeating this? Entries already added stay.</span><button class="link danger" data-stoprule="${id}">Stop repeating</button><button class="link" data-act="cancel-stop">Cancel</button>`
         :`<button class="link" data-editrule="${id}">Edit</button><button class="link danger" data-askrule="${id}">Stop repeating</button>`}</div></div>`;
@@ -1090,13 +1067,13 @@ function parseBackup(text){
   if(!j||j.app!=="monthly-ledger"||!j.data||typeof j.data!=="object")return bad;
   if(Number(j.format)>BACKUP_FORMAT)return {error:"This backup was made by a newer version of Monthly Ledger. Update the app, then try again."};
   const d=j.data;let skipped=0;
-  const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v), isMonth=v=>typeof v==="string"&&/^\d{4}-\d{2}$/.test(v);
+  const isDate=v=>isValidDate(v), isMonth=v=>isValidMonth(v);
   const amt=v=>typeof v==="number"&&isFinite(v)&&v>0, str=(v,max)=>typeof v==="string"&&v.trim()!==""&&v.length<=max;
   const keep=(arr,ok)=>{if(!Array.isArray(arr))return [];const out=arr.filter(x=>x&&typeof x==="object"&&ok(x));skipped+=arr.length-out.length;return out};
   // Format 1 names categories; 2 refers to category ids; 3 adds money moves and folds savings goals into accounts.
   const v2=Number(j.format)>=2, v3=Number(j.format)>=3;
   const categories=v2?keep(d.categories,c=>str(c.id,100)&&str(c.name,40)&&(c.type==="income"||c.type==="expense")&&(c.target==null||amt(c.target))&&(c.targetDate==null||isDate(c.targetDate)))
-    .map(c=>{const o={id:c.id,type:c.type,name:c.name.trim(),hidden:!!c.hidden,createdAt:c.createdAt};if(c.target){o.target=c.target;if(c.targetDate)o.targetDate=c.targetDate}return o}):null;
+    .map(c=>{const o={id:c.id,type:c.type,name:c.name.trim(),hidden:!!c.hidden,createdAt:c.createdAt};if(c.type==="expense"&&c.fund==="topup")o.fund="topup";if(c.target){o.target=c.target;if(c.targetDate)o.targetDate=c.targetDate}return o}):null;
   if(v2&&!categories.length)return bad;
   const catOk=(id,type)=>categories.some(c=>c.id===id&&c.type===type);
   const acctOk=id=>id==null||(v3&&catOk(id,"expense"));
@@ -1107,7 +1084,7 @@ function parseBackup(text){
   const contribs=v3?[]:keep(d.contribs,c=>str(c.id,100)&&goalIds.has(c.goalId)&&amt(c.amount)&&isDate(c.date));
   const transfers=v3?keep(d.transfers,t=>str(t.id,100)&&acctOk(t.from)&&acctOk(t.to)&&(t.from??null)!==(t.to??null)&&amt(t.amount)&&isDate(t.date)&&(t.note==null||typeof t.note==="string"&&t.note.length<=200))
     .map(t=>({...t,from:t.from??null,to:t.to??null})):[];
-  const recurring=keep(d.recurring,r=>str(r.id,100)&&(r.type==="income"||r.type==="expense")&&str(r.desc,200)&&amt(r.amount)&&catField(r)&&Number.isInteger(r.day)&&r.day>=1&&r.day<=31&&isMonth(r.start)&&(r.type==="income"?acctOk(r.accountId):true))
+  const recurring=keep(d.recurring,r=>str(r.id,100)&&(r.type==="income"||r.type==="expense")&&str(r.desc,200)&&amt(r.amount)&&catField(r)&&Number.isInteger(r.day)&&r.day>=1&&r.day<=31&&isMonth(r.start)&&(r.type==="income"?acctOk(r.accountId):r.accountId==null))
     .map(r=>({...r,skipped:Array.isArray(r.skipped)?r.skipped.filter(isMonth):[]}));
   const budgets={};
   if(d.budgets&&typeof d.budgets==="object")for(const [k,v] of Object.entries(d.budgets)){if((v2?catOk(k,"expense"):k.length<=60)&&amt(v))budgets[k]=v;else skipped++}
@@ -1294,30 +1271,28 @@ function viewEntries(type){
   const isIn=type==="income", word=isIn?"income":"expense";
   const list=state.entries.filter(e=>e.type===type&&inMonth(e)).sort((a,b)=>b.date.localeCompare(a.date));
   const total=sum(list);
-  const ed=state.editing?state.entries.find(e=>e.id===state.editing&&e.type===type):null;
-  const def=ed?ed.date:(state.month===monthKey(new Date())?todayISO():state.month+"-01");
+  const def=state.month===monthKey(new Date())?todayISO():state.month+"-01";
   const catLabel=isIn?"Source":"Pay from", newWord=isIn?"income source":"account";
   const dueN=dueRules(type).length;
   return header(isIn?"Income":"Expenses")+banner()+(dueN?`<p class="due-pointer">${plural(dueN,"repeating item")} due in ${monthLabel(state.month).split(" ")[0]}. <button class="link" type="button" data-act="to-due">Review ${dueN===1?"it":"them"}</button></p>`:"")+`
   <section class="split">
-    <div class="panel${ed?" editing-panel":""}" id="${type}-form-panel">${ed&&state.returnTo?`<button class="back-link link" type="button" data-act="return-account">${ICON.prev}Back to ${esc(state.returnTo.name)}</button>`:""}<h2>${ed?"Edit "+word:"Add "+(isIn?"income":"an expense")}</h2>
-      <form class="entry" data-type="${type}"${ed?` data-edit="${esc(ed.id)}"`:""} novalidate>
-        <div class="field"><label for="${type}-desc">Description</label><input id="${type}-desc" name="desc" maxlength="80" placeholder="${isIn?"e.g. Monthly salary":"e.g. Weekly groceries"}" autocomplete="off" value="${ed?esc(ed.desc):""}"></div>
+    <div class="panel" id="${type}-form-panel"><h2>Add ${isIn?"income":"an expense"}</h2>
+      <form class="entry" data-type="${type}" novalidate>
+        <div class="field"><label for="${type}-desc">Description</label><input id="${type}-desc" name="desc" maxlength="80" placeholder="${isIn?"e.g. Monthly salary":"e.g. Weekly groceries"}" autocomplete="off"></div>
         <div class="two">
-          <div class="field"><label for="${type}-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="${type}-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00" value="${ed?Number(ed.amount):""}"></div></div>
+          <div class="field"><label for="${type}-amount">Amount</label><div class="money-in"><span>${esc(symbol())}</span><input id="${type}-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.00"></div></div>
           <div class="field"><label for="${type}-date">Date</label><input id="${type}-date" name="date" type="date" value="${def}"></div>
         </div>
-        <div class="field"><div class="label-row"><label for="${type}-cat">${catLabel}</label><a class="link" href="${isIn?"#categories":"#manage"}">Manage</a></div><select id="${type}-cat" name="category">${catOptions(type,ed?ed.categoryId:defaultCat(type),true,!ed)}</select>
+        <div class="field"><div class="label-row"><label for="${type}-cat">${catLabel}</label><a class="link" href="${isIn?"#categories":"#manage"}">Manage</a></div><select id="${type}-cat" name="category">${catOptions(type,defaultCat(type),true,true)}</select>
           <div class="newcat" id="${type}-newcat-row" hidden><input id="${type}-newcat-name" maxlength="40" placeholder="New ${newWord}" autocomplete="off" aria-label="New ${newWord} name"><button class="btn ghost" type="button" data-act="quick-cat" data-type="${type}">Add ${isIn?"source":"account"}</button></div></div>
-        ${isIn?`<div class="field"><label for="income-account">Put into</label><select id="income-account" name="account">${acctOptions(ed?ed.accountId||"":((state.meta.lastUsed||{}).incomeAcct&&catById(state.meta.lastUsed.incomeAcct)?state.meta.lastUsed.incomeAcct:""),true).replace('>To assign<','>To assign (recommended)<')}</select></div>`:""}
-        ${ed?(ed.recurringId?`<p class="hint">This entry comes from a monthly repeat. Changes here apply to this entry only.</p>`:"")
-          :`<label class="check" for="${type}-repeat"><input type="checkbox" id="${type}-repeat" name="repeat"><span>Repeat every month<small>It will be ready to add with one tap each month.</small></span></label>`}
-        <div class="form-actions">${ed?`<button class="btn" type="submit">Save changes</button><button class="btn ghost" type="button" data-act="cancel-edit">Cancel</button>`:`<button class="btn" type="submit">Add ${word}</button>`}</div>
+        ${isIn?`<div class="field"><label for="income-account">Put into</label><select id="income-account" name="account">${acctOptions((state.meta.lastUsed||{}).incomeAcct&&catById(state.meta.lastUsed.incomeAcct)?state.meta.lastUsed.incomeAcct:"",true).replace('>To assign<','>To assign (recommended)<')}</select></div>`:""}
+        <label class="check" for="${type}-repeat"><input type="checkbox" id="${type}-repeat" name="repeat"><span>Repeat every month<small>It will be ready to add with one tap each month.</small></span></label>
+        <div class="form-actions"><button class="btn" type="submit">Add ${word}</button></div>
         <p class="form-msg" aria-live="polite"></p>
       </form>
     </div>
     <div class="panel"><div class="panel-head"><h2>${monthLabel(state.month)}</h2><span class="hint">${plural(list.length,"entry","entries")}</span></div>
-      ${list.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>${isIn?"Source":"Account"}</th><th class="amt">Amount</th><th><span hidden>Actions</span></th></tr></thead><tbody>
+      ${list.length?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>${isIn?"Source":"Account"}</th><th class="amt">Amount</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
       ${list.map(e=>`<tr class="${state.entryEdit===e.id?"editing":""}${state.flashRow===e.id?" flash":""}"><td class="date">${shortDate(e.date)}</td><td class="desc">${esc(e.desc)}${e.recurringId?'<span class="pill rep">Monthly</span>':""}${isIn&&e.accountId?`<span class="pill rep">→ ${esc(catName(e.accountId))}</span>`:""}${e.example?'<span class="pill ex">Example</span>':""}</td><td><span class="cat">${esc(catName(e.categoryId))}</span></td><td class="amt">${fmt(Number(e.amount))}</td>
         <td class="acts"><div class="acts-in"><button class="icon-act" data-edit="${esc(e.id)}" data-tip="Edit" aria-label="Edit ${esc(e.desc)}"${state.entryEdit===e.id?' aria-expanded="true"':""}>${ICON.edit}</button><button class="del" data-del="${esc(e.id)}" data-tip="Remove" aria-label="Remove ${esc(e.desc)}">${ICON.trash}</button></div></td></tr>${state.entryEdit===e.id?`<tr class="edit-row"><td colspan="5">${entryEditHTML(e)}</td></tr>`:""}`).join("")}
       </tbody><tfoot><tr><td colspan="3">Total</td><td class="amt">${fmt(total)}</td><td></td></tr></tfoot></table></div>`
@@ -1353,16 +1328,17 @@ function fundHTML(){
     <div class="form-actions start"><button class="btn" data-act="fund-confirm">Fund ${plural(todo.length,"account")}</button><button class="btn ghost" data-act="fund-cancel">Cancel</button></div>`;
   return `<section class="panel" id="fund-panel"><div class="panel-head"><h2>Fund accounts for ${name}</h2><span class="hint">Each account adds its budget or tops up to it, as set on its page</span></div>${body}</section>`;
 }
-// Money a source can give, as of the end of the month being viewed. Editing a move adds its own amount back.
-function availableIn(acc,editId){
-  let a=balance(acc,monthEnd(state.month));
+// Money a source can give, as of the end of the move's date month (or the viewed month). Editing a move adds its own amount back.
+function availableIn(acc,editId,dateStr){
+  const m=isValidDate(dateStr)?dateStr.slice(0,7):state.month;
+  let a=balance(acc,monthEnd(m));
   const t=editId&&state.transfers.find(x=>x.id===editId);
-  if(t&&(t.from??null)===acc)a=round2(a+Number(t.amount));
+  if(t&&(t.from??null)===acc&&t.date&&t.date.slice(0,7)<=m)a=round2(a+Number(t.amount));
   return a;
 }
 // Money can only move if the source has it, so no account (and not To assign) is pushed below zero here.
-function moveHelp(from,amount,editId,mode){
-  const avail=availableIn(from,editId),raw=from?catName(from):"To assign",name=esc(raw);
+function moveHelp(from,amount,editId,mode,dateStr){
+  const avail=availableIn(from,editId,dateStr),raw=from?catName(from):"To assign",name=esc(raw);
   const over=amount>0&&amount>avail+0.004;
   return {over,avail,
     line:avail>0.004?`${name} has ${fmt(avail)}${mode==="edit"?"":` <button class="link" type="button" data-act="move-all" data-amount="${avail}">Move all ${fmt(avail)}</button>`}`
@@ -1382,8 +1358,9 @@ function moveFormHTML(pre){
   const mode=pre.mode||"general",first=catsOf("expense")[0];
   const from=pre.from!==undefined?pre.from:"", to=pre.to!==undefined?pre.to:(mode==="general"&&!from?"__pick":(first?"":""));
   const acctName=id=>id?esc(catName(id)):"To assign";
-  const only=(sel,exclude)=>acctOptions(sel,true).replace(new RegExp(`<option value="${exclude}"[^>]*>[^<]*</option>`),"");
-  const amount=Number(pre.amount)||0,help=moveHelp(from||null,amount,pre.edit,mode);
+  const only=(sel,exclude)=>acctOptions(sel,true,exclude);
+  const date=pre.date||fundDate();
+  const amount=Number(pre.amount)||0,help=moveHelp(from||null,amount,pre.edit,mode,date);
   const helpLine=`<p class="move-help" id="mv-help">${help.line}</p>`;
   let title="Move money",hint="Between To assign and your accounts",fromField,toField;
   if(mode==="add"){
@@ -1403,7 +1380,7 @@ function moveFormHTML(pre){
     fromField=`<div class="field"><label for="mv-from">From</label><select id="mv-from" name="from">${acctOptions(from,true)}</select>${helpLine}</div>`;
     toField=`<div class="field"><label for="mv-to">To</label><select id="mv-to" name="to">${to==="__pick"?'<option value="__pick" selected disabled>Choose an account</option>':""}${acctOptions(to,true)}</select></div>`;
   }
-  const date=pre.date||fundDate(),pastNote=state.month!==monthKey(new Date())&&mode!=="edit"&&date.slice(0,7)===state.month
+  const pastNote=state.month!==monthKey(new Date())&&mode!=="edit"&&date.slice(0,7)===state.month
     ?`<p class="move-help wide">You're looking at ${monthLabel(state.month)}, so this will be dated ${longDate(date)}. Change the date if you meant today.</p>`:"";
   return `<section class="panel" id="move-panel"><div class="panel-head"><h2>${title}</h2><span class="hint">${hint}</span></div>
   <form class="move" data-kind="move" data-mode="${mode}"${pre.edit?` data-edit="${esc(pre.edit)}"`:""} novalidate>
@@ -1419,8 +1396,8 @@ function moveFormHTML(pre){
 }
 function updateMoveHelp(){
   const f=document.querySelector("form.move");if(!f)return;
-  const raw=f.elements.namedItem("amount").value,parsed=parseMoney(raw),from=f.elements.namedItem("from").value||null,amount=round2(parsed||0);
-  const h=moveHelp(from,amount,f.dataset.edit,f.dataset.mode);
+  const raw=f.elements.namedItem("amount").value,parsed=parseMoney(raw),from=f.elements.namedItem("from").value||null,date=f.elements.namedItem("date").value,amount=round2(parsed||0);
+  const h=moveHelp(from,amount,f.dataset.edit,f.dataset.mode,date);
   if(raw.trim()&&isNaN(parsed))h.warn="Enter a number, like 12.50 or 12,50.";
   const line=document.getElementById("mv-help"),warn=document.getElementById("mv-warn"),btn=document.getElementById("mv-submit");
   if(line)line.innerHTML=h.line;
@@ -1567,7 +1544,7 @@ function viewAccount(id){
       </fieldset>
       <div class="form-actions start wide"><button class="btn" type="submit">Save changes</button>${classic?"":`<button class="btn ghost" type="button" data-act="toggle-settings">Cancel</button>`}</div>
       <p class="form-msg wide" id="as-msg" aria-live="polite"></p>
-      <p class="hint wide">A savings target makes this account appear on the Savings goals page. To merge or delete it, go to <a class="link" href="#categories">Manage accounts</a>.</p>
+      <p class="hint wide">A savings target makes this account appear on the Savings goals page. To merge or delete it, go to <a class="link" href="#manage">Manage accounts</a>.</p>
     </form>`;
   const open=classic||state.settingsOpen;
   const settings=`<section class="panel"><div class="panel-head"><h2>Account settings</h2>${classic?"":`<button class="btn ghost" type="button" data-act="toggle-settings" aria-expanded="${open?"true":"false"}" aria-controls="acct-settings-body">${open?"Close settings":"Edit settings"}</button>`}</div>
@@ -1610,9 +1587,9 @@ function viewMore(){
     ${item("backup","Backup &amp; restore",m.lastBackupAt?"Last backup "+relDays(m.lastBackupAt):"Not backed up yet")}
     ${item("manage","Manage accounts","Add, rename, hide or merge accounts")}
     ${item("categories","Income sources",plural(src,"source")+" in use")}
-    ${item("settings","Settings","Styles and the walkthrough")}
+    ${item("settings","Settings","Styles, currency and the walkthrough")}
   </section>
-  <p class="data-foot"><span>${esc(document.getElementById("appVersion")?.textContent||"")}</span></p>`;
+  <p class="data-foot"><span id="moreVersion">${esc(document.getElementById("appVersion")?.textContent||"")}</span></p>`;
 }
 function viewSettings(){
   const lay=state.meta.accountLayout==="classic"?"classic":"new";
@@ -1837,10 +1814,15 @@ function render(fresh){
     if(ae.id)focusSel="#"+CSS.escape(ae.id);
     else{const attrs=[...ae.attributes].filter(a=>a.name.startsWith("data-"));if(attrs.length)focusSel=ae.tagName.toLowerCase()+attrs.map(a=>`[${a.name}="${CSS.escape(a.value)}"]`).join("")}
   }
-  const keep={},wasLoading=render._loading;render._loading=state.mode==="loading";
-  if(!fresh&&!wasLoading)v.querySelectorAll("form.edit-entry input,form.edit-entry select,form.entry input:not([type=checkbox]),form.entry select,form.contrib input,form.cat-add input,form.cat-inline input,form.goal-edit input,form.c-edit input,form.rule-edit input,form.rule-edit select,form.move input,form.move select,form.acct-settings input").forEach(el=>{if(el.id&&!(el.tagName==="SELECT"&&el.value==="__new"))keep[el.id]=el.value});
+  const keep={},keepChecked={},wasLoading=render._loading;render._loading=state.mode==="loading";
+  if(!fresh&&!wasLoading)v.querySelectorAll("form.edit-entry input,form.edit-entry select,form.entry input,form.entry select,form.contrib input,form.cat-add input,form.cat-inline input,form.cat-inline select,form.goal-edit input,form.c-edit input,form.rule-edit input,form.rule-edit select,form.move input,form.move select,form.acct-settings input,form.setup-form input").forEach(el=>{
+    if(!el.id)return;
+    if(el.type==="checkbox"||el.type==="radio")keepChecked[el.id]=el.checked;
+    else if(!(el.tagName==="SELECT"&&el.value==="__new"))keep[el.id]=el.value;
+  });
   v.innerHTML=state.view==="income"?viewEntries("income"):state.view==="expenses"?viewEntries("expense"):state.view==="accounts"?viewAccounts():state.view==="account"?viewAccount(state.accountId):state.view==="goals"?viewGoals():state.view==="backup"?viewBackup():state.view==="categories"?viewCategories():state.view==="settings"?viewSettings():state.view==="more"?viewMore():viewDashboard();
-  Object.entries(keep).forEach(([id,val])=>{const el=document.getElementById(id);if(el&&el.name!=="date"||el&&val)el.value=val});
+  Object.entries(keep).forEach(([id,val])=>{const el=document.getElementById(id);if(el&&(el.name!=="date"||val))el.value=val});
+  Object.entries(keepChecked).forEach(([id,chk])=>{const el=document.getElementById(id);if(el&&(el.type==="checkbox"||el.type==="radio"))el.checked=chk});
   v.querySelectorAll("form.entry select[name=category]").forEach(sel=>{const row=document.getElementById(sel.form.dataset.type+"-newcat-row");if(row)row.hidden=sel.value!=="__new"});
   const want=state.focusAfter;state.focusAfter=null;
   const target=(want&&v.querySelector(want))||(focusSel&&v.querySelector(focusSel))||(hadFocus?v.querySelector("h1"):null);
@@ -1863,13 +1845,10 @@ function route(){let h=location.hash.replace("#","");if(h==="budget")h="accounts
   if(h.startsWith("account-")){state.view="account";state.accountId=h.slice(8);if(prevView!=="account")state.backTo=prevView==="goals"?"goals":"accounts"}
   else state.view=["dashboard","income","expenses","accounts","goals","backup","categories","settings","more"].includes(h)?h:"dashboard";
   state.fundOpen=false;state.moveOpen=null;state.settingsOpen=false;state.entryEdit=null;state.confirmHide=null;state.stmtFilter="all";
-  state.editing=state.editGoal=state.editContrib=state.editRule=state.confirmRule=state.restore=state.catEdit=null;
+  state.editGoal=state.editContrib=state.editRule=state.confirmRule=state.restore=state.catEdit=null;
   if(openFund){state.fundOpen=true;state.scrollAfter="#fund-panel";state.focusAfter='#fund-panel [data-act="fund-confirm"]'}
-  // Arriving from "edit" on an account statement opens that entry for editing.
-  if(state.pendingEdit){const e=state.entries.find(x=>x.id===state.pendingEdit);if(e&&state.view===(e.type==="income"?"income":"expenses"))state.editing=e.id;else state.returnTo=null;state.pendingEdit=null}
-  else if(state.returnTo&&state.view!=="account")state.returnTo=null;
   if(!render(true))window.scrollTo(0,0);
-  if(state.editing){const e=state.entries.find(x=>x.id===state.editing);if(e)document.getElementById((e.type==="income"?"income":"expense")+"-desc")?.focus({preventScroll:true})}const w=document.getElementById("view");w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(route._t);route._t=setTimeout(()=>w.classList.remove("enter"),600)}
+  const w=document.getElementById("view");w.classList.remove("enter");void w.offsetWidth;w.classList.add("enter");clearTimeout(route._t);route._t=setTimeout(()=>w.classList.remove("enter"),600)}
 window.addEventListener("hashchange",route);
 
 const view=document.getElementById("view");
@@ -1878,15 +1857,14 @@ view.addEventListener("click",async ev=>{
   if(b.dataset.act==="prev"){state.month=shiftMonth(state.month,-1);render();announce("Showing "+monthLabel(state.month))}
   else if(b.dataset.act==="next"){state.month=shiftMonth(state.month,1);render();announce("Showing "+monthLabel(state.month))}
   else if(b.dataset.act==="this-month"){state.month=monthKey(new Date());state.focusAfter='[data-act="next"]';render();announce("Showing "+monthLabel(state.month))}
-  else if(b.dataset.act==="dismiss-layout"){delete state.meta.layoutNotice;saveLocal();render()}
+  else if(b.dataset.act==="dismiss-layout"){delete state.meta.layoutNotice;if(!saveOrRevert(()=>{state.meta.layoutNotice=true}))return;render()}
   else if(b.dataset.act==="tour-start"){openTour()}
   else if(b.dataset.act==="toggle-settings"){state.settingsOpen=!state.settingsOpen;state.focusAfter=state.settingsOpen?"#as-name":'[data-act="toggle-settings"]';render(true)}
   else if(b.dataset.act==="open-settings"){if(state.meta.accountLayout!=="classic")state.settingsOpen=true;state.focusAfter="#as-budget";render(true)}
   else if(b.dataset.act==="move-all"){const a=document.getElementById("mv-amount");if(a){a.value=b.dataset.amount;updateMoveHelp();a.focus()}}
   else if(b.dataset.editentry){const e=state.entries.find(x=>x.id===b.dataset.editentry);if(!e)return;state.entryEdit=e.id;state.moveOpen=null;state.confirmHide=null;state.entryOpener=`[data-editentry="${CSS.escape(e.id)}"]`;state.focusAfter="#ee-desc";render(true)}
   else if(b.dataset.act==="entry-cancel"){state.entryEdit=null;state.focusAfter=state.entryOpener||null;render(true)}
-  else if(b.dataset.act==="stmt-filter"){state.stmtFilter=b.dataset.f;state.focusAfter=`[data-act="stmt-filter"][data-f="${b.dataset.f}"]`;render()}
-  else if(b.dataset.act==="return-account"){const r=state.returnTo;state.returnTo=null;state.editing=null;if(r){state.focusAfter=`[data-editentry="${CSS.escape(r.entry)}"]`;location.hash=r.hash}}
+  else if(b.dataset.act==="stmt-filter"){state.stmtFilter=b.dataset.f;state.entryEdit=null;if(state.moveOpen&&state.moveOpen.mode==="edit")state.moveOpen=null;state.focusAfter=`[data-act="stmt-filter"][data-f="${b.dataset.f}"]`;render()}
   else if(b.dataset.edittr){
     const t=state.transfers.find(x=>x.id===b.dataset.edittr);if(!t)return;
     state.moveOpen={mode:"edit",edit:t.id,from:t.from??"",to:t.to??"",amount:t.amount,date:t.date,note:t.note||""};state.moveOpener=`[data-edittr="${CSS.escape(t.id)}"]`;state.entryEdit=null;state.confirmHide=null;
@@ -1898,37 +1876,40 @@ view.addEventListener("click",async ev=>{
     const e=state.entries.find(x=>x.id===b.dataset.edit);if(!e)return;
     state.entryEdit=e.id;state.entryOpener=`[data-edit="${CSS.escape(e.id)}"]`;state.focusAfter="#ee-desc";render(true);
   }
-  else if(b.dataset.act==="cancel-edit"){const r=state.returnTo;state.editing=null;if(r){state.returnTo=null;state.focusAfter=`[data-editentry="${CSS.escape(r.entry)}"]`;location.hash=r.hash;return}render(true)}
   // repeating items
-  else if(b.dataset.addrule){const r=state.recurring.find(x=>x.id===b.dataset.addrule);if(r){const e=entryFromRule(r,state.month);await store.add(e);
+  else if(b.dataset.addrule){const r=state.recurring.find(x=>x.id===b.dataset.addrule);if(r){const e=entryFromRule(r,state.month);try{await store.add(e)}catch(err){toast("Couldn't save on this device. Its storage may be full.");return}
     toast((r.type==="income"?"Income":"Expense")+" added: "+r.desc+", "+fmt(Number(r.amount))+".",{undo:()=>{if(!state.entries.some(x=>x.id===e.id))return null;state.entries=state.entries.filter(x=>x.id!==e.id);return {focus:`[data-addrule="${CSS.escape(r.id)}"]`,msg:"Removed "+r.desc+"."}}})}}
-  else if(b.dataset.linkrule){const r=state.recurring.find(x=>x.id===b.dataset.linkrule),e=state.entries.find(x=>x.id===b.dataset.entry);if(r&&e){const was=e.recurringId;e.recurringId=r.id;saveLocal();render();
+  else if(b.dataset.linkrule){const r=state.recurring.find(x=>x.id===b.dataset.linkrule),e=state.entries.find(x=>x.id===b.dataset.entry);if(r&&e){const was=e.recurringId;e.recurringId=r.id;if(!saveOrRevert(()=>{if(was)e.recurringId=was;else delete e.recurringId}))return;render();
     toast(`Counted ${e.desc} (${shortDate(e.date)}) as this month's ${r.desc}.`,{undo:()=>{if(was)e.recurringId=was;else delete e.recurringId;return {focus:`[data-linkrule="${CSS.escape(r.id)}"]`,msg:r.desc+" is due again."}}})}}
-  else if(b.dataset.skiprule){const r=state.recurring.find(x=>x.id===b.dataset.skiprule);if(r){await store.putDoc("recurring",{...r,skipped:[...(r.skipped||[]),state.month]});toast("Skipped "+r.desc+" for "+monthLabel(state.month).split(" ")[0])}}
+  else if(b.dataset.skiprule){const r=state.recurring.find(x=>x.id===b.dataset.skiprule);if(r){const m=state.month,prevSkip=r.skipped||[];try{await store.putDoc("recurring",{...r,skipped:[...prevSkip,m]})}catch(err){toast("Couldn't save on this device. Its storage may be full.");return}
+    toast("Skipped "+r.desc+" for "+monthLabel(m).split(" ")[0]+".",{undo:()=>{const cur=state.recurring.find(x=>x.id===r.id);if(!cur)return null;state.recurring=state.recurring.map(x=>x.id===r.id?{...x,skipped:prevSkip.slice()}:x);return {focus:`[data-skiprule="${CSS.escape(r.id)}"]`,msg:r.desc+" is due again."}}})}}
   else if(b.dataset.act==="add-all-due"){
-    const due=dueRules(b.dataset.type||null).filter(r=>!dupOfRule(r)),made=due.map(r=>entryFromRule(r,state.month)),ids=made.map(e=>e.id);
-    state.entries=state.entries.concat(made);saveLocal();render();
+    const due=dueRules(b.dataset.type||null).filter(r=>!dupOfRule(r)),made=due.map(r=>entryFromRule(r,state.month)),ids=made.map(e=>e.id),prev=state.entries;
+    state.entries=state.entries.concat(made);if(!saveOrRevert(()=>{state.entries=prev}))return;render();
     toast(plural(due.length,"repeating item")+" added.",{undo:()=>{state.entries=state.entries.filter(e=>!ids.includes(e.id));return {focus:"h1",msg:"Removed "+plural(ids.length,"repeating item")+"."}}});
   }
   else if(b.dataset.editrule){state.editRule=b.dataset.editrule;state.confirmRule=null;render();document.getElementById("re-desc-"+b.dataset.editrule)?.focus()}
   else if(b.dataset.act==="cancel-rule"){state.editRule=null;render()}
   else if(b.dataset.askrule){state.confirmRule=b.dataset.askrule;state.editRule=null;render()}
   else if(b.dataset.act==="cancel-stop"){state.confirmRule=null;render()}
-  else if(b.dataset.stoprule){const r=state.recurring.find(x=>x.id===b.dataset.stoprule);state.confirmRule=null;await store.dropDoc("recurring",b.dataset.stoprule);if(r)toast("Stopped repeating "+r.desc)}
+  else if(b.dataset.stoprule){const r=state.recurring.find(x=>x.id===b.dataset.stoprule),idx=state.recurring.indexOf(r);state.confirmRule=null;if(!r)return;
+    try{await store.dropDoc("recurring",r.id)}catch(err){toast("Couldn't save on this device. Its storage may be full.");return}
+    toast("Stopped repeating "+r.desc+".",{undo:()=>{if(state.recurring.some(x=>x.id===r.id))return null;state.recurring.splice(Math.min(idx,state.recurring.length),0,r);return {focus:`[data-editrule="${CSS.escape(r.id)}"]`,msg:"Restored repeating item "+r.desc+"."}}})}
   // editing goals and contributions
   else if(b.dataset.editg){state.editGoal=b.dataset.editg;state.confirmGoal=null;render();document.getElementById("ge-name-"+b.dataset.editg)?.focus()}
   else if(b.dataset.act==="cancel-goal-edit"){state.editGoal=null;render()}
   else if(b.dataset.editc){state.editContrib=b.dataset.editc;render();document.getElementById("ce-amt-"+b.dataset.editc)?.focus()}
   else if(b.dataset.act==="cancel-c-edit"){state.editContrib=null;render()}
-  // categories
+  // categories / accounts
   else if(b.dataset.act==="quick-cat"){
     const type=b.dataset.type,inp=document.getElementById(type+"-newcat-name"),name=(inp&&inp.value||"").trim();
     const form=b.closest("form"),msg=form.querySelector(".form-msg");
     const err=checkCatName(type,name);if(err){msg.textContent=err;msg.className="form-msg err";inp&&inp.focus();return}
-    const c={id:gid("k"),type,name,createdAt:new Date().toISOString()};state.categories.push(c);saveLocal();
+    const c={id:gid("k"),type,name,createdAt:new Date().toISOString()};state.categories.push(c);
+    if(!saveOrRevert(()=>{state.categories=state.categories.filter(x=>x!==c)}))return;
     render();const sel=document.getElementById(type+"-cat");if(sel){sel.value=c.id;sel.dispatchEvent(new Event("change",{bubbles:true}))}
     const row=document.getElementById(type+"-newcat-name");if(row)row.value="";
-    const m=document.querySelector(`form.entry[data-type="${type}"] .form-msg`);if(m){m.textContent="Category added: "+name+".";m.className="form-msg ok"}
+    const m=document.querySelector(`form.entry[data-type="${type}"] .form-msg`);if(m){m.textContent=(type==="income"?"Income source":"Account")+" added: "+name+".";m.className="form-msg ok"}
   }
   else if(b.dataset.catrename){state.catEdit={id:b.dataset.catrename,mode:"rename"};render();const i=document.getElementById("cr-"+b.dataset.catrename);if(i){i.focus();i.select()}}
   else if(b.dataset.catmerge){state.catEdit={id:b.dataset.catmerge,mode:"merge"};render()}
@@ -1939,22 +1920,28 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.cathide||b.dataset.catshow){
     const c=catById(b.dataset.cathide||b.dataset.catshow);if(!c)return;
     if(b.dataset.cathide&&catsOf(c.type).length<=1){toast(c.type==="income"?"Keep at least one income source visible":"Keep at least one account visible");return}
-    c.hidden=!!b.dataset.cathide;state.confirmHide=null;state.focusAfter=c.hidden?`[data-catshow="${CSS.escape(c.id)}"]`:`[data-cathide="${CSS.escape(c.id)}"]`;saveLocal();render();
+    const wasHidden=!!c.hidden;c.hidden=!!b.dataset.cathide;
+    if(!saveOrRevert(()=>{c.hidden=wasHidden}))return;
+    state.confirmHide=null;state.focusAfter=c.hidden?`[data-catshow="${CSS.escape(c.id)}"]`:`[data-cathide="${CSS.escape(c.id)}"]`;render();
     if(c.hidden)toast(c.name+" is hidden. Its history and money stay.",{undo:()=>{c.hidden=false;return {focus:`[data-cathide="${CSS.escape(c.id)}"]`,msg:c.name+" is visible again."}}});
     else toast(c.name+" is visible again.");
   }
   else if(b.dataset.catdel){
-    const c=catById(b.dataset.catdel),u=c&&catUsage(c.id);if(!c)return;
+    const c=catById(b.dataset.catdel),idx=state.categories.indexOf(c),u=c&&catUsage(c.id);if(!c)return;
     if(isUsed(u)){toast("That's in use. Merge or hide it instead.");return}
-    state.categories=state.categories.filter(x=>x.id!==c.id);state.catEdit=null;saveLocal();render();toast("Deleted "+c.name);
+    const prev=state.categories;state.categories=state.categories.filter(x=>x.id!==c.id);
+    if(!saveOrRevert(()=>{state.categories=prev}))return;
+    state.catEdit=null;render();
+    toast("Deleted "+c.name+".",{undo:()=>{if(state.categories.some(x=>x.id===c.id))return null;state.categories.splice(Math.min(idx,state.categories.length),0,c);return {focus:`[data-catrename="${CSS.escape(c.id)}"]`,msg:"Restored "+c.name+"."}}});
   }
   // funding and moving money
   else if(b.dataset.act==="fund-open"){state.fundOpen=!state.fundOpen;state.moveOpen=null;render();document.getElementById("fund-panel")?.scrollIntoView({block:"nearest"})}
   else if(b.dataset.act==="fund-cancel"){state.fundOpen=false;render()}
   else if(b.dataset.act==="fund-confirm"){
     const todo=fundPlan().filter(x=>x.need>0),date=fundDate(),now=new Date().toISOString();if(!todo.length)return;
-    const made=todo.map(x=>({id:gid("t"),from:null,to:x.c.id,amount:x.need,date,kind:"fund",createdAt:now})),ids=made.map(t=>t.id);
-    state.transfers=state.transfers.concat(made);state.fundOpen=false;state.focusAfter='[data-act="fund-open"]';saveLocal();render();
+    const prev=state.transfers,made=todo.map(x=>({id:gid("t"),from:null,to:x.c.id,amount:x.need,date,kind:"fund",createdAt:now})),ids=made.map(t=>t.id);
+    state.transfers=state.transfers.concat(made);if(!saveOrRevert(()=>{state.transfers=prev}))return;
+    state.fundOpen=false;state.focusAfter='[data-act="fund-open"]';render();
     toast("Funded "+plural(todo.length,"account")+" with "+fmt(round2(todo.reduce((a,x)=>a+x.need,0)))+".",{undo:()=>{state.transfers=state.transfers.filter(t=>!ids.includes(t.id));return {focus:'[data-act="fund-open"]',msg:"Funding undone."}}});
   }
   else if(b.dataset.act==="move-open"){
@@ -1963,22 +1950,23 @@ view.addEventListener("click",async ev=>{
     if(pre.mode==="add"&&pre.from===undefined)pre.from="";
     if(pre.mode==="out"&&pre.to===undefined)pre.to="";
     if(state.moveDraft&&state.moveDraft.key===moveKey(pre)&&!pre.amount){pre.amount=state.moveDraft.amount;pre.note=state.moveDraft.note;pre.date=state.moveDraft.date}
-    state.moveOpen=pre;state.entryEdit=null;state.confirmHide=null;state.moveOpener=pre.mode==="out"?`[data-act="move-open"][data-from]:not([data-amount])`:`[data-act="move-open"][data-to]:not([data-amount])`;
+    state.moveOpen=pre;state.entryEdit=null;state.confirmHide=null;
+    state.moveOpener=b.hasAttribute("data-amount")?`[data-act="move-open"][data-amount]`:b.dataset.from?`[data-act="move-open"][data-from]:not([data-amount])`:b.dataset.to?`[data-act="move-open"][data-to]:not([data-amount])`:`[data-act="move-open"]:not([data-from]):not([data-to])`;
     state.fundOpen=false;state.focusAfter="#mv-amount";render(true);
     const panel=document.getElementById("move-panel");if(panel)panel.scrollIntoView({block:"nearest"});
   }
   else if(b.dataset.act==="move-cancel"){state.moveDraft=null;state.moveOpen=null;state.focusAfter=state.moveOpener||null;render(true)}
   else if(b.dataset.deltr){
     const t=state.transfers.find(x=>x.id===b.dataset.deltr);if(!t)return;
-    const idx=state.transfers.indexOf(t);
+    const idx=state.transfers.indexOf(t),prev=state.transfers;
     if(state.editContrib===t.id)state.editContrib=null;
     state.focusAfter=nextFocusAfterRemoval(b);
-    state.transfers=state.transfers.filter(x=>x!==t);saveLocal();render();
+    state.transfers=state.transfers.filter(x=>x!==t);if(!saveOrRevert(()=>{state.transfers=prev}))return;render();
     const here=state.view==="account"&&(t.from===state.accountId||t.to===state.accountId)?state.accountId:null;
     const other=here?(t.from===here?t.to:t.from):null;
     toast(`Removed ${transferDesc(t,here||t.to)} (${fmt(Number(t.amount))}).${effectNote()}${other?effectNote(other):""}`,{undo:()=>{if(state.transfers.some(x=>x.id===t.id))return null;state.transfers.splice(Math.min(idx,state.transfers.length),0,t);return {focus:`[data-edittr="${CSS.escape(t.id)}"],[data-editc="${CSS.escape(t.id)}"]`,msg:"Money move restored."+effectNote()}}});
   }
-  else if(b.dataset.act==="dismiss-upgrade"){delete state.meta.upgradeNotice;saveLocal();render()}
+  else if(b.dataset.act==="dismiss-upgrade"){delete state.meta.upgradeNotice;if(!saveOrRevert(()=>{state.meta.upgradeNotice=true}))return;render()}
   else if(b.dataset.act==="dl-pre15"){
     let raw=null;try{raw=localStorage.getItem(PRE15_KEY)}catch(e){}
     let data=null;try{data=JSON.parse(raw||"null")}catch(e){}
@@ -1987,14 +1975,16 @@ view.addEventListener("click",async ev=>{
   }
   // backup and restore
   else if(b.dataset.act==="download-backup"){downloadBackup()}
-  else if(b.dataset.act==="snooze-backup"){state.meta.snoozeUntil=Date.now()+7*864e5;saveLocal();render();toast("We'll remind you again in a week")}
+  else if(b.dataset.act==="snooze-backup"){const prev=state.meta.snoozeUntil;state.meta.snoozeUntil=Date.now()+7*864e5;if(!saveOrRevert(()=>{if(prev)state.meta.snoozeUntil=prev;else delete state.meta.snoozeUntil}))return;render();toast("We'll remind you again in a week")}
   else if(b.dataset.act==="restore-cancel"){state.restore=null;render()}
   else if(b.dataset.act==="restore-putback"||b.dataset.act==="restore-dl-before"){
     let saved=null;try{saved=JSON.parse(localStorage.getItem(BEFORE_RESTORE_KEY)||"null")}catch(e){}
     if(!saved||!saved.data){toast("The earlier copy isn't on this device any more.");render();return}
-    if(b.dataset.act==="restore-dl-before"){await saveFile({app:"monthly-ledger",format:BACKUP_FORMAT,exportedAt:saved.at,data:saved.data},"monthly-ledger-before-restore-"+todayISO()+".json");return}
-    const now={at:new Date().toISOString(),data:backupPayload().data};
-    Object.assign(state,saved.data);
+    if(b.dataset.act==="restore-dl-before"){await saveFile({app:"monthly-ledger",format:saved.format||BACKUP_FORMAT,exportedAt:saved.at,data:saved.data},"monthly-ledger-before-restore-"+todayISO()+".json");return}
+    const parsed=parseBackup(JSON.stringify({app:"monthly-ledger",format:saved.format||BACKUP_FORMAT,exportedAt:saved.at,data:saved.data}));
+    if(parsed.error||!parsed.data){toast("The earlier copy couldn't be read safely.");return}
+    const now={at:new Date().toISOString(),format:BACKUP_FORMAT,data:backupPayload().data};
+    Object.assign(state,parsed.data);
     if(!saveLocal(true)){Object.assign(state,now.data);toast("Couldn't put it back: this device's storage is full.");return}
     try{localStorage.setItem(BEFORE_RESTORE_KEY,JSON.stringify(now))}catch(e){}
     render();toast("Your data from before the restore is back. The restored data is kept below in case you want it.");
@@ -2002,7 +1992,7 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.act==="restore-confirm"){
     const r=state.restore;if(!r||!r.data)return;
     const before={entries:state.entries,transfers:state.transfers,recurring:state.recurring,budgets:state.budgets,currency:state.currency,categories:state.categories};
-    let kept=false;try{localStorage.setItem(BEFORE_RESTORE_KEY,JSON.stringify({at:new Date().toISOString(),data:backupPayload().data}));kept=true}catch(e){}
+    let kept=false;try{localStorage.setItem(BEFORE_RESTORE_KEY,JSON.stringify({at:new Date().toISOString(),format:BACKUP_FORMAT,data:backupPayload().data}));kept=true}catch(e){}
     Object.assign(state,r.data);
     if(!saveLocal(true)){Object.assign(state,before);state.restore={...r};render();toast("Couldn't restore: this device's storage is full.");return}
     state.restore=null;location.hash="dashboard";render(true);
@@ -2012,29 +2002,43 @@ view.addEventListener("click",async ev=>{
   else if(b.dataset.act==="cancel-g"){state.confirmGoal=null;render()}
   else if(b.dataset.delg){
     const c=catById(b.dataset.delg);state.confirmGoal=null;if(!c)return;
+    const idx=state.categories.indexOf(c),oldTarget=c.target,oldDate=c.targetDate;
     delete c.target;delete c.targetDate;
     // An account made only for this goal and never used goes away with it.
-    if(!isUsed(catUsage(c.id))&&catsOf("expense").length>1){state.categories=state.categories.filter(x=>x.id!==c.id);saveLocal();render();toast("Goal removed")}
-    else{saveLocal();render();toast(c.name+" is no longer a goal. The account stays on the Accounts page.")}
+    const removed=!isUsed(catUsage(c.id))&&catsOf("expense").length>1;
+    const prevCats=state.categories;
+    if(removed)state.categories=state.categories.filter(x=>x.id!==c.id);
+    if(!saveOrRevert(()=>{state.categories=prevCats;if(oldTarget!==undefined)c.target=oldTarget;if(oldDate!==undefined)c.targetDate=oldDate}))return;
+    render();
+    toast(removed?"Goal removed.":c.name+" is no longer a goal. The account stays on the Accounts page.",{undo:()=>{if(removed&&!state.categories.some(x=>x.id===c.id))state.categories.splice(Math.min(idx,state.categories.length),0,c);if(oldTarget!==undefined)c.target=oldTarget;if(oldDate!==undefined)c.targetDate=oldDate;return {focus:`[data-editg="${CSS.escape(c.id)}"]`,msg:"Restored goal "+c.name+"."}}});
   }
   else if(b.dataset.del){
     const id=b.dataset.del,e=state.entries.find(x=>x.id===id);if(!e)return;
-    const idx=state.entries.indexOf(e);if(state.editing===id)state.editing=null;
+    const idx=state.entries.indexOf(e),prev=state.entries;
     state.focusAfter=nextFocusAfterRemoval(b);
-    state.entries=state.entries.filter(x=>x!==e);saveLocal();render();
+    state.entries=state.entries.filter(x=>x!==e);if(!saveOrRevert(()=>{state.entries=prev}))return;render();
     const fromIncome=e.type==="income"?` from your ${monthLabel(e.date.slice(0,7))} income`:"";
     toast(`Removed ${e.desc} (${fmt(Number(e.amount))})${fromIncome}.${effectNote()}`,{undo:()=>{if(state.entries.some(x=>x.id===e.id))return null;state.entries.splice(Math.min(idx,state.entries.length),0,e);return {focus:`[data-editentry="${CSS.escape(e.id)}"],[data-edit="${CSS.escape(e.id)}"]`,msg:"Restored "+e.desc+"."+effectNote()}}});
   }
   else if(b.dataset.act==="toggle-manage"){state.manageOpen=!state.manageOpen;state.focusAfter=state.manageOpen?"#newcat-expense":'[data-act="toggle-manage"]';render()}
-  else if(b.dataset.act==="hide-checklist"){state.meta.checklist="hidden";state.focusAfter="h1";saveLocal();render();toast("Getting started list hidden.",{undo:()=>{delete state.meta.checklist;return {focus:'[data-act="hide-checklist"]',msg:"Getting started list is back."}}})}
+  else if(b.dataset.act==="hide-checklist"){state.meta.checklist="hidden";state.focusAfter="h1";if(!saveOrRevert(()=>{delete state.meta.checklist}))return;render();toast("Getting started list hidden.",{undo:()=>{delete state.meta.checklist;return {focus:'[data-act="hide-checklist"]',msg:"Getting started list is back."}}})}
   else if(b.dataset.act==="to-due"){const p=document.getElementById("due-panel");if(p){p.scrollIntoView({block:"start"});p.querySelector("button")?.focus({preventScroll:true})}}
   else if(b.dataset.act==="clear-ex"){
-    state.entries=state.entries.filter(e=>!e.example);state.transfers=state.transfers.filter(t=>!t.example);saveLocal();render();toast("Examples cleared");
+    const before=JSON.stringify({entries:state.entries,transfers:state.transfers,budgets:state.budgets,categories:state.categories,meta:state.meta});
+    state.entries=state.entries.filter(e=>!e.example);state.transfers=state.transfers.filter(t=>!t.example);
+    const exB=state.meta.exampleBudgets||{};
+    for(const [id,val] of Object.entries(exB))if(state.budgets[id]===val)delete state.budgets[id];
+    delete state.meta.exampleBudgets;
+    state.categories=state.categories.filter(c=>!c.example||isUsed(catUsage(c.id)));
+    if(!saveOrRevert(()=>{Object.assign(state,JSON.parse(before))}))return;
+    render();toast("Examples cleared");
   }
   else if(b.dataset.act==="load-ex"){
+    const before=JSON.stringify({entries:state.entries,transfers:state.transfers,budgets:state.budgets,categories:state.categories,meta:state.meta});
     state.entries=state.entries.concat(exampleEntries());
-    if(!Object.keys(state.budgets).length){state.budgets=exampleBudgets();state.transfers=state.transfers.concat(exampleFunding(state.budgets))}
-    saveLocal();render();toast("Sample month loaded");
+    if(!Object.keys(state.budgets).length){const eb=exampleBudgets();state.budgets=eb;state.meta.exampleBudgets={...eb};state.transfers=state.transfers.concat(exampleFunding(eb))}
+    if(!saveOrRevert(()=>{Object.assign(state,JSON.parse(before))}))return;
+    render();toast("Sample month loaded");
   }
 });
 view.addEventListener("submit",async ev=>{
@@ -2049,92 +2053,110 @@ view.addEventListener("submit",async ev=>{
   if(kind){submitGoalForm(ev.target);return}
   const f=ev.target, msg=f.querySelector(".form-msg");
   const desc=f.desc.value.trim(), amount=parseMoney(f.amount.value), date=f.date.value, categoryId=f.category.value;
+  const newWord=f.dataset.type==="income"?"income source":"account";
   let err="";
   if(!desc)err="Enter a description.";
   else if(!(amount>0))err="Enter an amount greater than zero.";
-  else if(!/^\d{4}-\d{2}-\d{2}$/.test(date))err="Pick a date.";
-  else if(categoryId==="__new")err="Add the new category first, or pick one from the list.";
+  else if(!isValidDate(date))err="Pick a date.";
+  else if(categoryId==="__new")err=`Add the new ${newWord} first, or pick one from the list.`;
   else if(!catById(categoryId))err=f.dataset.type==="income"?"Choose a source.":"Choose an account to pay from.";
   const accountId=f.dataset.type==="income"&&f.elements.namedItem("account")?(f.elements.namedItem("account").value||null):null;
   if(!err&&accountId&&!catById(accountId))err="Pick where to put this income.";
   if(err){msg.textContent=err;msg.className="form-msg err";return}
-  if(f.dataset.edit){
-    const old=state.entries.find(e=>e.id===f.dataset.edit);
-    if(!old){state.editing=null;render(true);return}
-    const upd={...old,desc,amount,categoryId,date,updatedAt:new Date().toISOString()};delete upd.example;delete upd.category;
-    if(accountId)upd.accountId=accountId;else delete upd.accountId;
-    state.editing=null;
-    if(date.slice(0,7)!==state.month)state.month=date.slice(0,7);
-    await store.updateEntry(upd);
-    if(state.returnTo){const r=state.returnTo;state.returnTo=null;state.focusAfter=`[data-editentry="${CSS.escape(r.entry)}"]`;location.hash=r.hash;toast("Changes saved: "+desc+", "+fmt(amount)+".");return}
-    render(true);
-    const m=document.querySelector("form.entry .form-msg");if(m){m.textContent="Changes saved: "+desc+", "+fmt(amount)+".";m.className="form-msg ok"}
-    return;
-  }
   const sig=[f.dataset.type,desc,amount,categoryId,date,accountId].join("|");
   if(state.lastAdd&&state.lastAdd.sig===sig&&Date.now()-state.lastAdd.at<2500){msg.textContent="That was just added. Change something to add another.";msg.className="form-msg err";return}
   const entry={id:uid(),type:f.dataset.type,desc,amount,categoryId,date,createdAt:new Date().toISOString()};if(accountId)entry.accountId=accountId;
   const repeat=f.repeat&&f.repeat.checked;
-  state.lastAdd={sig,at:Date.now()};
+  const prevRecurring=state.recurring,prevLastUsed=state.meta.lastUsed,prevMonth=state.month;
   state.meta.lastUsed={...(state.meta.lastUsed||{}),[entry.type]:categoryId,...(entry.type==="income"?{incomeAcct:accountId||""}:{})};
-  f.desc.value="";f.amount.value="";if(f.repeat)f.repeat.checked=false;
   if(repeat){
     const rule={id:gid("r"),type:entry.type,desc,amount,categoryId,day:Number(date.slice(8,10)),start:date.slice(0,7),skipped:[],createdAt:entry.createdAt};if(accountId)rule.accountId=accountId;
     state.recurring=state.recurring.concat([rule]);entry.recurringId=rule.id;
   }
+  if(date.slice(0,7)!==state.month)state.month=date.slice(0,7);
   try{
     await store.add(entry);
-    f.desc.value="";f.amount.value="";
-    const m=f.querySelector(".form-msg");
-    if(date.slice(0,7)!==state.month){state.month=date.slice(0,7);render()}
-    const m2=document.querySelector("form.entry .form-msg")||m;
-    m2.textContent=(entry.type==="income"?"Income":"Expense")+" added: "+desc+", "+fmt(amount)+"."+(repeat?" It will repeat every month.":"");m2.className="form-msg ok";
-    if(entry.type==="income"&&!catsOf("expense",true).length){m2.append(" Next, ");const a=document.createElement("a");a.className="link";a.href="#accounts";a.textContent="set up your accounts";m2.append(a,".")}
-    document.getElementById(entry.type+"-desc")?.focus();
+    state.lastAdd={sig,at:Date.now()};
+    const m2=document.querySelector("form.entry .form-msg");
+    if(m2){
+      m2.textContent=(entry.type==="income"?"Income":"Expense")+" added: "+desc+", "+fmt(amount)+"."+(repeat?" It will repeat every month.":"");m2.className="form-msg ok";
+      if(entry.type==="income"&&!catsOf("expense",true).length){m2.append(" Next, ");const a=document.createElement("a");a.className="link";a.href="#accounts";a.textContent="set up your accounts";m2.append(a,".")}
+    }
+    const dEl=document.getElementById(entry.type+"-desc"),aEl=document.getElementById(entry.type+"-amount");
+    if(dEl)dEl.value="";if(aEl)aEl.value="";
+    const rEl=document.getElementById(entry.type+"-repeat");if(rEl)rEl.checked=false;
+    dEl?.focus();
     const where=entry.type==="expense"?` from ${catName(categoryId)}.${effectNote(categoryId)}`:accountId?` to ${catName(accountId)}.${effectNote(accountId)}`:" to To assign, ready to give a job.";
     toast(`Added ${desc}, ${fmt(amount)}${where}`,{undo:()=>{if(!state.entries.some(x=>x.id===entry.id))return null;state.entries=state.entries.filter(x=>x.id!==entry.id);
       if(entry.recurringId)state.recurring=state.recurring.filter(r=>r.id!==entry.recurringId);state.lastAdd=null;return {focus:"#"+entry.type+"-desc",msg:"Removed "+desc+"."}}});
-  }catch(e){msg.textContent=e&&e.code==="quota_exceeded"?"Storage is full. Delete some old entries first.":"Couldn't save. Check your connection and try again.";msg.className="form-msg err"}
+  }catch(e){
+    state.recurring=prevRecurring;state.meta.lastUsed=prevLastUsed;state.month=prevMonth;
+    msg.textContent=e&&e.code==="quota_exceeded"?"Storage is full. Delete some old entries first.":"Couldn't save. Check your connection and try again.";msg.className="form-msg err";
+  }
 });
 async function submitEditForm(f){
   const kind=f.dataset.kind,id=f.dataset.id,msg=f.querySelector(".form-msg");
   const fail=t=>{msg.textContent=t;msg.className="form-msg err"};
   const money=v=>parseMoney(v), now=new Date().toISOString();
   const el=n=>f.elements.namedItem(n);
-  if(kind==="goal-edit"){
-    const g=catById(id);if(!g)return;
-    const name=el("name").value.trim(),target=money(el("target").value),targetDate=el("targetDate").value;
-    const nameErr=checkCatName("expense",name,g.id);if(nameErr)return fail(nameErr);
-    if(!(target>0))return fail("Enter a target amount greater than zero.");
-    g.name=name;g.target=target;if(targetDate)g.targetDate=targetDate;else delete g.targetDate;
-    state.editGoal=null;saveLocal();render();toast("Goal updated");
-  }else if(kind==="contrib-edit"){
-    const t=state.transfers.find(x=>x.id===id);if(!t)return;
-    const amount=money(el("amount").value),date=el("date").value;
-    if(!(amount>0))return fail("Enter an amount greater than zero.");
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return fail("Pick a date.");
-    state.editContrib=null;await store.putDoc("transfers",{...t,amount,date,updatedAt:now});toast("Amount updated");
-  }else if(kind==="rule-edit"){
-    const r=state.recurring.find(x=>x.id===id);if(!r)return;
-    const desc=el("desc").value.trim(),amount=money(el("amount").value),day=Number(el("day").value),categoryId=el("category").value;
-    if(!desc)return fail("Enter a description.");
-    if(!(amount>0))return fail("Enter an amount greater than zero.");
-    if(!(Number.isInteger(day)&&day>=1&&day<=31))return fail("Enter a day of the month from 1 to 31.");
-    state.editRule=null;await store.putDoc("recurring",{...r,desc,amount,day,categoryId,updatedAt:now});toast("Repeating item updated");
-  }
+  try{
+    if(kind==="goal-edit"){
+      const g=catById(id);if(!g)return;
+      const name=el("name").value.trim(),target=money(el("target").value),targetDate=el("targetDate").value;
+      const nameErr=checkCatName("expense",name,g.id);if(nameErr)return fail(nameErr);
+      if(!(target>0))return fail("Enter a target amount greater than zero.");
+      if(targetDate&&!isValidDate(targetDate))return fail("Pick a valid target date.");
+      const prev=JSON.stringify(g);
+      g.name=name;g.target=target;delete g.example;if(targetDate)g.targetDate=targetDate;else delete g.targetDate;
+      if(!saveOrRevert(()=>{Object.keys(g).forEach(k=>delete g[k]);Object.assign(g,JSON.parse(prev))}))return;
+      state.editGoal=null;render();toast("Goal updated");
+    }else if(kind==="contrib-edit"){
+      const t=state.transfers.find(x=>x.id===id);if(!t)return;
+      const amount=money(el("amount").value),date=el("date").value;
+      if(!(amount>0))return fail("Enter an amount greater than zero.");
+      if(!isValidDate(date))return fail("Pick a date.");
+      const from=t.from??null,avail=availableIn(from,t.id,date);
+      if(amount>avail+0.004){const nm=from?catName(from):"To assign";return fail(avail>0.004?`${nm} only has ${fmt(avail)} in ${monthLabel(date.slice(0,7))}. Enter ${fmt(avail)} or less.`:`${nm} has nothing to move in ${monthLabel(date.slice(0,7))}.`)}
+      await store.putDoc("transfers",{...t,amount,date,updatedAt:now});state.editContrib=null;render();toast("Amount updated");
+    }else if(kind==="rule-edit"){
+      const r=state.recurring.find(x=>x.id===id);if(!r)return;
+      const desc=el("desc").value.trim(),amount=money(el("amount").value),day=Number(el("day").value),categoryId=el("category").value;
+      const accountEl=el("account"),accountId=r.type==="income"&&accountEl?(accountEl.value||null):null;
+      if(!desc)return fail("Enter a description.");
+      if(!(amount>0))return fail("Enter an amount greater than zero.");
+      if(!(Number.isInteger(day)&&day>=1&&day<=31))return fail("Enter a day of the month from 1 to 31.");
+      if(!catById(categoryId))return fail(r.type==="income"?"Choose a source.":"Choose an account.");
+      if(accountId&&!catById(accountId))return fail("Pick where to put this income.");
+      const upd={...r,desc,amount,day,categoryId,updatedAt:now};
+      if(accountId)upd.accountId=accountId;else delete upd.accountId;
+      await store.putDoc("recurring",upd);state.editRule=null;render();toast("Repeating item updated");
+    }
+  }catch(e){fail(e&&e.code==="quota_exceeded"?"Storage is full. Delete some old entries first.":"Couldn't save changes. Try again.")}
 }
 function submitSetup(f){
   const msg=f.querySelector(".form-msg"),now=new Date().toISOString(),names=[],budgets={};
-  SETUP_SUGGEST.forEach((n,i)=>{if(f.querySelector("#su-"+i).checked){names.push(n);const b=round2(parseMoney(f.querySelector("#su-b-"+i).value)||0);if(b>0)budgets[n]=b}});
-  f.own.value.split(",").map(x=>x.trim()).filter(Boolean).forEach(n=>{if(!names.some(x=>x.toLowerCase()===n.toLowerCase()))names.push(n.slice(0,40))});
+  let badBudget=null;
+  SETUP_SUGGEST.forEach((n,i)=>{
+    if(!f.querySelector("#su-"+i).checked)return;
+    names.push(n);
+    const inp=f.querySelector("#su-b-"+i),raw=inp.value.trim();
+    if(!raw)return;
+    const b=parseMoney(raw);
+    if(isNaN(b)||b<0){badBudget=badBudget||{inp,n};return}
+    if(round2(b)>0)budgets[n]=round2(b);
+  });
+  if(badBudget){msg.textContent=`Enter a valid monthly budget for ${badBudget.n}, or leave it blank.`;msg.className="form-msg err";badBudget.inp.focus();return}
+  f.own.value.split(",").map(x=>x.trim()).filter(Boolean).forEach(n=>{const s=n.slice(0,40);if(!names.some(x=>x.toLowerCase()===s.toLowerCase()))names.push(s)});
   if(!names.length){msg.textContent="Tick at least one account, or type your own.";msg.className="form-msg err";f.querySelector("#su-0").focus();return}
+  const prevCats=state.categories,prevBudgets={...state.budgets};
   const made=names.map(n=>({id:gid("k"),type:"expense",name:n,createdAt:now}));
   state.categories=state.categories.concat(made);
   made.forEach(c=>{if(budgets[c.name])state.budgets[c.id]=budgets[c.name]});
+  if(!saveOrRevert(()=>{state.categories=prevCats;state.budgets=prevBudgets}))return;
   const ids=made.map(c=>c.id),pool=balance(null,monthEnd(state.month));
   state.fundOpen=Object.keys(budgets).length>0&&pool>0.004;
   state.scrollAfter=state.fundOpen?"#fund-panel":null;state.focusAfter=state.fundOpen?'[data-act="fund-confirm"]':"#acct-list .acct-link";
-  saveLocal();render(true);
+  render(true);
   toast(`Created ${plural(made.length,"account")}.${state.fundOpen?" Next, fund them from To assign.":""}`,{undo:()=>{state.categories=state.categories.filter(c=>!ids.includes(c.id));ids.forEach(id=>delete state.budgets[id]);state.fundOpen=false;return {focus:"h1",msg:"Accounts removed."}}});
 }
 function submitCatForm(f){
@@ -2143,14 +2165,19 @@ function submitCatForm(f){
   if(kind==="cat-add"){
     const type=f.dataset.type,name=f.elements.namedItem("name").value.trim();
     const err=checkCatName(type,name);if(err)return fail(err);
-    state.categories.push({id:gid("k"),type,name,createdAt:new Date().toISOString()});saveLocal();render(true);
+    const c={id:gid("k"),type,name,createdAt:new Date().toISOString()};
+    state.categories.push(c);
+    if(!saveOrRevert(()=>{state.categories=state.categories.filter(x=>x!==c)}))return;
+    render(true);
     const m=document.querySelector(`form.cat-add[data-type="${type}"] .form-msg`);if(m){m.textContent="Added "+name+".";m.className="form-msg ok"}
     document.getElementById("newcat-"+type)?.focus();
   }else if(kind==="cat-rename"){
     const c=catById(f.dataset.id);if(!c)return;
     const name=f.elements.namedItem("name").value.trim();
     const err=checkCatName(c.type,name,c.id);if(err)return fail(err);
-    const old=c.name;c.name=name;state.catEdit=null;saveLocal();render();toast(old===name?"Name unchanged":"Renamed "+old+" to "+name);
+    const old=c.name,wasEx=c.example;c.name=name;delete c.example;
+    if(!saveOrRevert(()=>{c.name=old;if(wasEx)c.example=wasEx}))return;
+    state.catEdit=null;render();toast(old===name?"Name unchanged":"Renamed "+old+" to "+name);
   }else if(kind==="cat-merge"){
     const src=catById(f.dataset.id),dst=catById(f.elements.namedItem("target").value);
     if(!src||!dst||src.id===dst.id||src.type!==dst.type)return fail(src&&src.type==="income"?"Choose the income source to merge into.":"Choose the account to merge into.");
@@ -2161,10 +2188,15 @@ function submitCatForm(f){
     state.transfers=state.transfers.map(t=>({...t,from:t.from===src.id?dst.id:t.from,to:t.to===src.id?dst.id:t.to})).filter(t=>t.from!==t.to);
     const droppedGoal=!!src.target&&!(keepGoal&&!dst.target);
     if(keepGoal&&!dst.target&&src.target){dst.target=src.target;if(src.targetDate)dst.targetDate=src.targetDate}
-    if(state.budgets[src.id]){state.budgets[dst.id]=(Number(state.budgets[dst.id])||0)+Number(state.budgets[src.id]);delete state.budgets[src.id]}
+    if(state.budgets[src.id]){
+      if(!state.budgets[dst.id]&&src.fund==="topup")dst.fund="topup";
+      state.budgets[dst.id]=round2((Number(state.budgets[dst.id])||0)+Number(state.budgets[src.id]));
+      delete state.budgets[src.id];
+    }
     state.categories=state.categories.filter(c=>c.id!==src.id);
     if(dst.hidden&&!catsOf(dst.type).length)dst.hidden=false;
-    state.catEdit=null;state.focusAfter=`[data-catmerge="${CSS.escape(dst.id)}"]`;saveLocal();render();
+    if(!saveOrRevert(()=>{Object.assign(state,JSON.parse(before))}))return;
+    state.catEdit=null;state.focusAfter=`[data-catmerge="${CSS.escape(dst.id)}"]`;render();
     toast("Merged "+src.name+" into "+dst.name+"."+(droppedGoal?" Its savings target was dropped.":""),{undo:()=>{Object.assign(state,JSON.parse(before));return {focus:`[data-catmerge="${CSS.escape(src.id)}"]`,msg:"Merge undone. "+src.name+" is back."}}});
   }
 }
@@ -2174,7 +2206,7 @@ function formFail(f,field,text){
   f.querySelectorAll('[aria-invalid="true"]').forEach(x=>x.removeAttribute("aria-invalid"));
   msg.textContent=text;msg.classList.remove("ok");msg.classList.add("err");
   const el=field&&f.elements.namedItem(field);
-  if(el&&el.type!=="hidden"&&el.focus){el.setAttribute("aria-invalid","true");el.setAttribute("aria-errormessage",msg.id);el.focus()}
+  if(el&&el.type!=="hidden"&&el.focus){el.setAttribute("aria-invalid","true");if(msg.id)el.setAttribute("aria-errormessage",msg.id);el.focus()}
 }
 function submitMove(f){
   const el=n=>f.elements.namedItem(n);
@@ -2184,23 +2216,29 @@ function submitMove(f){
   if(from&&!catById(from))return formFail(f,"from","Pick where the money comes from.");
   if(to&&!catById(to))return formFail(f,"to","Pick where the money goes.");
   if(!(amount>0))return formFail(f,"amount","Enter an amount greater than zero, like 12.50.");
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return formFail(f,"date","Pick a date.");
-  const h=moveHelp(from,amount,f.dataset.edit,f.dataset.mode);if(h.over)return formFail(f,"amount",h.warn);
+  if(!isValidDate(date))return formFail(f,"date","Pick a date.");
+  const h=moveHelp(from,amount,f.dataset.edit,f.dataset.mode,date);if(h.over)return formFail(f,"amount",h.warn);
   const where=a=>a?catName(a):"To assign";
   if(state.view==="account")state.scrollAfter=".acct-hero,.acct-classic";
   state.focusAfter=state.moveOpener||'[data-act="move-open"]';
   if(f.dataset.edit){
     const old=state.transfers.find(x=>x.id===f.dataset.edit);if(!old){state.moveOpen=null;render(true);return}
+    const prevTransfers=state.transfers;
     const upd={...old,from,to,amount,date,updatedAt:new Date().toISOString()};
     if(note)upd.note=note;else delete upd.note;
     if((old.from??null)!==from||(old.to??null)!==to)upd.kind="move";
-    state.transfers=state.transfers.map(x=>x.id===old.id?upd:x);state.moveOpen=null;state.moveDraft=null;state.focusAfter=`[data-edittr="${CSS.escape(old.id)}"]`;state.flashRow=old.id;state.scrollAfter=null;saveLocal();render(true);
+    state.transfers=state.transfers.map(x=>x.id===old.id?upd:x);
+    if(!saveOrRevert(()=>{state.transfers=prevTransfers}))return;
+    state.moveOpen=null;state.moveDraft=null;state.focusAfter=`[data-edittr="${CSS.escape(old.id)}"]`;state.flashRow=old.id;state.scrollAfter=null;render(true);
     toast("Money move updated."+effectNote());return;
   }
   const t={id:gid("t"),from,to,amount,date,kind:"move",createdAt:new Date().toISOString()};if(note)t.note=note;
-  state.transfers.push(t);state.moveOpen=null;state.moveDraft=null;saveLocal();render(true);
-  const left=from?balance(from,monthEnd(state.month)):balance(null,monthEnd(state.month));
-  toast("Moved "+fmt(amount)+" from "+where(from)+" to "+where(to)+"."+(left<-0.004?` ${where(from)} is now ${fmt(-left)} short.`:"")+effectNote());
+  state.transfers.push(t);
+  if(!saveOrRevert(()=>{state.transfers=state.transfers.filter(x=>x!==t)}))return;
+  state.moveOpen=null;state.moveDraft=null;render(true);
+  const asOf=monthEnd(date.slice(0,7));
+  const left=from?balance(from,asOf):balance(null,asOf);
+  toast("Moved "+fmt(amount)+" from "+where(from)+" to "+where(to)+"."+(left<-0.004?` ${where(from)} is now ${fmt(-left)} short.`:"")+effectNote(),{undo:()=>{if(!state.transfers.some(x=>x.id===t.id))return null;state.transfers=state.transfers.filter(x=>x.id!==t.id);return {focus:state.moveOpener||'[data-act="move-open"]',msg:"Money move undone."+effectNote()}}});
 }
 function submitEntryEdit(f){
   const old=state.entries.find(e=>e.id===f.dataset.id);if(!old){state.entryEdit=null;render(true);return}
@@ -2209,15 +2247,18 @@ function submitEntryEdit(f){
   const accountId=old.type==="income"?(el("account").value||null):null;
   if(!desc)return formFail(f,"desc","Enter a description.");
   if(!(amount>0))return formFail(f,"amount","Enter an amount greater than zero, like 12.50.");
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return formFail(f,"date","Pick a date.");
+  if(!isValidDate(date))return formFail(f,"date","Pick a date.");
   if(!catById(categoryId))return formFail(f,"category",old.type==="income"?"Pick a source.":"Pick an account to pay from.");
+  const prevEntries=state.entries;
   const upd={...old,desc,amount,categoryId,date,updatedAt:new Date().toISOString()};delete upd.example;delete upd.category;
   if(accountId)upd.accountId=accountId;else delete upd.accountId;
-  state.entries=state.entries.map(e=>e.id===old.id?upd:e);state.entryEdit=null;
+  state.entries=state.entries.map(e=>e.id===old.id?upd:e);
+  if(!saveOrRevert(()=>{state.entries=prevEntries}))return;
+  state.entryEdit=null;
   const onAcct=state.view==="account",here=state.accountId,home=upd.type==="expense"?upd.categoryId:(upd.accountId||null);
   const sameMonth=date.slice(0,7)===state.month,stays=onAcct?home===here&&sameMonth:sameMonth;
   state.focusAfter=stays?(onAcct?`[data-editentry="${CSS.escape(old.id)}"]`:`[data-edit="${CSS.escape(old.id)}"]`):(onAcct?"#stmt-title":"h1");state.flashRow=stays?old.id:null;
-  saveLocal();render(true);
+  render(true);
   const moved=onAcct&&home!==here?` It's now in ${home?catName(home):"To assign"}.`:!sameMonth?` It's now in ${monthLabel(date.slice(0,7))}.`:"";
   toast(`Saved ${desc}, ${fmt(amount)}.${moved}${onAcct?effectNote():upd.type==="expense"?effectNote(upd.categoryId):""}`);
 }
@@ -2240,17 +2281,25 @@ function hideNeedsConfirm(id){return Math.abs(balance(id,nowEnd()))>0.004||!!Num
 function submitAcctSettings(f){
   const c=catById(f.dataset.id);if(!c)return;
   const el=n=>f.elements.namedItem(n);
-  const name=el("name").value.trim(),budget=round2(parseMoney(el("budget").value)||0),target=round2(parseMoney(el("target").value)||0),targetDate=el("targetDate").value;
+  const name=el("name").value.trim(),bRaw=el("budget").value.trim(),tRaw=el("target").value.trim(),targetDate=el("targetDate").value;
+  const bParsed=bRaw?parseMoney(bRaw):0,tParsed=tRaw?parseMoney(tRaw):0;
   const nameErr=checkCatName("expense",name,c.id);if(nameErr)return formFail(f,"name",nameErr);
+  if(bRaw&&isNaN(bParsed))return formFail(f,"budget","Enter a valid monthly budget, like 250 or 250.50.");
+  const budget=round2(bParsed);
   if(budget<0)return formFail(f,"budget","A monthly budget can't be negative.");
+  if(tRaw&&isNaN(tParsed))return formFail(f,"target","Enter a valid savings target, like 1000 or 1000.50.");
+  const target=round2(tParsed);
   if(target<0)return formFail(f,"target","A savings target can't be negative.");
+  if(targetDate&&!isValidDate(targetDate))return formFail(f,"targetDate","Pick a valid target date.");
   if(targetDate&&!target)return formFail(f,"targetDate","Add a savings target to go with the target date, or clear the date.");
-  c.name=name;
+  const beforeCat=JSON.stringify(c),beforeBudget=state.budgets[c.id],hadBudget=c.id in state.budgets;
+  c.name=name;delete c.example;
   const fm=f.elements.namedItem("fund");if(fm&&fm.value==="topup")c.fund="topup";else delete c.fund;
   if(budget)state.budgets[c.id]=budget;else delete state.budgets[c.id];
   if(target){c.target=target;if(targetDate)c.targetDate=targetDate;else delete c.targetDate}else{delete c.target;delete c.targetDate}
+  if(!saveOrRevert(()=>{Object.keys(c).forEach(k=>delete c[k]);Object.assign(c,JSON.parse(beforeCat));if(hadBudget)state.budgets[c.id]=beforeBudget;else delete state.budgets[c.id]}))return;
   state.settingsOpen=false;state.focusAfter=state.meta.accountLayout==="classic"?"#as-name":'[data-act="toggle-settings"]';
-  saveLocal();render(true);toast("Saved "+name);
+  render(true);toast("Saved "+name);
 }
 // On an account page, say what a change did to the balance.
 function effectNote(acc){
@@ -2258,7 +2307,6 @@ function effectNote(acc){
   const b=balance(acc,monthEnd(state.month));
   return ` ${catName(acc)} ${b<-0.004?"is now "+fmt(-b)+" short":"now has "+fmt(b)}.`;
 }
-// After removing a row, focus the same kind of button on the next row, or the statement heading.
 // After removing a row, focus the next row's Edit button (never another remove button), or the heading.
 function nextFocusAfterRemoval(btn){
   const row=btn.closest("tr,.c-row,.row");
@@ -2271,7 +2319,6 @@ function nextFocusAfterRemoval(btn){
 }
 async function submitGoalForm(f){
   const kind=f.dataset.kind;
-  const msg=kind==="goal"?f.querySelector(".form-msg"):document.getElementById("cmsg-"+f.dataset.goal);
   const show=(t,ok)=>{const m=kind==="goal"?document.querySelector('form[data-kind="goal"] .form-msg'):document.getElementById("cmsg-"+f.dataset.goal);if(m){m.textContent=t;m.className="form-msg "+(ok?"ok":"err")}};
   try{
     if(kind==="goal"){
@@ -2281,20 +2328,24 @@ async function submitGoalForm(f){
       if(dup)return show(`There's already an account called ${dup.name}. Give it a savings target on its account page instead, or choose another name.`);
       if(name.length>40)return show("Keep the name to 40 characters or fewer.");
       if(!(target>0))return show("Enter a target amount greater than zero.");
+      if(targetDate&&!isValidDate(targetDate))return show("Pick a valid target date.");
       const g={id:gid("k"),type:"expense",name,target,createdAt:new Date().toISOString()};if(targetDate)g.targetDate=targetDate;
       await store.putDoc("categories",g);
       f.name.value="";f.target.value="";f.targetDate.value="";
       const n=document.getElementById("goal-name");if(n){n.value="";document.getElementById("goal-target").value="";document.getElementById("goal-date").value="";n.focus()}
       show("Goal created: "+name+".",true);
+      toast("Goal created: "+name+".",{undo:()=>{if(!state.categories.some(c=>c.id===g.id))return null;state.categories=state.categories.filter(c=>c.id!==g.id);return {focus:"#goal-name",msg:"Removed goal "+name+"."}}});
     }else{
       const amount=parseMoney(f.amount.value), date=f.date.value;
       if(!(amount>0))return show("Enter an amount greater than zero.");
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return show("Pick a date.");
-      const avail=round2(balance(null,nowEnd()));
-      if(amount>avail+0.004)return show(avail>0.004?`To assign has ${fmt(avail)}. Add that much or less, or move money from another account on its page.`:"To assign is empty. Add income first, or move money from another account on its page.");
-      await store.putDoc("transfers",{id:gid("t"),from:null,to:f.dataset.goal,amount,date,kind:"save",note:"Savings contribution",createdAt:new Date().toISOString()});
+      if(!isValidDate(date))return show("Pick a date.");
+      const avail=availableIn(null,null,date);
+      if(amount>avail+0.004)return show(avail>0.004?`To assign has ${fmt(avail)} in ${monthLabel(date.slice(0,7))}. Add that much or less, or move money from another account on its page.`:`To assign is empty in ${monthLabel(date.slice(0,7))}. Add income first, or move money from another account on its page.`);
+      const t={id:gid("t"),from:null,to:f.dataset.goal,amount,date,kind:"save",note:"Savings contribution",createdAt:new Date().toISOString()};
+      await store.putDoc("transfers",t);
       const a=document.getElementById("camt-"+f.dataset.goal);if(a)a.value="";
       show(fmt(amount)+" moved into "+catName(f.dataset.goal)+".",true);
+      toast(`Added ${fmt(amount)} to ${catName(f.dataset.goal)}.`,{undo:()=>{if(!state.transfers.some(x=>x.id===t.id))return null;state.transfers=state.transfers.filter(x=>x.id!==t.id);return {focus:`#camt-${CSS.escape(f.dataset.goal)}`,msg:"Removed "+fmt(amount)+" from "+catName(f.dataset.goal)+"."}}});
     }
   }catch(e){show(e&&e.code==="quota_exceeded"?"Storage is full. Delete some old entries first.":"Couldn't save. Check your connection and try again.")}
 }
@@ -2312,15 +2363,17 @@ view.addEventListener("change",async ev=>{
     if(row){row.hidden=inp.value!=="__new";if(!row.hidden)row.querySelector("input").focus()}
     return;
   }
-  if(inp.name==="acctLayout"){state.meta.accountLayout=inp.value;saveLocal();state.focusAfter=`input[name="acctLayout"][value="${inp.value}"]`;render();toast(inp.value==="classic"?"Account pages now use the Classic layout":"Account pages now use the New layout");return}
-  if(inp.id==="currency-setting"){state.currency=inp.value;saveLocal();state.focusAfter="#currency-setting";render();toast("Currency set to "+inp.value);return}
-  if(inp.id==="mv-from"||inp.id==="mv-to"){updateMoveHelp();return}
+  if(inp.name==="acctLayout"){const prev=state.meta.accountLayout;if(inp.value==="classic")state.meta.accountLayout="classic";else delete state.meta.accountLayout;if(!saveOrRevert(()=>{if(prev)state.meta.accountLayout=prev;else delete state.meta.accountLayout}))return;state.focusAfter=`input[name="acctLayout"][value="${inp.value}"]`;render();toast(inp.value==="classic"?"Account pages now use the Classic layout":"Account pages now use the New layout");return}
+  if(inp.id==="currency-setting"){const prev=state.currency;state.currency=inp.value;if(!saveOrRevert(()=>{state.currency=prev}))return;state.focusAfter="#currency-setting";render();toast("Currency set to "+inp.value);return}
+  if(inp.id==="mv-from"||inp.id==="mv-to"||inp.id==="mv-date"){updateMoveHelp();return}
   if(!inp.dataset.cat)return;
-  const prev=state.budgets[inp.dataset.cat],bid=inp.dataset.cat;
-  const v=Math.max(0,round2(parseMoney(inp.value)||0));
-  if(v)state.budgets[inp.dataset.cat]=v;else delete state.budgets[inp.dataset.cat];
+  const prev=state.budgets[inp.dataset.cat],bid=inp.dataset.cat,raw=inp.value.trim();
+  const parsed=raw?parseMoney(raw):0;
+  if(raw&&isNaN(parsed)){inp.value=prev||"";toast("Enter a valid budget amount, like 250 or 250.50.");return}
+  const v=Math.max(0,round2(parsed));
+  if(v)state.budgets[bid]=v;else delete state.budgets[bid];
   clearTimeout(budgetTimer);
-  budgetTimer=setTimeout(async()=>{try{await store.saveSettings();toast(`${catName(bid)} budget saved: ${v?fmt(v):"none"}.`,prev===state.budgets[bid]?undefined:{undo:()=>{if(prev)state.budgets[bid]=prev;else delete state.budgets[bid];return {focus:`[data-cat="${CSS.escape(bid)}"]`,msg:`${catName(bid)} budget put back to ${prev?fmt(prev):"none"}.`}}})}catch(e){toast("Couldn't save the budget. Try again.")}},300);
+  budgetTimer=setTimeout(async()=>{try{await store.saveSettings();toast(`${catName(bid)} budget saved: ${v?fmt(v):"none"}.`,prev===state.budgets[bid]?undefined:{undo:()=>{if(prev)state.budgets[bid]=prev;else delete state.budgets[bid];return {focus:`[data-cat="${CSS.escape(bid)}"]`,msg:`${catName(bid)} budget put back to ${prev?fmt(prev):"none"}.`}}})}catch(e){if(prev)state.budgets[bid]=prev;else delete state.budgets[bid];render();toast("Couldn't save the budget: this device's storage may be full.")}},300);
   render();
 });
 view.addEventListener("input",ev=>{
@@ -2417,13 +2470,22 @@ connect();
   const hadController=!!sw.controller;
   sw.addEventListener("controllerchange",()=>{if(reloading||!hadController)return;reloading=true;location.reload()});
 
-  function note(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;setTimeout(()=>t.hidden=true,4000)}
+  function note(msg){
+    const t=document.getElementById("toast"),txt=document.getElementById("toastText"),act=document.getElementById("toastAct");
+    if(!t||!txt)return;
+    if(act&&!act.hidden){return} // don't clobber an active Undo toast
+    txt.textContent=msg;if(act){act.hidden=true;act.onclick=null}
+    t.hidden=false;clearTimeout(note._t);note._t=setTimeout(()=>{t.hidden=true},4000);
+  }
   function activate(worker){if(worker)worker.postMessage({type:"SKIP_WAITING"})}
   // Someone is in the middle of typing into a form: don't reload under them.
   function busy(){
     const a=document.activeElement;
     if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return true;
-    return [...document.querySelectorAll("form input:not([type=date]),form textarea")].some(i=>i.value.trim()!=="");
+    return [...document.querySelectorAll("form input:not([type=date]),form textarea")].some(i=>{
+      if(i.type==="checkbox"||i.type==="radio")return i.checked!==i.defaultChecked;
+      return i.value!==i.defaultValue;
+    });
   }
   async function releaseInfo(){
     try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}
@@ -2465,7 +2527,7 @@ connect();
     sw.ready.then(r=>{
       if(!r.active)return;
       const ch=new MessageChannel();
-      ch.port1.onmessage=e=>{if(e.data&&e.data.version)document.getElementById("appVersion").textContent="Version "+e.data.version};
+      ch.port1.onmessage=e=>{if(e.data&&e.data.version){const txt="Version "+e.data.version;document.getElementById("appVersion").textContent=txt;const mv=document.getElementById("moreVersion");if(mv)mv.textContent=txt}};
       r.active.postMessage({type:"GET_VERSION"},[ch.port2]);
     });
   }

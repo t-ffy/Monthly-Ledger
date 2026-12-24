@@ -1,4 +1,4 @@
 {
-  "version": "1.8.0",
-  "notes": "You pick your own accounts, the Dashboard leads with To assign and what's left to spend, each account chooses how it's funded, and adding things is safer with Undo throughout."
+  "version": "1.8.1",
+  "notes": "Fixes backup restore dropping funding mode, update notifications breaking toasts, invalid budget clearing, storage-full rollbacks, date/balance checks, Undo coverage, accessibility issues, dead code and outdated docs."
 }
